@@ -1,0 +1,309 @@
+// The six portfolio projects, migrated word for word from the old app.js.
+// Last changed: 2026-12-01
+
+import type { Project } from "./types";
+
+export const projects: Project[] = [
+  {
+    "id": "studio",
+    "name": "Studio",
+    "icon": "/icons/studio.png",
+    "color": "#2f28b8",
+    "tagline": "A study planner that schedules your work before the deadline, not on it.",
+    "category": "iOS app · Swift",
+    "status": "Coming to the App Store",
+    "stats": [
+      [
+        "Platform",
+        "iPhone · iOS 17+"
+      ],
+      [
+        "Competition",
+        "Congressional App Challenge 2026"
+      ],
+      [
+        "Built with",
+        "SwiftUI · Appwrite"
+      ]
+    ],
+    "links": [
+      [
+        "Website",
+        "https://www.getstudio.app"
+      ],
+      [
+        "Showcase repo",
+        "https://github.com/dawidp67/studio-showcase"
+      ]
+    ],
+    "shots": [
+      {
+        "src": "/shots/studio-card.webp",
+        "frame": "browser",
+        "alt": "Studio's share card: your essay isn't due Friday, it's due Tuesday, Wednesday and Thursday."
+      }
+    ],
+    "sections": [
+      [
+        "The problem",
+        "Most planners sort assignments by due date, so everything piles up the night before. I wanted a planner that decides which day to actually do the work."
+      ],
+      [
+        "What I built",
+        "A SwiftUI app with a scheduler that puts each task on the lightest day before it's due, inside a 7-day window and a daily task limit, with strict, balanced or relaxed pacing. It also reads your timetable from a photo, blocks distracting apps during Focus Mode with Apple's Screen Time framework, and has Home and Lock Screen widgets plus a Live Activity."
+      ],
+      [
+        "The hard part",
+        "Dates. A UTC vs. Central time bug made tasks silently disappear from the Today screen, and fixing it meant tracing every place a date crossed between the app and the server. The other was security: anything that needs a secret, like the AI key or Apple's sign-in key, runs in server functions that only ever act on the signed-in user."
+      ],
+      [
+        "Stack",
+        "Swift, SwiftUI, WidgetKit, ActivityKit, FamilyControls, Appwrite with Node.js functions, RevenueCat, Sentry, and a Next.js website."
+      ]
+    ]
+  },
+  {
+    "id": "stopby",
+    "name": "StopBy",
+    "icon": "/icons/stopby.svg",
+    "color": "#e2366b",
+    "tagline": "TODO: one-line pitch",
+    "category": "In development",
+    "status": "In development",
+    "stats": [
+      [
+        "Status",
+        "Building now"
+      ],
+      [
+        "Platform",
+        "TODO"
+      ],
+      [
+        "Built with",
+        "TODO"
+      ]
+    ],
+    "links": [],
+    "shots": [],
+    "sections": [
+      [
+        "What it is",
+        "TODO: what StopBy does and who it's for."
+      ],
+      [
+        "Why I'm building it",
+        "TODO: the problem it solves."
+      ]
+    ]
+  },
+  {
+    "id": "grader",
+    "name": "Grader",
+    "title": "Python Grader",
+    "icon": "/icons/grader.svg",
+    "color": "#1a1d24",
+    "tagline": "An autograder my AP CSP teacher uses with two classes.",
+    "category": "Web app · TypeScript",
+    "status": "In use",
+    "stats": [
+      [
+        "Students",
+        "~40 across 2 classes"
+      ],
+      [
+        "Grading time",
+        "Seconds per submit"
+      ],
+      [
+        "Load tested",
+        "24 students submitting at once"
+      ]
+    ],
+    "links": [],
+    "shots": [
+      {
+        "src": "/shots/grader-submit.webp",
+        "frame": "browser",
+        "alt": "A student submission showing 2 of 3 tests passed."
+      },
+      {
+        "src": "/shots/grader-gradebook.webp",
+        "frame": "browser",
+        "alt": "The teacher's gradebook."
+      },
+      {
+        "src": "/shots/grader-editor.webp",
+        "frame": "browser",
+        "alt": "The assignment editor."
+      }
+    ],
+    "sections": [
+      [
+        "The problem",
+        "My AP CSP teacher graded Python by hand. Students waited days to find out their code was wrong."
+      ],
+      [
+        "What I built",
+        "Students write Python in the browser and press Submit. The server runs hidden tests and shows a grade within seconds. The teacher gets a gradebook, a CSV export for Schoology, and integrity signals for work that might not be the student's own."
+      ],
+      [
+        "The hard part",
+        "Running untrusted code from 40 teenagers on a server. Every submission runs in a fresh, locked-down process with no network, no file writes and no secrets, and there's a test suite of attacks it has to survive. The same Python runtime (Pyodide) runs in the browser and on the server, so code that works on Run works on Submit."
+      ],
+      [
+        "Stack",
+        "TypeScript, React, Fastify, PostgreSQL, Pyodide, Playwright and Vitest tests, GitHub Actions with a secret scan, deployed on Heroku."
+      ]
+    ]
+  },
+  {
+    "id": "studyhub",
+    "name": "Study Hub",
+    "title": "AP World Study Hub",
+    "icon": "/icons/studyhub.svg",
+    "color": "#a3263a",
+    "tagline": "A study site I build a new chapter for every week of AP World History.",
+    "category": "Website · JavaScript",
+    "status": "Live",
+    "stats": [
+      [
+        "Chapters",
+        "8 and counting"
+      ],
+      [
+        "Study tools",
+        "5 per chapter"
+      ],
+      [
+        "Hosting",
+        "Vercel"
+      ]
+    ],
+    "links": [
+      [
+        "Open the site",
+        "https://dawidapworldstudy.vercel.app"
+      ]
+    ],
+    "shots": [
+      {
+        "src": "/shots/hub-cheatsheet.webp",
+        "frame": "phone",
+        "alt": "Chapter 18 cheat sheet."
+      },
+      {
+        "src": "/shots/hub-flashcards.webp",
+        "frame": "phone",
+        "alt": "Flashcards for Chapter 18."
+      },
+      {
+        "src": "/shots/hub-quiz.webp",
+        "frame": "phone",
+        "alt": "Quiz settings, including a matching mode."
+      }
+    ],
+    "sections": [
+      [
+        "The problem",
+        "Each AP World chapter has 70+ terms and the tests mix multiple choice with vocab matching. Flipping through the textbook wasn't cutting it."
+      ],
+      [
+        "What I built",
+        "One page per chapter with a cheat sheet ranked by how likely each term is to be tested, flashcards with starring, a quiz that practices the exact matching format our tests use, and a timeline. Progress saves on your device."
+      ],
+      [
+        "Stack",
+        "A single HTML, CSS and JavaScript file per site, no framework, deployed on Vercel from GitHub."
+      ]
+    ]
+  },
+  {
+    "id": "pickyup",
+    "name": "PickyUp",
+    "icon": "/icons/pickyup.svg",
+    "color": "#1565d8",
+    "tagline": "Find and join pickup soccer and basketball games near you.",
+    "category": "iOS app · Swift",
+    "status": "Open source",
+    "stats": [
+      [
+        "Platform",
+        "iPhone"
+      ],
+      [
+        "Built with",
+        "SwiftUI · Firebase"
+      ],
+      [
+        "Features",
+        "Map, RSVPs, friends, group chat"
+      ]
+    ],
+    "links": [
+      [
+        "View on GitHub",
+        "https://github.com/dawidp67/PickyUp"
+      ]
+    ],
+    "shots": [],
+    "sections": [
+      [
+        "The problem",
+        "Pickup games get organized in scattered group chats, so if you're not in the right chat you never hear about them."
+      ],
+      [
+        "What I built",
+        "An iOS app that shows nearby games on a map. You can RSVP, add friends and chat with everyone who's going."
+      ],
+      [
+        "Stack",
+        "Swift, SwiftUI, MapKit, Firebase Auth and Firestore."
+      ]
+    ]
+  },
+  {
+    "id": "sideline",
+    "name": "Sideline",
+    "title": "Sideline Replay",
+    "icon": "/icons/sideline.svg",
+    "color": "#1d7a3c",
+    "tagline": "Live instant replay for my school's football team, on iPads they already own.",
+    "category": "iPad app · Swift",
+    "status": "Planned",
+    "stats": [
+      [
+        "Devices",
+        "4 iPads"
+      ],
+      [
+        "Cloud servers",
+        "0"
+      ],
+      [
+        "Target",
+        "Fall 2027 season"
+      ]
+    ],
+    "links": [],
+    "shots": [],
+    "sections": [
+      [
+        "The problem",
+        "My teacher coaches football and right now he memorizes plays to correct players between series. Live replay from the big film companies only comes in their most expensive packages."
+      ],
+      [
+        "The plan",
+        "One iPad at the top of the bleachers records each play. Seconds later it shows up on two coaches' iPads on the sideline and on a TV, where coaches can slow it down and draw on it."
+      ],
+      [
+        "How it works",
+        "The camera iPad is the server. The others find it on the local network with Bonjour and pull clips over HTTP, so nothing goes to the internet and video of players never leaves the team's devices. Clips delete themselves after 48 hours."
+      ],
+      [
+        "Stack",
+        "Swift, SwiftUI, AVFoundation, Network framework, PencilKit."
+      ]
+    ]
+  }
+];

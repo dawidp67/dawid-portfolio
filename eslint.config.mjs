@@ -13,8 +13,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Old static-site script; Task 2 migrates it, deletes it, and removes this line.
-    "app.js",
   ]),
 ]);
 
