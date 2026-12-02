@@ -1,15 +1,94 @@
-/* Global styles: Tailwind v4 and the two font families.
+/* Global styles: Tailwind v4 + shadcn design tokens for the picked look,
+   variant A (editorial) in a dark, warm palette. Dark only, square corners.
    Last changed: 2026-12-01 */
 
 @import "tailwindcss";
 
-/* next/font sets --font-sans and --font-display on <html> (see layout.tsx). */
-body {
-  font-family: var(--font-sans), system-ui, sans-serif;
+/* Contrast on --background #14120f: foreground 16.3:1, muted-foreground 7.3:1,
+   faint 5.0:1, input 3.2:1, destructive 5.5:1. Border is decorative (1.5:1). */
+:root {
+  color-scheme: dark;
+  --background: #14120f;
+  --foreground: #f3efe6;
+  --card: #1c1a16;
+  --card-foreground: #f3efe6;
+  --popover: #1c1a16;
+  --popover-foreground: #f3efe6;
+  --primary: #f3efe6;
+  --primary-foreground: #14120f;
+  --secondary: #24211c;
+  --secondary-foreground: #f3efe6;
+  --muted: #1c1a16;
+  --muted-foreground: #a8a194;
+  --faint: #8a8478; /* second half of the headline, list numbers */
+  --accent: #24211c; /* hover surface only; the site has no accent colour */
+  --accent-foreground: #f3efe6;
+  --destructive: #f2555a;
+  --border: #38332c;
+  --input: #6b645a;
+  --ring: #f3efe6;
+  --radius: 0rem;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display), system-ui, sans-serif;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  /* next/font sets --font-funnel-* on <html> (see layout.tsx). */
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: hero 44px on phones up to 104px; project titles 24px to 36px. */
+  --text-hero: clamp(2.75rem, 1.25rem + 6.5vw, 6.5rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.03em;
+  --text-title: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.2em;
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  * {
+    border-color: var(--border);
+  }
 }

@@ -103,6 +103,7 @@ Footer: Resume · GitHub · Email
 
 - References: uiverse.io, details.so/inspo, animmasterlib.dev, skiper-ui.com, vengenceui.com, ui.shadcn.com, magicui.design.
 - Before building pages, the builder makes **2–3 small hero + work-card mockups** in different directions (e.g. light and editorial, dark with subtle glow, neutral with one accent) and Dawid picks one. Colors, type and motion follow his pick.
+- Picked 2026-12-01: variant A (editorial: oversized type, hairline rules, numbered list) in a dark palette.
 - Keep the self-hosted **Funnel Display / Funnel Sans** fonts unless the chosen direction calls for something else.
 - Motion is subtle and scroll-safe (CSS or Motion library; scroll effects via CSS scroll-driven animations where possible, the lesson from getstudio.app being choppy with JS-driven scroll).
 

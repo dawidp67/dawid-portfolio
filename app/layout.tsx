@@ -7,12 +7,12 @@ import "./globals.css";
 
 const display = localFont({
   src: "./fonts/funnel-display.woff2",
-  variable: "--font-display",
+  variable: "--font-funnel-display",
 });
 
 const sans = localFont({
   src: "./fonts/funnel-sans.woff2",
-  variable: "--font-sans",
+  variable: "--font-funnel-sans",
 });
 
 export const metadata: Metadata = {
