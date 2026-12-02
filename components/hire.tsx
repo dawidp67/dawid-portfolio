@@ -12,7 +12,7 @@ export function Hire() {
     <section id="contact" className="mx-auto max-w-6xl scroll-mt-16 px-4 pb-20 sm:px-8 sm:pb-28">
       <h2 className="mb-2 font-mono text-label uppercase text-muted-foreground">Contact</h2>
       <div className="grid gap-12 border-t border-foreground pt-8 md:grid-cols-2">
-        <div>
+        <div className="reveal">
           <p className="text-title font-medium font-display">Need a website?</p>
           <p className="mt-4 text-lead">
             Websites from ${PRICE_FROM}. Care plan ${CARE_PLAN_MONTHLY}/month.

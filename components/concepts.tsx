@@ -1,6 +1,6 @@
 // The #websites section: before/after sliders for concept redesigns. Renders nothing in production
 // until a concept is approved. Visibility is decided here on the server so only visible strings reach the client.
-// Last changed: 2026-12-01
+// Last changed: 2026-12-02
 
 import { visibleConcepts, visible, isTodo } from "@/lib/content";
 import { BeforeAfter } from "@/components/before-after";
@@ -14,7 +14,7 @@ export function Concepts() {
       <h2 className="mb-2 font-mono text-label uppercase text-muted-foreground">Websites</h2>
       <div className="border-t border-foreground">
         {concepts.map((c) => (
-          <article key={c.id} className="py-8">
+          <article key={c.id} className="reveal py-8">
             <h3 className="text-title font-medium">{c.business}</h3>
             <p className="mt-1 text-muted-foreground">{c.label}</p>
             {!c.approved && (

@@ -1,24 +1,52 @@
-# Portfolio
+<!-- Last changed: 2026-12-02 -->
 
-A home-screen style portfolio. Plain HTML, CSS and JavaScript: no build step.
-Fonts: Funnel Display and Funnel Sans (SIL Open Font License), self-hosted in `assets/fonts`.
-Icon and card corners are squircles: icons use `assets/squircle.svg` as a mask everywhere; cards use CSS `corner-shape: squircle` in Chrome and Edge and fall back to normal rounded corners in Safari and Firefox.
+# Dawid Pankiewicz: portfolio
 
-## Run it locally
-Open `index.html` in a browser, or for the real thing run `npx serve .` in this folder.
+My personal site. It shows my iOS apps to colleges and employers, and it's where local businesses can ask me for a website.
+One static Next.js site (App Router, Tailwind CSS 4, shadcn/ui), hosted on Vercel.
 
-## Edit content
-Everything (projects, stats, release notes, about, dock links) lives at the top of `app.js` in `APPS` and `DOCK`.
-The home screen, app pages and list view all render from it.
+## Run it
 
-## TODO before going live
-- [ ] Add `resume.pdf` to this folder and set `RESUME_URL = "resume.pdf"`
-- [ ] Double-check every date and fact in the Changelog
-- [ ] Studio: swap the share-card image for real App Store screenshots
-- [ ] StopBy: fill in the TODOs in `app.js` (pitch, platform, stack, sections) and the "Now building" line in `index.html`, then give it a real icon
-- [ ] PickyUp: add screenshots (the icon in `assets/icons/pickyup.svg` was made for the site; `pickyup.png` is the old placeholder and can be deleted)
-- [ ] Optional: official Apple bezels on project pages. Use them unmodified (no tilt, shadow, animation or text over them), per Apple's marketing guidelines.
+```bash
+npm install
+npm run dev     # http://localhost:3000, shows TODOs highlighted
+npm test        # content visibility rules (Vitest)
+npm run lint
+npm run build   # production build, TODOs hidden
+```
+
+## Where things live
+
+- `content/site.ts`: contact details, prices, what's included, About text, timeline.
+- `content/projects.ts`: the apps. A project gets its own `/work/<id>` page once it has at least one finished section.
+- `content/concepts.ts`: website concept redesigns for the before/after slider. Screenshots go in `public/concepts/`.
+- `lib/content.ts`: the rules for what is visible. Pages just render what it returns.
+- `components/`: one file per section (`hero`, `work`, `concepts`, `about`, `hire`, ...).
+
+## How TODOs work
+
+Any string that starts with `TODO` is unfinished content. In `npm run dev` it shows highlighted in yellow; in a production build it's hidden.
+Unapproved concepts (`approved: false`) are hidden in production too, along with their nav link.
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` for local testing.
+
+- `NEXT_PUBLIC_FORMSPREE_ID`: the Formspree form id (the part after `formspree.io/f/`). Without it the contact section shows an email link instead of the form.
+- `NEXT_PUBLIC_SITE_URL`: the live URL, e.g. `https://example.dev`. Used for the social preview image links.
 
 ## Deploy
-Push to a GitHub repo and import it on Vercel (framework preset: Other). No build command.
-Deep links work: `/#/studio`, `/#/grader`, `/#/changelog`.
+
+Import `dawidp67/dawid-portfolio` into Vercel with the Next.js preset, set both environment variables for Production, and deploy.
+
+## Still to do
+
+- [ ] Resume PDF: add `public/resume.pdf`, set `RESUME_URL = "/resume.pdf"` in `content/site.ts`
+- [ ] Formspree: create the form and set `NEXT_PUBLIC_FORMSPREE_ID`
+- [ ] Ivaska Builders: Ken's OK (then `approved: true`) and 2–3 sentences on what changed
+- [ ] StopBy: pitch, sections and a real icon
+- [ ] "What's included": anything beyond the three current items
+- [ ] Confirm the reply time in the form's thank-you message
+- [ ] Domain: claim it, set `NEXT_PUBLIC_SITE_URL`, add it in Vercel
+- [ ] Studio: real App Store screenshots
+- [ ] PickyUp: screenshots

@@ -1,5 +1,5 @@
 // One numbered row in the work list. Projects with a detail page are links; the rest are plain.
-// Last changed: 2026-12-01
+// Last changed: 2026-12-02
 
 import Image from "next/image";
 import Link from "next/link";
@@ -43,7 +43,7 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
     </>
   );
   return (
-    <li>
+    <li className="reveal">
       {linked ? (
         <Link href={`/work/${p.id}`} className={`${rowCls} ${focus}`}>
           {body}
