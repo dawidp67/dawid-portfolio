@@ -58,3 +58,12 @@ describe("content rules", () => {
     expect(JSON.stringify([projects, concepts, TIMELINE])).not.toMatch(/gerardo/i);
   });
 });
+
+describe("shots", () => {
+  it("every shot has positive integer width and height", () => {
+    for (const s of projects.flatMap((p) => p.shots)) {
+      expect(Number.isInteger(s.width) && s.width > 0, s.src).toBe(true);
+      expect(Number.isInteger(s.height) && s.height > 0, s.src).toBe(true);
+    }
+  });
+});

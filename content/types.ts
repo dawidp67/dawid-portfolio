@@ -1,7 +1,7 @@
 // Shared types for the typed content files.
 // Last changed: 2026-12-01
 
-export type Shot = { src: string; frame: "phone" | "browser"; alt: string };
+export type Shot = { src: string; width: number; height: number; frame: "phone" | "browser"; alt: string };
 
 export type Project = {
   id: string;

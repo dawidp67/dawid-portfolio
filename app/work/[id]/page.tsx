@@ -6,8 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import sharp from "sharp";
-import path from "node:path";
 import { detailProjects, isTodo, visible } from "@/lib/content";
 import { Todo } from "@/components/todo";
 import type { Shot } from "../../../content/types";
@@ -27,9 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: p.title ?? p.name, description: isTodo(p.tagline) ? undefined : p.tagline };
 }
 
-async function ShotFigure({ shot }: { shot: Shot }) {
-  const { width = 1, height = 1 } = await sharp(path.join(process.cwd(), "public", shot.src)).metadata();
-  const img = <Image src={shot.src} alt={shot.alt} width={width} height={height} className="h-auto w-full" />;
+function ShotFigure({ shot }: { shot: Shot }) {
+  const img = <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} className="h-auto w-full" />;
   if (shot.frame === "phone") {
     return (
       <div className="mx-auto w-full max-w-[16rem] rounded-[2rem] border-4 border-foreground/80 bg-card p-1.5">

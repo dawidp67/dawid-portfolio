@@ -39,6 +39,8 @@ export const projects: Project[] = [
     "shots": [
       {
         "src": "/shots/studio-card.webp",
+        "width": 1200,
+        "height": 630,
         "frame": "browser",
         "alt": "Studio's share card: your essay isn't due Friday, it's due Tuesday, Wednesday and Thursday."
       }
@@ -124,16 +126,22 @@ export const projects: Project[] = [
     "shots": [
       {
         "src": "/shots/grader-submit.webp",
+        "width": 1440,
+        "height": 900,
         "frame": "browser",
         "alt": "A student submission showing 2 of 3 tests passed."
       },
       {
         "src": "/shots/grader-gradebook.webp",
+        "width": 1440,
+        "height": 900,
         "frame": "browser",
         "alt": "The teacher's gradebook."
       },
       {
         "src": "/shots/grader-editor.webp",
+        "width": 1440,
+        "height": 900,
         "frame": "browser",
         "alt": "The assignment editor."
       }
@@ -189,16 +197,22 @@ export const projects: Project[] = [
     "shots": [
       {
         "src": "/shots/hub-cheatsheet.webp",
+        "width": 780,
+        "height": 1688,
         "frame": "phone",
         "alt": "Chapter 18 cheat sheet."
       },
       {
         "src": "/shots/hub-flashcards.webp",
+        "width": 780,
+        "height": 1688,
         "frame": "phone",
         "alt": "Flashcards for Chapter 18."
       },
       {
         "src": "/shots/hub-quiz.webp",
+        "width": 780,
+        "height": 1688,
         "frame": "phone",
         "alt": "Quiz settings, including a matching mode."
       }
