@@ -1,0 +1,15 @@
+/* Global styles: Tailwind v4 and the two font families.
+   Last changed: 2026-12-01 */
+
+@import "tailwindcss";
+
+/* next/font sets --font-sans and --font-display on <html> (see layout.tsx). */
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+}

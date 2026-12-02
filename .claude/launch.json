@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio-dev",
+      "runtimeExecutable": "C:/Users/apank/portfolio-dev.cmd",
+      "runtimeArgs": [],
+      "port": 3000
+    }
+  ]
+}
