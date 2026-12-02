@@ -1,6 +1,6 @@
 // Site header: name plus anchor links; collapses to a menu button under sm.
-// Client component only for the menu (Escape/link click close it). Holds static strings only.
-// Last changed: 2026-12-01
+// Client component only for the menu (Escape/link click close it). The layout passes the links,
+// so the Websites link is only there when that section is visible. Last changed: 2026-12-02
 
 "use client";
 
@@ -8,16 +8,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
-const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "Websites", href: "#websites" },
-  { label: "Contact", href: "#contact" },
-];
+export type NavLink = { label: string; href: string };
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 const linkCls = `text-muted-foreground underline-offset-4 hover:text-foreground hover:underline ${focus}`;
 
-export function SiteHeader() {
+export function SiteHeader({ nav }: { nav: NavLink[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -34,7 +30,7 @@ export function SiteHeader() {
           Dawid Pankiewicz
         </Link>
         <ul className="hidden gap-8 sm:flex">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <li key={n.href}>
               <a href={n.href} className={linkCls}>
                 {n.label}
@@ -55,7 +51,7 @@ export function SiteHeader() {
       </div>
       {open && (
         <ul id="mobile-menu" className="flex flex-col border-b sm:hidden">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <li key={n.href}>
               <a href={n.href} onClick={() => setOpen(false)} className={`block py-3 ${linkCls}`}>
                 {n.label}
