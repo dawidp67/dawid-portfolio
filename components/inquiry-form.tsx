@@ -1,7 +1,7 @@
 // Website inquiry form. Without JavaScript it is a plain POST to Formspree; with JavaScript it submits
 // once via fetch, disables Send while sending, and keeps the typed text if sending fails. On success the
 // form fades out, the card eases to its new height, and a drawn check and a thank-you (with the sender's
-// first name) fade in, as on the Studio site's notify form.
+// first name) fade in, as on the Studio site's notify form. Clarity never records what is typed (data-clarity-mask).
 // Last changed: 2026-12-03
 "use client";
 
@@ -105,6 +105,7 @@ export function InquiryForm({ action, email }: { action: string; email: string }
             action={action}
             method="POST"
             onSubmit={onSubmit}
+            data-clarity-mask="true"
             className="space-y-5"
             exit={{ opacity: 0, transform: "translateY(-10px)" }}
             transition={{ duration: 0.35, ease }}

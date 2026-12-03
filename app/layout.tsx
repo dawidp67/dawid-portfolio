@@ -1,10 +1,12 @@
 // Root layout: self-hosted Funnel Display (headings), Funnel Sans (body) and Instrument Serif italic (margin notes), the
-// floating header, footer, motion settings and Vercel Web Analytics (page views; no cookies).
+// floating header, footer, motion settings, Vercel Web Analytics (page views; no cookies) and Microsoft Clarity
+// (heatmaps and recordings, once NEXT_PUBLIC_CLARITY_ID is set).
 // Last changed: 2026-12-03
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { Clarity } from "@/components/clarity";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { visibleConcepts } from "@/lib/content";
@@ -53,6 +55,7 @@ export default function RootLayout({
           <SiteFooter nav={nav} />
         </MotionProvider>
         <Analytics />
+        <Clarity />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
-// Site footer: a closing call to action, then page links, Resume (once a real file exists), GitHub and Email.
+// Site footer: a closing call to action, then page links, Resume (once a real file exists), GitHub and Email, and a line saying
+// Clarity is used (when it is on).
 // It slides up over the last section like the rest of the page. Last changed: 2026-12-03
 
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL, GITHUB_URL, PRICE_FROM } from "@/content/site";
 import { resumeHref } from "@/lib/content";
 import { Section, Slide } from "@/components/ui-bits";
+import { CLARITY_ID } from "@/components/clarity";
 import type { NavLink } from "@/components/site-header";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
@@ -62,6 +64,11 @@ export function SiteFooter({ nav }: { nav: NavLink[] }) {
           </div>
         </div>
         <p className="text-sm text-faint">{CONTACT_EMAIL}</p>
+        {CLARITY_ID && (
+          <p className="mt-3 max-w-2xl text-sm text-faint">
+            This site uses Microsoft Clarity to see how visitors use it (clicks and scrolling). Form entries aren&apos;t recorded.
+          </p>
+        )}
       </footer>
     </Section>
   );
