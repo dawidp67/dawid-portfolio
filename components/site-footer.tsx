@@ -1,33 +1,68 @@
-// Site footer: Resume (when a real file exists), GitHub, Email.
-// Last changed: 2026-12-01
+// Site footer: a closing call to action, then page links, Resume (once a real file exists), GitHub and Email.
+// It slides up over the last section like the rest of the page. Last changed: 2026-12-03
 
-import { CONTACT_EMAIL, GITHUB_URL } from "@/content/site";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { CONTACT_EMAIL, GITHUB_URL, PRICE_FROM } from "@/content/site";
 import { resumeHref } from "@/lib/content";
+import { Section, Slide } from "@/components/ui-bits";
+import type { NavLink } from "@/components/site-header";
 
-export function SiteFooter() {
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+
+export function SiteFooter({ nav }: { nav: NavLink[] }) {
   const resume = resumeHref();
-  const links = [
+  const elsewhere = [
     ...(resume ? [{ label: "Resume", href: resume }] : []),
     { label: "GitHub", href: GITHUB_URL },
     { label: "Email", href: `mailto:${CONTACT_EMAIL}` },
   ];
   return (
-    <footer className="mx-auto max-w-6xl px-4 sm:px-8">
-      <div className="flex flex-col gap-4 border-t py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <span className="text-label font-mono text-muted-foreground uppercase">Dawid Pankiewicz</span>
-        <ul className="flex gap-6">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </footer>
+    <Section tone="dark" exit={false}>
+      <footer className="shell pb-10 pt-20 sm:pt-28">
+        <div className="flex flex-col gap-8 border-b pb-16 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">Websites from ${PRICE_FROM}</p>
+            <p className="mt-4 max-w-2xl font-display text-[clamp(2.2rem,1rem+4.5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.03em]">
+              Need a website for your business?
+            </p>
+          </div>
+          <Link href="/contact" className={`btn btn-primary shrink-0 ${focus}`}>
+            <Slide>Tell me about it</Slide>
+          </Link>
+        </div>
+        <div className="grid gap-10 py-12 sm:grid-cols-3">
+          <div>
+            <p className="font-display text-lg font-medium">Dawid Pankiewicz</p>
+            <p className="mt-2 text-sm text-muted-foreground">iOS apps and websites. Chicago area.</p>
+          </div>
+          <nav aria-label="Footer">
+            <p className="eyebrow">Pages</p>
+            <ul className="mt-4 space-y-2">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className={`rounded text-muted-foreground hover:text-foreground ${focus}`}>
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="eyebrow">Elsewhere</p>
+            <ul className="mt-4 space-y-2">
+              {elsewhere.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className={`inline-flex items-center gap-1 rounded text-muted-foreground hover:text-foreground ${focus}`}>
+                    {l.label} <ArrowUpRight className="size-3.5" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="text-sm text-faint">{CONTACT_EMAIL}</p>
+      </footer>
+    </Section>
   );
 }

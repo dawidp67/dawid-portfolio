@@ -1,5 +1,5 @@
 // The six portfolio projects, migrated word for word from the old app.js.
-// Last changed: 2026-12-01
+// Last changed: 2026-12-03
 
 import type { Project } from "./types";
 
@@ -8,7 +8,6 @@ export const projects: Project[] = [
     "id": "studio",
     "name": "Studio",
     "icon": "/icons/studio.png",
-    "color": "#2f28b8",
     "tagline": "A study planner that schedules your work before the deadline, not on it.",
     "category": "iOS app · Swift",
     "status": "Coming to the App Store",
@@ -38,11 +37,32 @@ export const projects: Project[] = [
     ],
     "shots": [
       {
-        "src": "/shots/studio-card.webp",
-        "width": 1200,
-        "height": 630,
-        "frame": "browser",
-        "alt": "Studio's share card: your essay isn't due Friday, it's due Tuesday, Wednesday and Thursday."
+        "src": "/shots/studio/today.webp",
+        "width": 600,
+        "height": 1304,
+        "frame": "phone",
+        "alt": "Studio's Today screen, showing only today's three tasks."
+      },
+      {
+        "src": "/shots/studio/calendar.webp",
+        "width": 600,
+        "height": 1304,
+        "frame": "phone",
+        "alt": "Studio's calendar with work spread across the month."
+      },
+      {
+        "src": "/shots/studio/timer.webp",
+        "width": 600,
+        "height": 1304,
+        "frame": "phone",
+        "alt": "A Studio focus session counting down."
+      },
+      {
+        "src": "/shots/studio/classes.webp",
+        "width": 600,
+        "height": 1304,
+        "frame": "phone",
+        "alt": "Studio's Classes screen."
       }
     ],
     "sections": [
@@ -67,8 +87,6 @@ export const projects: Project[] = [
   {
     "id": "stopby",
     "name": "StopBy",
-    "icon": "/icons/stopby.svg",
-    "color": "#e2366b",
     "tagline": "TODO: one-line pitch",
     "category": "In development",
     "status": "In development",
@@ -103,8 +121,6 @@ export const projects: Project[] = [
     "id": "grader",
     "name": "Grader",
     "title": "Python Grader",
-    "icon": "/icons/grader.svg",
-    "color": "#1a1d24",
     "tagline": "An autograder my AP CSP teacher uses with two classes.",
     "category": "Web app · TypeScript",
     "status": "In use",
@@ -169,8 +185,6 @@ export const projects: Project[] = [
     "id": "studyhub",
     "name": "Study Hub",
     "title": "AP World Study Hub",
-    "icon": "/icons/studyhub.svg",
-    "color": "#a3263a",
     "tagline": "A study site I build a new chapter for every week of AP World History.",
     "category": "Website · JavaScript",
     "status": "Live",
@@ -235,8 +249,6 @@ export const projects: Project[] = [
   {
     "id": "pickyup",
     "name": "PickyUp",
-    "icon": "/icons/pickyup.svg",
-    "color": "#1565d8",
     "tagline": "Find and join pickup soccer and basketball games near you.",
     "category": "iOS app · Swift",
     "status": "Open source",
@@ -280,8 +292,6 @@ export const projects: Project[] = [
     "id": "sideline",
     "name": "Sideline",
     "title": "Sideline Replay",
-    "icon": "/icons/sideline.svg",
-    "color": "#1d7a3c",
     "tagline": "Live instant replay for my school's football team, on iPads they already own.",
     "category": "iPad app · Swift",
     "status": "Planned",

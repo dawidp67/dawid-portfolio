@@ -15,13 +15,26 @@ npm run lint
 npm run build   # production build, TODOs hidden
 ```
 
+## Pages
+
+- `/`: intro, selected apps and the Rang Productions before/after.
+- `/work` and `/work/<id>`: every project, and a case study for each one with written sections.
+- `/websites`: client sites and concept redesigns, each with a before/after slider. Hidden when there are none to show.
+- `/about`: About text and the timeline.
+- `/contact`: prices, what's included and the inquiry form.
+
+The look (alternating dark and cream sections that slide over each other, words that rise in, scroll-lit text,
+hand-drawn marks, rolling button labels, the frosted header, phone screenshots in Apple's iPhone bezel) comes
+from the Studio website.
+
 ## Where things live
 
 - `content/site.ts`: contact details, prices, what's included, About text, timeline.
 - `content/projects.ts`: the apps. A project gets its own `/work/<id>` page once it has at least one finished section.
-- `content/concepts.ts`: website concept redesigns for the before/after slider. Screenshots go in `public/concepts/`.
+- `content/concepts.ts`: client sites (`kind: "client"`) and concept redesigns for `/websites`. Before/after screenshots go in `public/concepts/` (desktop 1280×800, phone 375×812).
+- `public/shots/`: real app screenshots. Phone screenshots are 600×1304 and are framed by `public/bezels/`.
 - `lib/content.ts`: the rules for what is visible. Pages just render what it returns.
-- `components/`: one file per section (`hero`, `work`, `concepts`, `about`, `hire`, ...).
+- `components/ui-bits.tsx` (sections, buttons, phone frame) and `components/fx.tsx` (motion effects). Under reduced motion nothing moves and nothing waits to appear.
 
 ## How TODOs work
 
@@ -46,9 +59,9 @@ The domain `dawidapps.dev` is registered at name.com (DNS on name.com's nameserv
 - [ ] Resume PDF: add `public/resume.pdf`, set `RESUME_URL = "/resume.pdf"` in `content/site.ts`
 - [ ] Formspree: create the form and set `NEXT_PUBLIC_FORMSPREE_ID`
 - [ ] Ivaska Builders: Ken's OK (then `approved: true`) and 2–3 sentences on what changed
-- [ ] StopBy: pitch, sections and a real icon
+- [ ] StopBy: pitch and sections (screenshots once it has a UI)
 - [ ] "What's included": anything beyond the three current items
 - [ ] Confirm the reply time in the form's thank-you message
-- [ ] Domain: add `dawidapps.dev` and `www` in Vercel, then the A/CNAME records in name.com
-- [ ] Studio: real App Store screenshots
-- [ ] PickyUp: screenshots
+- [ ] Rang Productions: once the new site is live, set its `liveUrl` in `content/concepts.ts`
+- [ ] Python Grader: fresh screenshots
+- [ ] PickyUp: screenshots, if it gets a styled UI

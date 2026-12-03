@@ -1,5 +1,5 @@
 // Tests for the content visibility rules and the migrated content data.
-// Last changed: 2026-12-01
+// Last changed: 2026-12-03
 
 import { describe, expect, it } from "vitest";
 import { projects } from "../content/projects";
@@ -41,8 +41,8 @@ describe("content rules", () => {
   });
 
   it("hides unapproved concepts", () => {
-    expect(visibleConcepts(false)).toEqual([]); // Ivaska not approved yet
-    expect(visibleConcepts(true).map((c) => c.id)).toEqual(["ivaska"]);
+    expect(visibleConcepts(false).map((c) => c.id)).toEqual(["rang"]); // Ivaska not approved yet
+    expect(visibleConcepts(true).map((c) => c.id)).toEqual(["rang", "ivaska"]);
   });
 
   it("builds the Formspree action or null", () => {

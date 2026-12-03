@@ -1,6 +1,6 @@
 // Website inquiry form. Without JavaScript it is a plain POST to Formspree; with JavaScript it
 // submits once via fetch, disables Send while sending, and keeps the typed text if sending fails.
-// Last changed: 2026-12-02
+// Last changed: 2026-12-03
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
@@ -8,7 +8,7 @@ import { useRef, useState, type FormEvent } from "react";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "mt-2 block w-full border border-input bg-transparent px-3 py-2.5 text-base placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "mt-2 block w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-base placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const label = "block text-sm font-medium";
 
 export function InquiryForm({ action, email }: { action: string; email: string }) {
@@ -80,7 +80,7 @@ export function InquiryForm({ action, email }: { action: string; email: string }
       <button
         type="submit"
         disabled={status === "sending"}
-        className="bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:opacity-60"
+        className="btn btn-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send"}
       </button>

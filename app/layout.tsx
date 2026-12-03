@@ -1,5 +1,6 @@
-// Root layout: self-hosted Funnel Display (headings) and Funnel Sans (body), site header and footer,
-// and Vercel Web Analytics (page views; no cookies). Last changed: 2026-12-03
+// Root layout: self-hosted Funnel Display (headings), Funnel Sans (body) and Caveat (margin notes), the
+// floating header, footer, motion settings and Vercel Web Analytics (page views; no cookies).
+// Last changed: 2026-12-03
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -8,6 +9,8 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { visibleConcepts } from "@/lib/content";
 import { SiteFooter } from "@/components/site-footer";
+import { MotionProvider } from "@/components/fx";
+import type { NavLink } from "@/components/site-header";
 
 const display = localFont({
   src: "./fonts/funnel-display.woff2",
@@ -19,8 +22,13 @@ const sans = localFont({
   variable: "--font-funnel-sans",
 });
 
+const hand = localFont({
+  src: "./fonts/caveat.woff2",
+  variable: "--font-caveat",
+});
+
 export const metadata: Metadata = {
-  title: "Dawid Pankiewicz · iOS apps and websites",
+  title: { default: "Dawid Pankiewicz · iOS apps and websites", template: "%s · Dawid Pankiewicz" },
   description:
     "High school developer in the Chicago area. I build iPhone apps and websites for small businesses.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dawidapps.dev"),
@@ -29,19 +37,20 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const nav: NavLink[] = [
+    { label: "Work", href: "/work" },
+    ...(visibleConcepts().length > 0 ? [{ label: "Websites", href: "/websites" }] : []),
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ];
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable}`}>
       <body>
-        <SiteHeader
-          nav={[
-            { label: "Work", href: "/#work" },
-            ...(visibleConcepts().length > 0 ? [{ label: "Websites", href: "/#websites" }] : []),
-            { label: "About", href: "/#about" },
-            { label: "Contact", href: "/#contact" },
-          ]}
-        />
-        <main>{children}</main>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader nav={nav} />
+          <main>{children}</main>
+          <SiteFooter nav={nav} />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

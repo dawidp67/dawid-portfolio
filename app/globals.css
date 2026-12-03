@@ -1,13 +1,17 @@
-/* Global styles: Tailwind v4 + shadcn design tokens for the picked look,
-   variant A (editorial) in a dark, warm palette. Dark only, square corners.
-   Last changed: 2026-12-01 */
+/* Global styles: Tailwind v4 + shadcn tokens. Two section tones alternate down every page, the way
+   the Studio site (getstudio.app) does it: warm charcoal (.tone-dark) and paper cream (.tone-cream).
+   Every component reads the tokens below, so wrapping a section in a tone re-skins it.
+   Effects borrowed from the Studio site: sections that slide over each other with rounded tops, words that
+   rise into place, paragraphs that light up word by word as you scroll, hand-drawn marks, rolling button
+   labels and a frosted header. Every animation is off under prefers-reduced-motion.
+   Last changed: 2026-12-03 */
 
 @import "tailwindcss";
 
-/* Contrast on --background #14120f: foreground 16.3:1, muted-foreground 7.3:1,
-   faint 5.0:1, input 3.2:1, destructive 5.5:1. Border is decorative (1.5:1). */
-:root {
-  color-scheme: dark;
+/* Contrast on #14120f: foreground 16.3:1, muted 7.3:1, faint 5.0:1, gold 9.1:1.
+   On #f4eee4: foreground 15.2:1, muted 6.6:1, faint 4.6:1, gold 5.6:1. */
+:root,
+.tone-dark {
   --background: #14120f;
   --foreground: #f3efe6;
   --card: #1c1a16;
@@ -16,18 +20,56 @@
   --popover-foreground: #f3efe6;
   --primary: #f3efe6;
   --primary-foreground: #14120f;
+  --primary-hover: #f2c879;
   --secondary: #24211c;
   --secondary-foreground: #f3efe6;
   --muted: #1c1a16;
   --muted-foreground: #a8a194;
-  --faint: #8a8478; /* second half of the headline, list numbers */
-  --accent: #24211c; /* hover surface only; the site has no accent colour */
+  --faint: #8a8478;
+  --accent: #24211c;
   --accent-foreground: #f3efe6;
+  --gold: #e9b45c;
   --destructive: #f2555a;
   --border: #38332c;
   --input: #6b645a;
-  --ring: #f3efe6;
-  --radius: 0rem;
+  --ring: #e9b45c;
+  --radius: 0.875rem;
+}
+
+.tone-cream {
+  --background: #f4eee4;
+  --foreground: #1b1814;
+  --card: #fbf7f0;
+  --card-foreground: #1b1814;
+  --popover: #fbf7f0;
+  --popover-foreground: #1b1814;
+  --primary: #1b1814;
+  --primary-foreground: #f4eee4;
+  --primary-hover: #3b342b;
+  --secondary: #e9e0d2;
+  --secondary-foreground: #1b1814;
+  --muted: #ece4d7;
+  --muted-foreground: #5c5347;
+  --faint: #776c5e;
+  --accent: #e9e0d2;
+  --accent-foreground: #1b1814;
+  --gold: #94571a;
+  --destructive: #b4232a;
+  --border: #d9cdbb;
+  --input: #8f8475;
+  --ring: #94571a;
+}
+
+:root {
+  color-scheme: dark;
+}
+.tone-dark,
+.tone-cream {
+  background: var(--background);
+  color: var(--foreground);
+}
+.tone-cream {
+  color-scheme: light;
 }
 
 @theme inline {
@@ -44,6 +86,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-faint: var(--faint);
+  --color-gold: var(--gold);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -59,9 +102,11 @@
   /* next/font sets --font-funnel-* on <html> (see layout.tsx). */
   --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+  /* Handwriting for margin notes only (Caveat, SIL OFL, self-hosted). */
+  --font-hand: var(--font-caveat), cursive;
 
   /* Type scale: hero 44px on phones up to 104px; project titles 24px to 36px. */
-  --text-hero: clamp(2.75rem, 1.25rem + 6.5vw, 6.5rem);
+  --text-hero: clamp(2.9rem, 1.25rem + 7vw, 7rem);
   --text-hero--line-height: 0.98;
   --text-hero--letter-spacing: -0.03em;
   --text-title: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
@@ -75,42 +120,212 @@
 }
 
 @layer base {
+  html {
+    background: #14120f;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    text-wrap: balance;
   }
-
+  p {
+    text-wrap: pretty;
+  }
   * {
     border-color: var(--border);
   }
-}
-
-/* Motion: subtle and CSS only. Hero fades up on load; .reveal fades up as it scrolls into view
-   (scroll-driven, no JS). Nothing animates under prefers-reduced-motion: reduce. */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rise {
-    from {
-      opacity: 0;
-      translate: 0 1.25rem;
+  ::selection {
+    background: var(--gold);
+    color: #14120f;
+  }
+  :focus-visible {
+    outline-color: var(--ring);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    /* Scroll-in effects (components/fx.tsx) start hidden; show them in place instead. */
+    [data-fx] {
+      opacity: 1 !important;
+      transform: none !important;
+      stroke-dasharray: none !important;
+      stroke-dashoffset: 0 !important;
     }
   }
+}
 
-  .hero-in {
-    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
   }
-  .hero-in-late {
-    animation: rise 700ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .section-pad {
+    padding-block: clamp(5rem, 11vw, 9rem);
   }
 
-  @supports (animation-timeline: view()) {
+  /* Pill buttons with a rolling label (see <Slide>). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 0.8rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+  .btn-quiet {
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+  .btn-quiet:hover {
+    background: var(--accent);
+  }
+  .btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  /* Two stacked copies of a label: hovering the link rolls the first up and the second into place. */
+  .slide {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .slide > span {
+    grid-area: 1 / 1;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide > span + span {
+    transform: translateY(110%);
+  }
+  :where(a, button):hover .slide > span:first-child,
+  :where(a, button):focus-visible .slide > span:first-child {
+    transform: translateY(-110%);
+  }
+  :where(a, button):hover .slide > span + span,
+  :where(a, button):focus-visible .slide > span + span {
+    transform: translateY(0);
+  }
+
+  /* Frosted glass for the floating header and its menu. */
+  .glass {
+    background: rgba(28, 26, 22, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.14),
+      0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Scroll-driven effects, run by the browser's own scrolling (no JS listeners). Browsers without scroll
+   timelines get the still layout. Section drift/dim is for mouse and trackpad devices only. */
+@keyframes sx-drift {
+  to {
+    transform: translateY(180px);
+  }
+}
+@keyframes sx-dim {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+@keyframes word-in {
+  from {
+    opacity: 0.14;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+.sx-dim {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* A section drifts and dims from when its bottom reaches the bottom of the screen until it has gone. */
+    .sx {
+      view-timeline: --sx block;
+    }
+    .sx-drift {
+      animation: sx-drift linear both;
+      animation-timeline: --sx;
+      animation-range: cover calc(100% - 100vh) cover 100%;
+    }
+    .sx-dim {
+      display: block;
+      animation: sx-dim linear both;
+      animation-timeline: --sx;
+      animation-range: cover calc(100% - 100vh) cover 100%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Word by word: --a/--b are each word's slice of the paragraph's pass through the screen. */
+    .tr {
+      view-timeline: --tr block;
+    }
+    .tr-word {
+      animation: word-in linear both;
+      animation-timeline: --tr;
+      animation-range: cover var(--a) cover var(--b);
+    }
     .reveal {
       animation: rise linear both;
       animation-timeline: view();
