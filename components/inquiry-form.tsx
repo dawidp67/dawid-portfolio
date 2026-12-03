@@ -67,6 +67,7 @@ export function InquiryForm({ action, email }: { action: string; email: string }
         <label htmlFor="inq-message" className={label}>What do you need?</label>
         <textarea id="inq-message" name="message" required rows={5} className={field} />
       </div>
+      <input type="hidden" name="_subject" value="New website inquiry from dawidapps.dev" />
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       {status === "error" && (
         <p role="alert" className="text-destructive">
