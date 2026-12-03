@@ -1,8 +1,9 @@
-// Root layout: self-hosted Funnel Display (headings) and Funnel Sans (body), site header and footer.
-// Last changed: 2026-12-03
+// Root layout: self-hosted Funnel Display (headings) and Funnel Sans (body), site header and footer,
+// and Vercel Web Analytics (page views; no cookies). Last changed: 2026-12-03
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { visibleConcepts } from "@/lib/content";
@@ -41,6 +42,7 @@ export default function RootLayout({
         />
         <main>{children}</main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
