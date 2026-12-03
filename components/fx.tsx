@@ -1,5 +1,5 @@
 // Motion effects adapted from the Studio website (studio/website/src/components/Fx.tsx): words that rise
-// into place, hand-drawn marks that draw themselves, margin notes and fade-ins. All follow the visitor's
+// into place, hand-drawn marks that draw themselves, italic margin notes and fade-ins. All follow the visitor's
 // reduce-motion setting: <MotionProvider> stops the movement, and globals.css shows every [data-fx] element
 // in place from the first paint, so nothing waits on an animation. Last changed: 2026-12-03
 "use client";
@@ -111,13 +111,13 @@ export function Scribble({
   );
 }
 
-/** A handwritten margin note. Decorative: the same fact is always in the real text nearby. */
+/** A margin note in italic serif. Decorative: the same fact is always in the real text nearby. */
 export function HandNote({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <motion.span
       aria-hidden
       data-fx
-      className={`pointer-events-none absolute whitespace-nowrap font-hand text-[1.6rem] leading-none text-gold ${className}`}
+      className={`pointer-events-none absolute whitespace-nowrap font-note text-[1.4rem] italic leading-none text-gold ${className}`}
       initial={{ opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}

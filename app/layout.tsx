@@ -1,4 +1,4 @@
-// Root layout: self-hosted Funnel Display (headings), Funnel Sans (body) and Caveat (margin notes), the
+// Root layout: self-hosted Funnel Display (headings), Funnel Sans (body) and Instrument Serif italic (margin notes), the
 // floating header, footer, motion settings and Vercel Web Analytics (page views; no cookies).
 // Last changed: 2026-12-03
 
@@ -22,9 +22,10 @@ const sans = localFont({
   variable: "--font-funnel-sans",
 });
 
-const hand = localFont({
-  src: "./fonts/caveat.woff2",
-  variable: "--font-caveat",
+const note = localFont({
+  src: "./fonts/instrument-serif-italic.woff2",
+  style: "italic",
+  variable: "--font-note-face",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +45,7 @@ export default function RootLayout({
     { label: "Contact", href: "/contact" },
   ];
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${note.variable}`}>
       <body>
         <MotionProvider>
           <SiteHeader nav={nav} />

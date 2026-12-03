@@ -104,3 +104,17 @@ export function Screen({ src, alt, width, height, className = "" }: { src: strin
     </div>
   );
 }
+
+/** Award-style badges for a project (gold outline pills). Renders nothing when there are none. */
+export function Highlights({ items, className = "" }: { items?: string[]; className?: string }) {
+  if (!items?.length) return null;
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((h) => (
+        <li key={h} className="rounded-full border border-gold/50 px-3 py-1 text-sm font-medium text-gold">
+          {h}
+        </li>
+      ))}
+    </ul>
+  );
+}

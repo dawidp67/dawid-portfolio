@@ -8,7 +8,7 @@ import { projects } from "@/content/projects";
 import { ABOUT } from "@/content/site";
 import { visibleConcepts } from "@/lib/content";
 import { FadeIn, HandNote, RevealText, Scribble } from "@/components/fx";
-import { Phone, ScrollLit, Screen, Section, Slide } from "@/components/ui-bits";
+import { Highlights, Phone, ScrollLit, Screen, Section, Slide } from "@/components/ui-bits";
 import { BeforeAfter } from "@/components/before-after";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
@@ -96,6 +96,7 @@ export default function Home() {
                 <p className="eyebrow">{studio.category} · {studio.status}</p>
                 <h3 className="mt-4 text-[clamp(2rem,1.4rem+2vw,3rem)] font-medium tracking-[-0.03em]">{studio.name}</h3>
                 <p className="mt-4 max-w-md text-lg text-muted-foreground">{studio.tagline}</p>
+                <Highlights items={studio.highlights} className="mt-6" />
               </div>
               <span className="inline-flex items-center gap-2 text-sm font-medium">
                 <Slide>Read the case study</Slide> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -117,7 +118,7 @@ export default function Home() {
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {[
-              { p: grader, visual: <Screen src={grader.shots[1].src} alt={grader.shots[1].alt} width={1440} height={900} className="w-[115%] max-w-none translate-x-6 translate-y-6 transition-transform duration-700 group-hover:translate-y-2" /> },
+              { p: grader, visual: <Screen src={grader.shots[0].src} alt={grader.shots[0].alt} width={grader.shots[0].width} height={grader.shots[0].height} className="w-[115%] max-w-none translate-x-6 translate-y-6 transition-transform duration-700 group-hover:translate-y-2" /> },
               { p: hub, visual: <Phone src={hub.shots[2].src} alt={hub.shots[2].alt} className="mx-auto w-40 translate-y-16 transition-transform duration-700 group-hover:translate-y-10" /> },
             ].map(({ p, visual }) => (
               <Link key={p.id} href={`/work/${p.id}`} className={`group flex flex-col overflow-hidden rounded-[2rem] border bg-card ${focus}`}>

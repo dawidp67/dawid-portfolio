@@ -30,7 +30,7 @@ export default function AboutPage() {
             text={intro}
             className="max-w-5xl font-display text-[clamp(1.9rem,1rem+3.2vw,3.6rem)] font-medium leading-[1.12] tracking-[-0.025em]"
           />
-          <div className="mt-20 grid gap-10 md:grid-cols-3">
+          <div className="mt-20 grid max-w-4xl gap-10 md:grid-cols-2">
             {rest.map(([h, body]) => (
               <FadeIn key={h} y={14}>
                 <h2 className="eyebrow">{h}</h2>

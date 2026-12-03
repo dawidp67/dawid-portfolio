@@ -11,6 +11,10 @@ export const projects: Project[] = [
     "tagline": "A study planner that schedules your work before the deadline, not on it.",
     "category": "iOS app · Swift",
     "status": "Coming to the App Store",
+    "highlights": [
+      "D214 App Competition winner",
+      "Presented at Apple"
+    ],
     "stats": [
       [
         "Platform",
@@ -73,10 +77,6 @@ export const projects: Project[] = [
       [
         "What I built",
         "A SwiftUI app with a scheduler that puts each task on the lightest day before it's due, inside a 7-day window and a daily task limit, with strict, balanced or relaxed pacing. It also reads your timetable from a photo, blocks distracting apps during Focus Mode with Apple's Screen Time framework, and has Home and Lock Screen widgets plus a Live Activity."
-      ],
-      [
-        "The hard part",
-        "Dates. A UTC vs. Central time bug made tasks silently disappear from the Today screen, and fixing it meant tracing every place a date crossed between the app and the server. The other was security: anything that needs a secret, like the AI key or Apple's sign-in key, runs in server functions that only ever act on the signed-in user."
       ],
       [
         "Stack",
@@ -143,16 +143,9 @@ export const projects: Project[] = [
       {
         "src": "/shots/grader-submit.webp",
         "width": 1440,
-        "height": 900,
+        "height": 836,
         "frame": "browser",
         "alt": "A student submission showing 2 of 3 tests passed."
-      },
-      {
-        "src": "/shots/grader-gradebook.webp",
-        "width": 1440,
-        "height": 900,
-        "frame": "browser",
-        "alt": "The teacher's gradebook."
       },
       {
         "src": "/shots/grader-editor.webp",

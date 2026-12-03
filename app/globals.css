@@ -102,8 +102,8 @@
   /* next/font sets --font-funnel-* on <html> (see layout.tsx). */
   --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
-  /* Handwriting for margin notes only (Caveat, SIL OFL, self-hosted). */
-  --font-hand: var(--font-caveat), cursive;
+  /* Margin notes only: Instrument Serif italic (SIL OFL, self-hosted). */
+  --font-note: var(--font-note-face), ui-serif, Georgia, serif;
 
   /* Type scale: hero 44px on phones up to 104px; project titles 24px to 36px. */
   --text-hero: clamp(2.9rem, 1.25rem + 7vw, 7rem);
@@ -300,20 +300,22 @@
 
 @supports (animation-timeline: view()) {
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    /* A section drifts and dims from when its bottom reaches the bottom of the screen until it has gone. */
+    /* A section drifts and dims as it leaves: from when its top reaches the top of the screen (or, if it is
+       taller than the screen, its bottom reaches the bottom) until it has gone. A short page-top hero never
+       starts already pushed down under the next section. */
     .sx {
       view-timeline: --sx block;
     }
     .sx-drift {
       animation: sx-drift linear both;
       animation-timeline: --sx;
-      animation-range: cover calc(100% - 100vh) cover 100%;
+      animation-range: exit 0% exit 100%;
     }
     .sx-dim {
       display: block;
       animation: sx-dim linear both;
       animation-timeline: --sx;
-      animation-range: cover calc(100% - 100vh) cover 100%;
+      animation-range: exit 0% exit 100%;
     }
   }
   @media (prefers-reduced-motion: no-preference) {

@@ -19,9 +19,8 @@ export const INCLUDED: string[] = [
 
 export const ABOUT: [string, string][] = [
   ["Hi", "I'm Dawid Pankiewicz, a high school sophomore in Des Plaines, Illinois. I mostly build iOS apps in Swift, plus web tools when a problem calls for one."],
-  ["What I care about", "Building things people actually use. My favorite projects started with a real person who had a problem: my CS teacher grading by hand, my football coach memorizing plays."],
+  ["What I care about", "Building things people actually use. My favorite projects started with a real person who had a problem."],
   ["Next", "Taking AP Computer Science A next year, working through USACO, and getting Studio on the App Store."],
-  ["Outside of code", "Volleyball, sim racing, and spending time in Poland with family."],
 ];
 
 export const TIMELINE: TimelineEntry[] = [

@@ -9,7 +9,7 @@ import { projects } from "@/content/projects";
 import { hasDetailPage, isTodo } from "@/lib/content";
 import { FadeIn } from "@/components/fx";
 import { PageHero } from "@/components/page-hero";
-import { Phone, Screen, Section } from "@/components/ui-bits";
+import { Phone, Screen, Section, Highlights } from "@/components/ui-bits";
 import type { Project } from "@/content/types";
 
 export const metadata: Metadata = {
@@ -62,6 +62,7 @@ function Tile({ p, wide }: { p: Project; wide: boolean }) {
         </div>
         <h2 className="mt-3 text-[clamp(1.6rem,1.2rem+1.4vw,2.25rem)] font-medium tracking-[-0.02em]">{p.title ?? p.name}</h2>
         {!isTodo(p.tagline) && <p className="mt-2 max-w-lg text-muted-foreground">{p.tagline}</p>}
+        <Highlights items={p.highlights} className="mt-4" />
       </div>
       <div className={`mt-auto ${wide ? "h-72 sm:h-80" : "h-64"}`}>
         <Visual p={p} />

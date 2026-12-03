@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { detailProjects, isTodo, visible } from "@/lib/content";
 import { FadeIn, RevealText } from "@/components/fx";
-import { Phone, Screen, Section, Slide } from "@/components/ui-bits";
+import { Highlights, Phone, Screen, Section, Slide } from "@/components/ui-bits";
 import { Todo } from "@/components/todo";
 
 export const dynamicParams = false;
@@ -50,6 +50,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.title ?? p.name}
           </RevealText>
           <p className="mt-6 max-w-2xl text-lead text-muted-foreground">{isTodo(p.tagline) ? <Todo>{p.tagline}</Todo> : p.tagline}</p>
+          <Highlights items={p.highlights} className="mt-6" />
 
           {stats.length > 0 && (
             <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3">
