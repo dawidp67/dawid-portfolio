@@ -282,7 +282,7 @@
 }
 @keyframes word-in {
   from {
-    opacity: 0.14;
+    opacity: 0.5; /* 3:1 against both backgrounds, so unlit words stay readable */
   }
   to {
     opacity: 1;
