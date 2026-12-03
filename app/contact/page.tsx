@@ -1,11 +1,12 @@
 // /contact: the website offer (exact prices and what's included) beside the inquiry form, or an email
-// link (plus GitHub) until the Formspree ID is set.
+// link (plus GitHub) until the Formspree ID is set; then the three steps from first message to a live site.
 // Last changed: 2026-12-03
 
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import { CARE_PLAN_MONTHLY, CONTACT_EMAIL, GITHUB_URL, INCLUDED, PRICE_FROM } from "@/content/site";
+import { CARE_PLAN_MONTHLY, CONTACT_EMAIL, GITHUB_URL, INCLUDED, PRICE_FROM, PROCESS } from "@/content/site";
 import { formspreeAction, isTodo, visible } from "@/lib/content";
+import { FadeIn, RevealText } from "@/components/fx";
 import { PageHero } from "@/components/page-hero";
 import { Section } from "@/components/ui-bits";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -66,6 +67,25 @@ export default function ContactPage() {
               </>
             )}
           </div>
+        </div>
+      </Section>
+
+      <Section tone="dark">
+        <div className="shell section-pad">
+          <RevealText className="text-[clamp(2.2rem,1.2rem+3.6vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+            How it works.
+          </RevealText>
+          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+            {PROCESS.map(([title, body], i) => (
+              <li key={title} className="border-t pt-6">
+                <FadeIn y={14} delay={i * 0.08}>
+                  <p className="font-display text-sm font-medium tabular-nums text-gold">0{i + 1}</p>
+                  <h2 className="mt-4 text-2xl font-medium tracking-[-0.02em]">{title}</h2>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{body}</p>
+                </FadeIn>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
     </>

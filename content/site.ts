@@ -1,4 +1,4 @@
-// Site-wide facts: contact details, prices, About text and the timeline.
+// Site-wide facts: contact details, prices, the steps on /contact, About text and the timeline.
 // Last changed: 2026-12-03
 
 import type { TimelineEntry } from "./types";
@@ -15,6 +15,13 @@ export const INCLUDED: string[] = [
   "A contact form that sends to your email",
   "Set up on your domain and live",
   "TODO: confirm with Dawid what else is included",
+];
+
+/** The three steps on /contact, from first message to a live site. [title, body] */
+export const PROCESS: [string, string][] = [
+  ["Tell me about your business", "Fill out the form. Within a couple of days I'll write back with what I'd build and what it costs."],
+  ["I design and build it", "Designed for phones first. You see it and tell me what to change before it goes live."],
+  ["It goes live", `On your own domain, with a contact form that sends to your email. After launch, the care plan is $${CARE_PLAN_MONTHLY}/month.`],
 ];
 
 export const ABOUT: [string, string][] = [

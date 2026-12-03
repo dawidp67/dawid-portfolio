@@ -17,7 +17,7 @@ import { Todo } from "@/components/todo";
 
 export const metadata: Metadata = {
   title: "Websites",
-  description: `Websites Dawid Pankiewicz has built for local businesses. Websites from $${PRICE_FROM}.`,
+  description: `Websites Dawid Pankiewicz has built for local businesses in the Chicago area. Websites from $${PRICE_FROM}.`,
 };
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
