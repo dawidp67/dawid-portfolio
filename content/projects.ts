@@ -147,16 +147,23 @@ export const projects: Project[] = [
       {
         "src": "/shots/grader-submit.webp",
         "width": 1440,
-        "height": 836,
+        "height": 900,
         "frame": "browser",
-        "alt": "A student submission showing 2 of 3 tests passed."
+        "alt": "A student's submission: 6 of 7 tests passed, with the teacher's hint on the failed test."
       },
       {
-        "src": "/shots/grader-editor.webp",
+        "src": "/shots/grader-overview.webp",
         "width": 1440,
         "height": 900,
         "frame": "browser",
-        "alt": "The assignment editor."
+        "alt": "The teacher's view of one assignment: who has started, the average score, and which test students miss most."
+      },
+      {
+        "src": "/shots/grader-gradebook.webp",
+        "width": 1440,
+        "height": 900,
+        "frame": "browser",
+        "alt": "The teacher's gradebook with scores and a late submission marked."
       }
     ],
     "sections": [

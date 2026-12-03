@@ -56,12 +56,11 @@ The domain `dawidapps.dev` is registered at name.com (DNS on name.com's nameserv
 
 ## Still to do
 
-- [ ] Resume PDF: add `public/resume.pdf`, set `RESUME_URL = "/resume.pdf"` in `content/site.ts`
 - [ ] Formspree: create the form and set `NEXT_PUBLIC_FORMSPREE_ID`
 - [ ] Ivaska Builders: Ken's OK (then `approved: true`) and 2–3 sentences on what changed
 - [ ] StopBy: pitch and sections (screenshots once it has a UI)
 - [ ] "What's included": anything beyond the three current items
 - [ ] Confirm the reply time in the form's thank-you message
 - [ ] Rang Productions: once the new site is live, set its `liveUrl` in `content/concepts.ts`
-- [ ] Python Grader: fresh screenshots
+- [ ] Python Grader: a line from the teacher (`quote` in `content/projects.ts`)
 - [ ] PickyUp: screenshots, if it gets a styled UI
