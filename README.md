@@ -50,6 +50,5 @@ The domain `dawidapps.dev` is registered at name.com (DNS on name.com's nameserv
 - [ ] "What's included": anything beyond the three current items
 - [ ] Confirm the reply time in the form's thank-you message
 - [ ] Domain: add `dawidapps.dev` and `www` in Vercel, then the A/CNAME records in name.com
-- [ ] Email: confirm a test email to `dawid@dawidapps.dev` arrives in Gmail
 - [ ] Studio: real App Store screenshots
 - [ ] PickyUp: screenshots
