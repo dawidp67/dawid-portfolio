@@ -46,6 +46,7 @@ Unapproved concepts (`approved: false`) are hidden in production too, along with
 Copy `.env.example` to `.env.local` for local testing.
 
 - `NEXT_PUBLIC_FORMSPREE_ID`: the Formspree form id (the part after `formspree.io/f/`). Without it the contact section shows an email link instead of the form.
+- `NEXT_PUBLIC_CLARITY_ID`: the Microsoft Clarity project id (set in Vercel for production only). It loads Clarity (heatmaps and recordings, form fields masked) and shows a one-line notice in the footer. Without it neither appears.
 - `NEXT_PUBLIC_SITE_URL`: the live URL, `https://dawidapps.dev`. Used for the social preview image links.
 
 ## Deploy
