@@ -139,7 +139,7 @@ export const projects: Project[] = [
       ],
       [
         "Submissions graded",
-        "TODO: total number of submissions graded so far"
+        "1,547"
       ]
     ],
     "links": [],
