@@ -1,12 +1,12 @@
 // Project case study, generated statically for projects that have real content: hero with facts and links,
-// real screenshots (phone screens in Apple's bezel), then the write-up section by section.
+// real screenshots (phone screens in Apple's bezel), an optional quote, then the write-up section by section.
 // Last changed: 2026-12-03
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { detailProjects, isTodo, visible } from "@/lib/content";
+import { detailProjects, isTodo, SHOW_TODOS, visible } from "@/lib/content";
 import { FadeIn, RevealText } from "@/components/fx";
 import { Highlights, Phone, Screen, Section, Slide } from "@/components/ui-bits";
 import { Todo } from "@/components/todo";
@@ -100,6 +100,16 @@ export default async function ProjectPage({ params }: Props) {
 
       <Section tone="cream">
         <div className="shell section-pad">
+          {p.quote && (SHOW_TODOS || (!isTodo(p.quote.text) && !isTodo(p.quote.by))) && (
+            <figure className="mb-16 max-w-4xl sm:mb-20">
+              <blockquote className="font-display text-[clamp(1.8rem,1rem+2.8vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.025em]">
+                {isTodo(p.quote.text) ? <Todo>{p.quote.text}</Todo> : <>&ldquo;{p.quote.text}&rdquo;</>}
+              </blockquote>
+              <figcaption className="mt-6 text-muted-foreground">
+                {isTodo(p.quote.by) ? <Todo>{p.quote.by}</Todo> : p.quote.by}
+              </figcaption>
+            </figure>
+          )}
           {sections.map(([h, body]) => (
             <section key={h} className="grid gap-4 border-b py-10 first:pt-0 last:border-0 sm:grid-cols-[14rem_1fr] sm:gap-10 sm:py-14">
               <h2 className="eyebrow pt-2">{h}</h2>

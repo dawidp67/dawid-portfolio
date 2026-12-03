@@ -122,6 +122,10 @@ export const projects: Project[] = [
     "name": "Grader",
     "title": "Python Grader",
     "tagline": "An autograder my AP CSP teacher uses with two classes.",
+    "quote": {
+      "text": "TODO: one line from Dawid's AP CSP teacher about the grader",
+      "by": "TODO: teacher's name, AP Computer Science Principles teacher"
+    },
     "category": "Web app · TypeScript",
     "status": "In use",
     "stats": [
@@ -134,8 +138,8 @@ export const projects: Project[] = [
         "Seconds per submit"
       ],
       [
-        "Load tested",
-        "24 students submitting at once"
+        "Submissions graded",
+        "TODO: total number of submissions graded so far"
       ]
     ],
     "links": [],

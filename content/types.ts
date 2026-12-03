@@ -12,6 +12,8 @@ export type Project = {
   tagline: string;
   category: string;
   status: string;
+  /** A line from someone who uses it. Hidden until both parts are filled in. */
+  quote?: { text: string; by: string };
   /** Awards and moments worth calling out, shown as badges. */
   highlights?: string[];
   stats: [string, string][];
