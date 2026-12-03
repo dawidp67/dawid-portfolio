@@ -94,7 +94,6 @@ export function InquiryForm({ action, email }: { action: string; email: string }
             <p className="mt-6 font-display text-[clamp(1.8rem,1.2rem+1.6vw,2.4rem)] font-medium leading-tight tracking-[-0.02em]">
               {firstName ? `Thanks, ${firstName}.` : "Thanks."}
             </p>
-            {/* TODO: confirm reply time with Dawid */}
             <p className="mt-3 text-lg text-muted-foreground">I got your message. I&apos;ll get back to you within a couple of days.</p>
             <Link href="/websites" className={`btn btn-quiet mt-8 ${focus}`}>
               <Slide>See my website work</Slide>
