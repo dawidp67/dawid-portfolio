@@ -1,4 +1,4 @@
-<!-- Last changed: 2026-12-02 -->
+<!-- Last changed: 2026-12-03 -->
 
 # Dawid Pankiewicz: portfolio
 
@@ -33,11 +33,13 @@ Unapproved concepts (`approved: false`) are hidden in production too, along with
 Copy `.env.example` to `.env.local` for local testing.
 
 - `NEXT_PUBLIC_FORMSPREE_ID`: the Formspree form id (the part after `formspree.io/f/`). Without it the contact section shows an email link instead of the form.
-- `NEXT_PUBLIC_SITE_URL`: the live URL, e.g. `https://example.dev`. Used for the social preview image links.
+- `NEXT_PUBLIC_SITE_URL`: the live URL, `https://dawidapps.dev`. Used for the social preview image links.
 
 ## Deploy
 
 Import `dawidp67/dawid-portfolio` into Vercel with the Next.js preset, set both environment variables for Production, and deploy.
+
+The domain `dawidapps.dev` is registered at name.com (DNS on name.com's nameservers). `dawid@dawidapps.dev` forwards to Gmail through name.com's MX and SPF records. When connecting the domain in Vercel, add only the A and CNAME records Vercel asks for and keep the existing MX and TXT records.
 
 ## Still to do
 
@@ -47,6 +49,7 @@ Import `dawidp67/dawid-portfolio` into Vercel with the Next.js preset, set both 
 - [ ] StopBy: pitch, sections and a real icon
 - [ ] "What's included": anything beyond the three current items
 - [ ] Confirm the reply time in the form's thank-you message
-- [ ] Domain: claim it, set `NEXT_PUBLIC_SITE_URL`, add it in Vercel
+- [ ] Domain: add `dawidapps.dev` and `www` in Vercel, then the A/CNAME records in name.com
+- [ ] Email: confirm a test email to `dawid@dawidapps.dev` arrives in Gmail
 - [ ] Studio: real App Store screenshots
 - [ ] PickyUp: screenshots

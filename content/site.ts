@@ -1,9 +1,9 @@
 // Site-wide facts: contact details, prices, About text and the timeline.
-// Last changed: 2026-12-01
+// Last changed: 2026-12-03
 
 import type { TimelineEntry } from "./types";
 
-export const CONTACT_EMAIL = "dawidsapps@gmail.com";
+export const CONTACT_EMAIL = "dawid@dawidapps.dev";
 export const GITHUB_URL = "https://github.com/dawidp67";
 export const RESUME_URL = "TODO: add public/resume.pdf";
 
