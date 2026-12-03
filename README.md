@@ -15,6 +15,16 @@ npm run lint
 npm run build   # production build, TODOs hidden
 ```
 
+## Link previews
+
+Each project page has its own preview image in `public/og/<id>.png`. After changing a project's name, tagline, badges or screenshots, run:
+
+```bash
+node --experimental-strip-types scripts/og-images.mts
+```
+
+It needs Playwright's Chromium (`npx playwright install chromium` once). Projects whose tagline is still a TODO are skipped and use the site-wide image, `app/opengraph-image.png`.
+
 ## Pages
 
 - `/`: intro, selected apps and the Rang Productions before/after.

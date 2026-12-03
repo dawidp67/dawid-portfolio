@@ -1,7 +1,10 @@
 // Project case study, generated statically for projects that have real content: hero with facts and links,
 // real screenshots (phone screens in Apple's bezel), an optional quote, then the write-up section by section.
+// Link previews use public/og/<id>.png when scripts/og-images.mts has made one.
 // Last changed: 2026-12-03
 
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +26,18 @@ export const generateStaticParams = () => detailProjects().map((p) => ({ id: p.i
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = find((await params).id);
   if (!p) return {};
-  return { title: p.title ?? p.name, description: isTodo(p.tagline) ? undefined : p.tagline };
+  const title = p.title ?? p.name;
+  const description = isTodo(p.tagline) ? undefined : p.tagline;
+  // Per-project preview from scripts/og-images.mts; without one, the site-wide preview is used.
+  const og = `/og/${p.id}.png`;
+  if (!existsSync(join(process.cwd(), "public", og))) return { title, description };
+  const images = [{ url: og, width: 1200, height: 630, alt: `${title}: ${description ?? p.category}` }];
+  return {
+    title,
+    description,
+    openGraph: { title: `${title} · Dawid Pankiewicz`, description, images },
+    twitter: { card: "summary_large_image", title: `${title} · Dawid Pankiewicz`, description, images },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
