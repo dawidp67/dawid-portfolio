@@ -181,6 +181,34 @@ Then design the home page's first screen, take screenshots (see 5.4), and only t
 - Don't hide the phone number or hours inside a menu.
 - No animation that delays reading: content is visible immediately; motion only decorates it.
 
+### 5.4b It must not look AI-made
+
+People now recognise AI-generated sites at a glance, and to a customer "looks AI-made" reads as "cheap,
+didn't care". None of these, unless the client's brand really calls for one:
+
+- **Layout tells:** a centered hero with a pill badge above the headline ("✨ Fresh since 2012"), one
+  gradient word in the headline, and two buttons under it; a row of three or four identical cards,
+  each with an icon in a rounded square; every section built the same way (eyebrow, centered heading,
+  paragraph, grid of cards); a stats strip ("500+ happy customers"); a newsletter box in the footer.
+- **Visual tells:** purple, indigo or blue gradients; gradient text; glowing blurred blobs, dot grids
+  or "glass" panels; everything in a card with the same soft shadow and the same big radius; hover lift
+  on every card; generic icon sets standing in for photos; emoji in headings; one font at one weight.
+- **Motion tells:** every block fading up in exactly the same way. Use the rise and fade effects on a
+  few things that deserve them (the hero, a section heading or two), not on everything.
+- **Copy tells:** "Elevate", "Unlock", "Seamless", "Discover", "Experience the difference",
+  "Where tradition meets innovation", "Crafted with passion"; three-word slogans ("Fresh. Local.
+  Delicious."); lots of em dashes; headings that could belong to any business. Use the owner's own
+  words and specific facts instead ("Teresa starts baking at 4 AM").
+- **Image tells:** AI-generated or glossy stock photos (too perfect, odd hands, plastic-looking food).
+  Real photos only (section 3).
+- **Fake proof:** invented reviews, star ratings, counts or "as seen in" logos (section 3 already
+  bans these).
+
+What makes a site look designed by a person: real photos of the actual place; layouts that change
+from section to section (a full-bleed photo, then a menu set like a printed menu, then a split hours
+block); some asymmetry; type with a point of view; details only this business has (the awning's red,
+the box, the handwriting on the price cards); and copy that sounds like the owner talking.
+
 ### 5.5 Design review (before Dawid sees anything)
 
 Do this for the first screen, again for the whole site before the preview link goes to Dawid, and
@@ -200,6 +228,7 @@ after any big change.
    | Space and alignment | Consistent rhythm; nothing cramped; edges line up |
    | Colour | Matches the brand; contrast passes; sections alternate with purpose |
    | Personality | Couldn't be mistaken for another business's site; the signature detail lands |
+| Not AI-looking | None of the 5.4b tells; a stranger would guess a person designed it for this business |
    | Details | Hover and focus states, motion, favicon, preview image, 404 all finished |
    | The owner | They'd proudly send the link to a customer |
 
