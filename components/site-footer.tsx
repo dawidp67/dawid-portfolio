@@ -1,4 +1,4 @@
-// Site footer: a closing call to action, then page links, Resume (once a real file exists), GitHub and Email, and a line saying
+// Site footer: a closing call to action, then page links, Resume (once a real file exists), GitHub and Email, a Privacy link, and a line saying
 // Clarity is used (when it is on).
 // The call to action jumps straight to the inquiry form. It slides up over the last section like the rest of the page.
 // Last changed: 2026-12-04
@@ -64,7 +64,12 @@ export function SiteFooter({ nav }: { nav: NavLink[] }) {
             </ul>
           </div>
         </div>
-        <p className="text-sm text-faint">{CONTACT_EMAIL}</p>
+        <p className="text-sm text-faint">
+          {CONTACT_EMAIL} ·{" "}
+          <Link href="/privacy" className={`rounded underline underline-offset-4 hover:text-foreground ${focus}`}>
+            Privacy
+          </Link>
+        </p>
         {CLARITY_ID && (
           <p className="mt-3 max-w-2xl text-sm text-faint">
             This site uses Microsoft Clarity to see how visitors use it (clicks and scrolling). Form entries aren&apos;t recorded.
