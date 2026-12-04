@@ -1,10 +1,10 @@
 // /contact: the website offer (exact prices and what's included) beside the inquiry form, or an email
-// link (plus GitHub) until the Formspree ID is set; then the three steps from first message to a live site.
-// Last changed: 2026-12-03
+// link (plus GitHub) until the Formspree ID is set; then the three steps from first message to a live site, and common questions.
+// Last changed: 2026-12-04
 
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
-import { CARE_PLAN_MONTHLY, CONTACT_EMAIL, GITHUB_URL, INCLUDED, PRICE_FROM, PROCESS } from "@/content/site";
+import { Check, Plus } from "lucide-react";
+import { CARE_PLAN_MONTHLY, CONTACT_EMAIL, GITHUB_URL, FAQ, INCLUDED, PRICE_FROM, PROCESS } from "@/content/site";
 import { formspreeAction, isTodo, visible } from "@/lib/content";
 import { FadeIn, RevealText } from "@/components/fx";
 import { PageHero } from "@/components/page-hero";
@@ -86,6 +86,25 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </Section>
+
+      <Section tone="cream">
+        <div className="shell section-pad grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <RevealText className="text-[clamp(2.2rem,1.2rem+3.6vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+            Questions.
+          </RevealText>
+          <div className="border-t">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="group border-b">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded py-6 text-xl font-medium tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <Plus className="size-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45" aria-hidden />
+                </summary>
+                <p className="max-w-2xl pb-6 text-lg leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </Section>
     </>

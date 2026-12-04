@@ -69,6 +69,6 @@ The domain `dawidapps.dev` is registered at name.com (DNS on name.com's nameserv
 
 - [ ] Ivaska Builders: Ken's OK (then `approved: true`) and 2–3 sentences on what changed
 - [ ] StopBy: pitch and sections (screenshots once it has a UI)
-- [ ] Rang Productions: once the new site is live, set its `liveUrl` in `content/concepts.ts`
+- [ ] Rang Productions: waiting on their rebrand. Then retake the after screenshots and set `liveUrl` in `content/concepts.ts` (that turns on the "Visit the site" button)
 - [ ] Python Grader: a line from the teacher (`quote` in `content/projects.ts`)
 - [ ] PickyUp: screenshots, if it gets a styled UI
