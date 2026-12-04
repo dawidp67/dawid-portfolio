@@ -1,5 +1,5 @@
 // The six portfolio projects, migrated word for word from the old app.js.
-// Last changed: 2026-12-03
+// Last changed: 2026-12-04
 
 import type { Project } from "./types";
 
@@ -139,7 +139,7 @@ export const projects: Project[] = [
       ],
       [
         "Submissions graded",
-        "1,547"
+        "1,655"
       ]
     ],
     "links": [],
