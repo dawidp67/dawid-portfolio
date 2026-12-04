@@ -1,0 +1,47 @@
+---
+// Privacy page (standard section 8). Plain language. Dawid confirms the wording with the owner.
+// Update it if the site adds analytics or anything else that collects data.
+// Last changed: 2026-12-04
+import Base from "../layouts/Base.astro";
+import Rise from "../components/Rise.astro";
+import { site } from "../lib/site";
+
+const sections = [
+  [
+    "The contact form",
+    `When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask.`,
+  ],
+  [
+    "Visiting the site",
+    "The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site.",
+  ],
+];
+---
+
+<Base title="Privacy" description={`What the ${site.name} website collects and how to have it deleted.`}>
+  <section class="tone-dark pb-24">
+    <div class="shell pt-10 md:pt-16">
+      <p class="eyebrow text-accent">Privacy</p>
+      <Rise as="h1" text="What this site collects." class="mt-6 text-section font-medium" />
+      <p class="mt-6 text-on-dark-muted">Last updated TODO date.</p>
+    </div>
+  </section>
+  <section class="tone-light overlap">
+    <div class="shell section-pad">
+      <div class="max-w-3xl">
+        {sections.map(([h, body]) => (
+          <div class="grid gap-3 border-b border-line-light py-8 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-10">
+            <h2 class="eyebrow pt-1.5 text-on-light-muted">{h}</h2>
+            <p class="text-lg leading-relaxed">{body}</p>
+          </div>
+        ))}
+        <div class="grid gap-3 py-8 sm:grid-cols-[13rem_1fr] sm:gap-10">
+          <h2 class="eyebrow pt-1.5 text-on-light-muted">Questions</h2>
+          <p class="text-lg leading-relaxed">
+            Email <a href={`mailto:${site.email}`} class="link">{site.email}</a> to ask what we have or to have it deleted.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

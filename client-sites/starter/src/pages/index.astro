@@ -1,0 +1,122 @@
+---
+// Home page, in the style of dawidapps.dev: a dark hero with the client's photos, then sections that
+// alternate light and dark and slide over each other: about, services, gallery, hours and location,
+// contact. The gallery takes 5 photos: one large, four small. A starting point: reshape it around the client's photos and design idea (standard 5.2).
+// Last changed: 2026-12-04
+import Base from "../layouts/Base.astro";
+import Rise from "../components/Rise.astro";
+import Photo from "../components/Photo.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site, hoursText, hoursSummary, telHref, fullAddress } from "../lib/site";
+const [hero1, hero2, hero3] = site.photos.hero;
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="tone-dark pb-24 md:pb-32">
+    <div class="shell grid items-end gap-12 pt-8 md:pt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div>
+        <p class="eyebrow text-accent">{site.category} · {site.address.city}</p>
+        <Rise as="h1" text={site.tagline} class="mt-6 text-hero font-medium" />
+        <p class="mt-8 max-w-xl text-lead text-on-dark-muted">{site.intro}</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href={telHref(site.phone)} class="btn btn-primary">Call {site.phone} <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={site.mapsUrl} class="btn btn-ghost">Get directions</a>
+        </div>
+        <p class="mt-8 text-sm leading-relaxed text-on-dark-muted">
+          {fullAddress}<br />{hoursSummary()}
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <Photo photo={hero1} eager class="col-span-2 aspect-[4/3] w-full rounded-[1.75rem]" />
+        <Photo photo={hero2} eager class="aspect-square w-full rounded-[1.75rem]" />
+        <Photo photo={hero3} eager class="aspect-square w-full rounded-[1.75rem]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="tone-light overlap" aria-labelledby="about">
+    <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 id="about" class="eyebrow text-on-light-muted lg:pt-3">About {site.name}</h2>
+      <div data-fade>
+        <p class="text-statement font-display font-medium">{site.aboutStatement}</p>
+        <p class="mt-8 max-w-2xl text-lead text-on-light-muted">{site.about}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="tone-dark overlap" aria-labelledby="services">
+    <div class="shell section-pad">
+      <p class="eyebrow text-accent">What we do</p>
+      <Rise id="services" text="Services." scroll class="mt-5 text-section font-medium" />
+      <ol class="mt-12 border-t border-line-dark">
+        {site.services.map((s, i) => (
+          <li data-fade class="group grid gap-3 border-b border-line-dark py-8 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-8">
+            <span class="font-display text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 class="text-2xl font-medium tracking-tight transition-colors group-hover:text-accent sm:text-3xl">{s.name}</h3>
+              <p class="mt-2 max-w-xl text-on-dark-muted">{s.description}</p>
+            </div>
+            {s.price && <p class="font-display text-lg">{s.price}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="tone-light overlap" aria-labelledby="gallery">
+    <div class="shell section-pad">
+      <p class="eyebrow text-accent-deep">A look inside</p>
+      <Rise id="gallery" text="See for yourself." scroll class="mt-5 text-section font-medium" />
+      <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        {site.photos.gallery.map((p, i) => (
+          <div data-fade class={i === 0 ? "col-span-2 md:row-span-2" : ""}>
+            <Photo photo={p} class="aspect-square h-full w-full rounded-[1.5rem]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours and location -->
+  <section class="tone-dark overlap" aria-labelledby="visit">
+    <div class="shell section-pad grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow text-accent">Visit</p>
+        <Rise id="visit" text="Come by." scroll class="mt-5 text-section font-medium" />
+        <p class="mt-8 text-lead">{fullAddress}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.mapsUrl} class="btn btn-primary">Get directions <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={telHref(site.phone)} class="btn btn-ghost">{site.phone}</a>
+        </div>
+      </div>
+      <dl data-fade class="self-end border-t border-line-dark">
+        {site.hours.map((d) => (
+          <div class="flex justify-between gap-6 border-b border-line-dark py-4">
+            <dt class="font-medium">{d.day}</dt>
+            <dd class={d.open ? "" : "text-on-dark-muted"}>{hoursText(d)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="tone-light overlap" aria-labelledby="contact">
+    <div class="shell section-pad grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <div>
+        <p class="eyebrow text-accent-deep">Contact</p>
+        <Rise id="contact" text="Send a message." scroll class="mt-5 text-section font-medium" />
+        <p class="mt-6 text-lead text-on-light-muted">
+          We'll get back to you soon. In a hurry? Call <a href={telHref(site.phone)} class="link text-on-light">{site.phone}</a>.
+        </p>
+      </div>
+      <div data-fade class="rounded-[2rem] border border-line-light bg-light-2 p-6 sm:p-10">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,28 @@
+---
+// One photo from site.json. While its src is still TODO, shows a striped block naming the photo needed.
+// Real photos: resized WebP in public/images/, location data stripped (standard section 6).
+// Last changed: 2026-12-04
+interface Props {
+  photo: { src: string; alt: string; width?: number; height?: number };
+  class?: string;
+  eager?: boolean;
+}
+const { photo, class: className = "", eager = false } = Astro.props;
+const missing = photo.src.startsWith("TODO");
+---
+
+{missing ? (
+  <div class={`photo-todo ${className}`} role="img" aria-label={photo.alt}>
+    <span>Photo needed: {photo.alt}</span>
+  </div>
+) : (
+  <img
+    src={photo.src}
+    alt={photo.alt}
+    width={photo.width}
+    height={photo.height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    class={`object-cover ${className}`}
+  />
+)}

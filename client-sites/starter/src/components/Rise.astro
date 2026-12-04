@@ -1,0 +1,22 @@
+---
+// A heading whose words rise into place (CSS only, see .rise in global.css). Screen readers get the
+// plain text via aria-label. Use scroll for headings below the first screen.
+// Last changed: 2026-12-04
+interface Props {
+  text: string;
+  as?: "h1" | "h2" | "p";
+  class?: string;
+  scroll?: boolean;
+  id?: string;
+}
+const { text, as: Tag = "h2", class: className = "", scroll = false, id } = Astro.props;
+const words = text.split(" ");
+---
+
+<Tag id={id} class={`rise ${className}`} aria-label={text} data-scroll={scroll ? "" : undefined}>
+  {words.map((w, i) => (
+    <>
+      <span class="w" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{i < words.length - 1 ? " " : ""}
+    </>
+  ))}
+</Tag>

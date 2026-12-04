@@ -1,0 +1,119 @@
+{
+  "url": "https://example.com",
+  "name": "TODO Business Name",
+  "category": "TODO Bakery & café",
+  "schemaType": "LocalBusiness",
+  "tagline": "TODO One line saying what the business does and where.",
+  "intro": "TODO One or two sentences under the headline: what they're known for, who it's for.",
+  "description": "TODO Two sentences for search results: what it is, the town, why people come.",
+  "about": "TODO A short paragraph about the business, in the owner's words.",
+  "aboutStatement": "TODO One strong sentence from the owner, shown large.",
+  "announcement": "",
+  "phone": "TODO (847) 555-0100",
+  "email": "TODO owner@example.com",
+  "address": {
+    "street": "TODO 123 Main St",
+    "city": "TODO Des Plaines",
+    "region": "IL",
+    "postalCode": "TODO 60016"
+  },
+  "mapsUrl": "TODO https://maps.google.com/?q=...",
+  "reviewUrl": "",
+  "hours": [
+    {
+      "day": "Monday",
+      "open": "09:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Tuesday",
+      "open": "09:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Wednesday",
+      "open": "09:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Thursday",
+      "open": "09:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Friday",
+      "open": "09:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Saturday",
+      "open": "10:00",
+      "close": "14:00"
+    },
+    {
+      "day": "Sunday",
+      "open": null,
+      "close": null
+    }
+  ],
+  "services": [
+    {
+      "name": "TODO Service one",
+      "description": "TODO What it is, in a sentence.",
+      "price": "TODO From $40"
+    },
+    {
+      "name": "TODO Service two",
+      "description": "TODO What it is, in a sentence.",
+      "price": ""
+    },
+    {
+      "name": "TODO Service three",
+      "description": "TODO What it is, in a sentence.",
+      "price": ""
+    }
+  ],
+  "social": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "formspreeId": "TODO",
+  "photos": {
+    "hero": [
+      {
+        "src": "TODO",
+        "alt": "TODO The best photo: the place, the work or the signature product"
+      },
+      {
+        "src": "TODO",
+        "alt": "TODO A second photo, a different subject"
+      },
+      {
+        "src": "TODO",
+        "alt": "TODO A third photo, ideally people at work"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "TODO",
+        "alt": "TODO Gallery photo 1"
+      },
+      {
+        "src": "TODO",
+        "alt": "TODO Gallery photo 2"
+      },
+      {
+        "src": "TODO",
+        "alt": "TODO Gallery photo 3"
+      },
+      {
+        "src": "TODO",
+        "alt": "TODO Gallery photo 4"
+      },
+      {
+        "src": "TODO",
+        "alt": "TODO Gallery photo 5"
+      }
+    ]
+  }
+}

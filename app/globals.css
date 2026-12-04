@@ -4,9 +4,11 @@
    Effects borrowed from the Studio site: sections that slide over each other with rounded tops, words that
    rise into place, paragraphs that light up word by word as you scroll, hand-drawn marks, rolling button
    labels and a frosted header. Every animation is off under prefers-reduced-motion.
-   Last changed: 2026-12-03 */
+   Last changed: 2026-12-04 */
 
 @import "tailwindcss";
+/* client-sites/ holds separate Astro projects; keep their classes out of this site's CSS. */
+@source not "../client-sites";
 
 /* Contrast on #14120f: foreground 16.3:1, muted 7.3:1, faint 5.0:1, gold 9.1:1.
    On #f4eee4: foreground 15.2:1, muted 6.6:1, faint 4.6:1, gold 5.6:1. */

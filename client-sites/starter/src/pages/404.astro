@@ -1,0 +1,20 @@
+---
+// Not-found page, in the site's style. Cloudflare serves 404.html for unknown paths.
+// Last changed: 2026-12-04
+import Base from "../layouts/Base.astro";
+import Rise from "../components/Rise.astro";
+import { site, telHref } from "../lib/site";
+---
+
+<Base title="Page not found" noindex>
+  <section class="tone-dark pb-32">
+    <div class="shell pt-16 md:pt-24">
+      <p class="eyebrow text-accent">404</p>
+      <Rise as="h1" text="That page isn't here." class="mt-6 max-w-4xl text-hero font-medium" />
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primary">Back to the home page <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={telHref(site.phone)} class="btn btn-ghost">Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

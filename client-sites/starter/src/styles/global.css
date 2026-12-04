@@ -1,0 +1,220 @@
+/* Global styles: Tailwind, the site's tokens and type scale, section tones, buttons, motion.
+   The look follows dawidapps.dev. Change the tokens and fonts for every client (standard 5.2):
+   the starter's look must never ship as is.
+   Motion is CSS only (no JavaScript): heading words rise on load, and blocks fade up as they scroll in
+   where the browser supports scroll-driven animations. Everything is visible without it, and it all
+   stops under prefers-reduced-motion.
+   Last changed: 2026-12-04 */
+
+@import "tailwindcss";
+
+@theme {
+  /* TODO Pick from the client's logo, storefront or best photos. Check contrast (4.5:1 for text). */
+  --color-dark: #14120f;
+  --color-dark-2: #1f1c18;
+  --color-on-dark: #f3efe6;
+  --color-on-dark-muted: #a8a194;
+  --color-light: #f4eee4;
+  --color-light-2: #fbf7f0;
+  --color-on-light: #1b1814;
+  --color-on-light-muted: #5c5347;
+  --color-line-dark: #38332c;
+  --color-line-light: #d9cdbb;
+  --color-accent: #e9b45c; /* on dark */
+  --color-accent-deep: #94571a; /* on light */
+
+  /* TODO Pick a pair that fits the client (standard 5.2). Self-hosted via @fontsource (Base.astro). */
+  --font-display: "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --text-hero: clamp(2.9rem, 1.25rem + 7vw, 7rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.035em;
+  --text-section: clamp(2.2rem, 1.2rem + 3.6vw, 4rem);
+  --text-section--line-height: 1.04;
+  --text-section--letter-spacing: -0.03em;
+  --text-statement: clamp(1.6rem, 1rem + 2.4vw, 2.9rem);
+  --text-statement--line-height: 1.18;
+  --text-statement--letter-spacing: -0.02em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--letter-spacing: 0.2em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .tone-light :focus-visible {
+    outline-color: var(--color-accent-deep);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .section-pad {
+    padding-block: clamp(5rem, 11vw, 9rem);
+  }
+  .eyebrow {
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Section tones. Each section after the first slides up over the one before with rounded corners. */
+  .tone-dark {
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+    --muted: var(--color-on-dark-muted);
+    --line: var(--color-line-dark);
+    --accent: var(--color-accent);
+  }
+  .tone-light {
+    background: var(--color-light);
+    color: var(--color-on-light);
+    --muted: var(--color-on-light-muted);
+    --line: var(--color-line-light);
+    --accent: var(--color-accent-deep);
+  }
+  .overlap {
+    position: relative;
+    margin-top: -2.5rem;
+    border-radius: 2.25rem 2.25rem 0 0;
+    box-shadow: 0 -30px 60px -30px rgb(0 0 0 / 0.45);
+  }
+  @media (min-width: 768px) {
+    .overlap {
+      margin-top: -3.5rem;
+      border-radius: 3.25rem 3.25rem 0 0;
+    }
+  }
+
+  /* Pill buttons; the arrow nudges on hover. */
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.975rem;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .btn .arrow {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--color-dark);
+  }
+  .tone-light .btn-primary {
+    color: var(--color-light);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover {
+    border-color: currentColor;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Missing photo: a striped block naming the photo needed. Never ships (TODO check). */
+  .photo-todo {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: repeating-linear-gradient(135deg, transparent 0 12px, color-mix(in srgb, var(--line) 55%, transparent) 12px 13px),
+      color-mix(in srgb, var(--line) 30%, transparent);
+  }
+}
+
+/* Motion */
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* <Rise>: each word sits in a mask and rises into place, staggered. */
+.rise .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.rise .w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise .w > span {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 55ms + 80ms);
+  }
+  @supports (animation-timeline: view()) {
+    /* Headings below the first screen rise as they scroll in. */
+    .rise[data-scroll] .w > span {
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+      animation-delay: 0s;
+    }
+    [data-fade] {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

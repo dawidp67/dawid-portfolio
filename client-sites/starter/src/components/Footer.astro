@@ -1,0 +1,30 @@
+---
+// Bottom of every page: name, address, phone, hours summary, social links, privacy link.
+// Last changed: 2026-12-04
+import { site, telHref, fullAddress } from "../lib/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="tone-dark overlap">
+  <div class="shell grid gap-10 py-16 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <p class="font-display text-2xl font-semibold tracking-tight">{site.name}</p>
+      <p class="mt-2 text-on-dark-muted">{site.category}</p>
+    </div>
+    <div class="space-y-2 text-sm">
+      <p class="eyebrow text-on-dark-muted">Find us</p>
+      <p><a href={site.mapsUrl} class="link">{fullAddress}</a></p>
+      <p><a href={telHref(site.phone)} class="link">{site.phone}</a></p>
+    </div>
+    <div class="space-y-2 text-sm">
+      <p class="eyebrow text-on-dark-muted">More</p>
+      <ul class="space-y-2">
+        {site.social.instagram && <li><a href={site.social.instagram} class="link">Instagram</a></li>}
+        {site.social.facebook && <li><a href={site.social.facebook} class="link">Facebook</a></li>}
+        {site.reviewUrl && <li><a href={site.reviewUrl} class="link">Leave a review</a></li>}
+        <li><a href="/privacy" class="link">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="text-sm text-on-dark-muted sm:col-span-3">© {year} {site.name}</p>
+  </div>
+</footer>

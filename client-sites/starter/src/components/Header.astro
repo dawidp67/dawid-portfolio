@@ -1,0 +1,28 @@
+---
+// Top of every page: optional announcement banner, the business name, section links (wider screens)
+// and a Call button that is always visible. No JavaScript menu: with few links, none is needed.
+// Last changed: 2026-12-04
+import { site, telHref } from "../lib/site";
+const links = [
+  ["Services", "/#services"],
+  ["Visit", "/#visit"],
+  ["Contact", "/#contact"],
+];
+---
+
+{site.announcement && (
+  <p class="bg-accent px-4 py-2.5 text-center text-sm font-semibold text-dark">{site.announcement}</p>
+)}
+<header class="tone-dark">
+  <div class="shell flex items-center justify-between gap-4 py-5">
+    <a href="/" class="font-display text-lg font-semibold tracking-tight sm:text-xl">{site.name}</a>
+    <nav aria-label="Main" class="flex items-center gap-7">
+      <ul class="hidden gap-7 text-sm text-on-dark-muted md:flex">
+        {links.map(([label, href]) => (
+          <li><a href={href} class="transition-colors hover:text-on-dark">{label}</a></li>
+        ))}
+      </ul>
+      <a href={telHref(site.phone)} class="btn btn-primary min-h-11 px-5 py-2 text-sm" style="--accent: var(--color-accent)">Call</a>
+    </nav>
+  </div>
+</header>

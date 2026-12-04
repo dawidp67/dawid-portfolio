@@ -1,5 +1,5 @@
 // ESLint flat config: Next.js core-web-vitals + TypeScript rules.
-// Last changed: 2026-12-01
+// Last changed: 2026-12-04
 
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "client-sites/**", // separate Astro projects with their own tooling
   ]),
 ]);
 
