@@ -15,6 +15,12 @@ npm run lint
 npm run build   # production build, TODOs hidden
 ```
 
+## Client sites
+
+`docs/client-site-standard.md` is the standard every session follows when building a client's website:
+stack and hosting, design do's and don'ts, security, privacy, the optional admin panel, and the launch
+checklist. Copy it into each client repo as `CLAUDE.md`.
+
 ## Link previews
 
 Each project page has its own preview image in `public/og/<id>.png`. After changing a project's name, tagline, badges or screenshots, run:

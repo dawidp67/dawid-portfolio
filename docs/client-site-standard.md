@@ -1,0 +1,292 @@
+# Client site standard
+
+The rules every session follows when building or changing a website for one of Dawid's clients.
+Copy this file into each client repo as `CLAUDE.md` (or link it from there). When this file and a
+client's own notes disagree, the client's notes win for that client; everything else here still applies.
+
+Last changed: 2026-12-04
+
+---
+
+## 1. Who does what
+
+- **Dawid** talks to the client, sets prices, approves designs, and says when something goes live.
+- **A session** (you) builds, tests and documents. You never contact a client, buy anything, create
+  accounts, change DNS, or point a live domain at a new build without Dawid saying so in the chat.
+- Dawid is a high school student. Keep explanations plain, say what you did and what is left, and
+  flag anything that needs a parent (accounts, payments, agreements).
+
+## 2. The offer you are building to
+
+| | |
+| --- | --- |
+| Base site | $450: home, about, services (or menu), contact. Phones first. |
+| Extras | $50 each: another page, a gallery, a full menu, a booking link section, a second language |
+| Simpler site | A single page can cost less. Build what was quoted, nothing more. |
+| Always included | Contact form to the owner's email · on their domain · set up so Google can find it · linked to their Google Business Profile |
+| Care plan | $35/month: Dawid hosts it, keeps it working, makes text and photo changes |
+| Handoff | The site moves to accounts in the client's name; later changes start at $20 |
+| Admin panel | Optional extra, priced by Dawid. See section 9. |
+
+If a request goes beyond what was quoted, stop and tell Dawid. Do not build it for free.
+
+## 3. Truth and content
+
+- **Every word, number, price, hour, award and review comes from the client or Dawid.** Never invent
+  testimonials, star ratings, "trusted by" counts, years in business, certifications or prices.
+- Missing content goes in as `TODO: <what is needed>` and must not ship. Before launch,
+  `grep -rn "TODO" src/` returns nothing.
+- No lorem ipsum, ever, not even in a preview the client sees.
+- Reviews: only real ones, quoted word for word, with the reviewer's first name and the source
+  (e.g. "Google review"). Ask Dawid to confirm the owner wants them shown.
+- Photos: only photos the client owns or gave permission for. Photos from their Google listing or
+  Instagram need the owner's OK (Dawid gets it). No stock photos unless the client asks. No AI-generated
+  people, food, places or products.
+- The business name, address and phone are written **exactly** as on their Google Business Profile,
+  everywhere (page text, footer, structured data). Google compares them.
+
+## 4. Stack and hosting
+
+- **Default: Astro, static output, Tailwind CSS.** It ships almost no JavaScript and suits a small
+  business site. Next.js with static export is fine if Dawid asks for it.
+- **Hosting: Cloudflare** (Pages, or Workers with static assets), connected to the GitHub repo so every
+  push to `main` deploys and every other branch gets a preview link. Never host a client site on
+  Dawid's free Vercel account: that plan doesn't allow business use.
+- Care plan clients: the Cloudflare project lives in Dawid's account. Handoff clients: in an account in
+  the client's name.
+- **Repo:** one private GitHub repo per client, named after the business (`rang-productions-site`).
+- **Contact form:** Formspree, one form per client, sending to the owner's email. Keep the honeypot
+  field (`_gotcha`) and a `_subject` line naming the site. The form must also work without JavaScript.
+- **No database and no server code** unless the admin panel (section 9) is part of the job.
+- Keep dependencies few. Add a package only when it saves real work, and say why in the commit.
+
+### Repo layout
+
+```
+src/
+  content/site.json     every editable fact: name, phone, hours, services, prices, links
+  pages/                one file per page
+  components/
+public/
+  images/               optimized photos (see 6. Performance)
+  _headers              security headers (see 7. Security)
+  robots.txt
+README.md               what this site is, how to run it, how to change common things
+CLAUDE.md               this standard (or a link to it) + client notes
+```
+
+Put every fact the owner might change (hours, prices, phone, menu items, announcement banner) in
+`src/content/site.json`, not scattered through pages. That makes text changes a one-line edit and is
+what the admin panel edits.
+
+## 5. Design
+
+### Do
+- **Design for a phone first.** Most visitors are on a phone, often in a hurry or in a car.
+- Put the three things people come for at the top on a phone: **what the business is, how to contact or
+  book, and where and when** (address and hours).
+- **One main action per page** (Call, Book, Get directions, or Send a message), styled as the main
+  button. A phone number is a `tel:` link. An address links to Google Maps directions.
+- Build the look from the client's logo and photos: 1 to 2 brand colours, plus neutrals.
+- At most two typefaces. Self-host them (`.woff2` in the repo). Check the licence allows web use.
+- Body text at least 16px, line length around 60 to 75 characters, generous spacing.
+- Real photos, cropped well, with useful `alt` text ("Fresh tamales on the counter at Rosa's", not
+  "image1").
+- A clear footer on every page: name, address, phone, hours, social links, and a line of copyright.
+- A favicon from the logo, a link preview (Open Graph) image, and a friendly 404 page.
+- Keep animation small and purposeful, and turn it off under `prefers-reduced-motion`.
+
+### Don't
+- No auto-playing carousels or sliders. Nobody waits for slide 3.
+- No pop-ups, chat bubbles, cookie walls or "subscribe" modals.
+- No auto-playing video or sound.
+- No stock photos of handshakes and laptops. No AI-looking icon sets or illustrations.
+- No text inside images (it can't be read by Google, screen readers or translation).
+- No light grey text on white, and no text over busy photos without a solid or dimmed backing.
+- No horizontal scrolling at any width down to 320px.
+- No "Welcome to our website!" headlines. Say what the business does in the first line.
+- Don't hide the phone number or hours inside a menu.
+- Don't copy another business's site, logo, wording or photos.
+
+## 6. Performance and accessibility
+
+Targets, checked with Lighthouse in mobile mode on the preview build before launch:
+
+| Check | Target |
+| --- | --- |
+| Performance | 90 or more |
+| Accessibility | 100 |
+| Best practices | 95 or more |
+| SEO | 100 |
+| Largest contentful paint | under 2.5 s |
+| Layout shift | under 0.1 |
+
+- Photos: resize to the largest size they are shown at (2× for retina), serve WebP or AVIF, set `width`
+  and `height`, lazy-load everything below the first screen.
+- **Strip location (EXIF/GPS) data from every photo** before it goes in the repo. Phone photos often
+  record where they were taken.
+- Accessibility to WCAG 2.2 AA:
+  - text contrast at least 4.5:1, or 3:1 for large text
+  - every control works with a keyboard, with a visible focus ring
+  - form fields have labels
+  - headings in order (one `h1` per page)
+  - `lang` set on `<html>`
+  - tap targets at least 44px
+- Test on a real phone through the preview link, not only in a desktop browser.
+
+## 7. Security
+
+- **No secrets in the repo, ever.** No API keys, tokens or passwords in code, `.env` files that are
+  committed, or the client's browser. Secrets go in Cloudflare's encrypted environment variables or
+  Worker secrets. Before every commit, check the diff for anything that looks like a key.
+- Never put a client's passwords or account logins in the repo, the README, a chat, or a document.
+  Logins belong in a password manager owned by the account holder.
+- Every account involved (GitHub, Cloudflare, domain registrar, Formspree) uses two-factor
+  authentication. Remind Dawid if one doesn't.
+- HTTPS everywhere: Cloudflare provides it. Redirect `www` to the main domain (or the reverse),
+  pick one, and use it in every link and the sitemap.
+- Add security headers in `public/_headers`:
+
+  ```
+  /*
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: strict-origin-when-cross-origin
+    Permissions-Policy: camera=(), microphone=(), geolocation=()
+    X-Frame-Options: DENY
+    Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://formspree.io; form-action https://formspree.io; frame-ancestors 'none'; base-uri 'self'
+  ```
+
+  - `connect-src` and `form-action` allow the contact form to reach Formspree, with or without
+    JavaScript.
+  - With Cloudflare Web Analytics on, add `https://static.cloudflareinsights.com` to `script-src` and
+    `https://cloudflareinsights.com` to `connect-src`.
+  - Open the preview with the browser console open: any "Content Security Policy" error means
+    something is blocked. If the framework inlines a small script, allow it by its hash, not with
+    `'unsafe-inline'`.
+  - Loosen the policy only for something the site really uses (e.g. a booking widget's domain), and
+    note why in a comment.
+- Third-party scripts are a risk and slow the site. Only add one the client needs (booking, ordering),
+  loaded from the provider's official URL, never copied into the repo.
+- Keep dependencies updated: run `npm audit` before launch and monthly on care plan sites; fix
+  anything high or critical.
+- DNS: when connecting the domain, add only the records Cloudflare asks for. **Never delete or change
+  MX, SPF or other TXT records** unless Dawid says so; that breaks the owner's email.
+- Forms: never build a form that collects passwords, card numbers, Social Security numbers, health
+  information or anything about children. Payments go through the provider's own checkout page
+  (Square, Stripe), never a form on our site.
+
+## 8. Privacy
+
+- **Collect the least possible.** The contact form asks for name, email (or phone), and a message.
+  Nothing else unless the client needs it.
+- **No tracking by default.** If the client wants visitor numbers, use Cloudflare Web Analytics (no
+  cookies, nothing personal stored). No Google Analytics, Meta pixel, session recording or ad trackers
+  unless the client asks, understands it, and the site says so.
+- **No third-party embeds that track on page load:**
+  - Google Maps: show a static map image with an "Open in Google Maps" link, or load the map only when
+    the visitor clicks
+  - YouTube: use `youtube-nocookie.com`, loaded on click
+  - Instagram and Facebook: link to them, don't embed feeds
+- Self-host fonts; no requests to Google Fonts' servers.
+- If the site has a form or any analytics, add a short **Privacy** page in plain language: what is
+  collected, where it goes (Formspree and the owner's email), how long it is kept, and who to email to
+  have it deleted. Link it in the footer. Dawid confirms the wording with the owner.
+- Don't show photos of customers, staff or children without the owner confirming they agreed.
+
+## 9. Admin panel (optional extra)
+
+For owners who want to change things themselves: hours, prices, menu or services, the announcement
+banner, photos. Only build it when Dawid says the client bought it.
+
+**How it works:**
+1. Everything editable lives in `src/content/site.json` (and photos in `public/images/uploads/`).
+   The admin panel can change only the fields listed in a schema (e.g. `src/content/schema.ts` with
+   zod), never page layout or code.
+2. The panel is a page at `/admin`, protected by **Cloudflare Access** (Zero Trust). The owner logs in
+   with a one-time code sent to their email. No passwords to store or leak. The Access policy allows
+   only the owner's email address(es) and Dawid's.
+3. Saving sends the edited JSON to a small Cloudflare Worker / Pages Function at `/api/admin/save`.
+   It:
+   - checks the Cloudflare Access token itself (`Cf-Access-Jwt-Assertion` header, checked against the
+     team's public keys and the application's audience). Don't rely on Access alone.
+   - validates the data against the schema: types, lengths, allowed fields only
+   - for photos: accepts JPEG, PNG or WebP only, checks the file's real type (not just its name), and
+     caps the size (5 MB). Resize and re-encode in the browser before upload, which also strips
+     location data.
+   - commits the change to the GitHub repo with a fine-grained token that can only write that one
+     repo's contents. The token is a Worker secret.
+4. Cloudflare rebuilds the site from the new commit, usually within a minute or two. The panel says
+   "Saved. Live in about 2 minutes."
+
+**Why this design:**
+- every change is a git commit, so there's full history and any mistake can be undone
+- there's no database to secure or pay for
+- the owner can't break the layout
+
+**Rules:**
+- render every edited value as plain text, never as HTML
+- show a preview before saving
+- keep the panel simple: one form, grouped like the site's pages, with labels the owner would use
+  ("Saturday hours", not `hours.sat`)
+- document how to add or remove an admin user in the client README
+- care plan only: if the client leaves for a handoff, move Access and the Worker to their account,
+  or remove the panel
+
+## 10. Search and Google
+
+On every site:
+- a unique `<title>` and meta description per page, naming the business and its town
+- `sitemap.xml` and `robots.txt`
+- `LocalBusiness` structured data (JSON-LD, the most specific type that fits, e.g. `Restaurant`,
+  `HairSalon`), with name, address, phone, hours, URL and logo, matching the Google Business Profile
+  exactly
+- a link to the Google Business Profile (e.g. a "Leave us a review" button), and the new site's URL
+  added to the profile (the owner or Dawid does this; the owner manages the profile)
+- Dawid adds the site to Google Search Console and submits the sitemap after launch
+
+Never promise rankings, in copy or in conversation.
+
+## 11. How a build goes
+
+1. **Read** the client notes in the repo (from Dawid's intake checklist). List anything missing as
+   questions for Dawid, all at once.
+2. **Set up** the repo from the layout above, with `site.json` filled from the client notes.
+3. **Build** phones first, then check tablet and desktop.
+4. **Preview:** push a branch; give Dawid the Cloudflare preview link and a short list of what to look at.
+5. **Changes** are included until the client is happy. Keep each round of changes in its own commit.
+6. **Pre-launch checklist** (all must pass):
+   - [ ] No `TODO`, lorem ipsum or placeholder images (`grep -rn "TODO" src/`)
+   - [ ] Contact form sends a test message that arrives at the owner's email
+   - [ ] Phone link dials, address opens directions, every link works
+   - [ ] Lighthouse targets met on mobile
+   - [ ] No horizontal scroll at 320px; checked on a real phone
+   - [ ] Favicon, link preview image, 404 page, Privacy page if needed
+   - [ ] Security headers present (check the response headers)
+   - [ ] Sitemap, robots.txt, structured data valid (Google's Rich Results Test)
+   - [ ] `npm audit` clean of high/critical
+   - [ ] Photos stripped of location data
+7. **Launch** only when Dawid says to: connect the domain, confirm https and the www redirect, send a
+   real test through the form, and tell Dawid it's live.
+8. **Write the client README:**
+   - what the site is
+   - where each account lives (names only, never logins)
+   - how to change hours, prices and photos
+   - how to run it locally
+   - for handoff clients, how deploys work
+
+## 12. Care plan upkeep (monthly)
+
+- Check that the site loads and that the form delivers.
+- `npm audit` and update dependencies, then check that the build still passes.
+- Make the owner's text and photo changes. A small change is a text or photo change; bigger
+  requests go to Dawid to price.
+- Look for expiring things: domain renewal (the owner pays, but remind them), Formspree plan limits.
+
+## 13. Commits and code
+
+- Small commits with plain messages ("Add Saturday hours to the footer").
+- Every source file starts with a short comment saying what it is, and a `Last changed: YYYY-MM-DD` line.
+- Never commit `.env` files, secrets, client logins, or the client's private documents.
+- No AI model names in commits, code or docs.
+- Push to a branch; `main` is what's live. Merge to `main` only when Dawid approves.
