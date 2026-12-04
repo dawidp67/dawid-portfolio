@@ -26,6 +26,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
           emails it to me and keeps a copy in my Formspree account.
         </p>
         <p>I use it only to reply to you about your website. I keep it until you ask me to delete it.</p>
+        <p>If we work together, I may send you a longer project brief form. Your answers to it go the same way and are used only to build your site.</p>
       </>
     ),
   },

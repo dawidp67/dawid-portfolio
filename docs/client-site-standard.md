@@ -122,7 +122,20 @@ Study these before designing, and hold every client site to them.
 
 ### 5.2 Give each site its own idea
 
-Never ship the starter's look. Before writing code, write down in the client notes:
+Never ship the starter's look. The starter follows dawidapps.dev only to set the quality bar; the
+client's site should look like **their** business, not like Dawid's.
+
+**Start from the client's project brief** (dawidapps.dev/brief, sent to Dawid's email). Their answers
+come first:
+- **Colors they picked win.** Build the palette around them. If a color fails contrast, adjust its
+  shade (darker or lighter), not its hue, and use it where it works (buttons, backgrounds, accents).
+  "Match my logo" means sample the logo. Only "Pick for me" leaves the palette to you.
+- **Light or dark** as they chose. A mostly light site can drop the starter's dark sections entirely;
+  the "dark" token can be their brand color.
+- **The feel** they ticked becomes the three words below. Look at the sites they said they like.
+- **Things they don't want** are rules.
+
+Before writing code, write down in the client notes:
 
 1. **Three words** for how the site should feel, from the business itself (a bakery: warm, fresh,
    neighbourly; a contractor: solid, precise, local).
@@ -334,7 +347,7 @@ Never promise rankings, in copy or in conversation.
 
 ## 11. How a build goes
 
-1. **Read** the client notes in the repo (from Dawid's intake checklist). List anything missing as
+1. **Read** the client notes in the repo and the client's project brief answers (Dawid pastes them in). List anything missing as
    questions for Dawid, all at once.
 2. **Set up** the repo from the layout above, with `site.json` filled from the client notes.
 3. **Direction:** fill in the design idea (5.2), build the home page's first screen, run the design

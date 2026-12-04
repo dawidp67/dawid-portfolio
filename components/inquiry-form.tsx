@@ -2,7 +2,8 @@
 // once via fetch, disables Send while sending, and keeps the typed text if sending fails. On success the
 // form fades out, the card eases to its new height, and a drawn check and a thank-you (with the sender's
 // first name) fade in, as on the Studio site's notify form. Clarity never records what is typed (data-clarity-mask).
-// Last changed: 2026-12-03
+// AutoHeight is shared with the project brief form.
+// Last changed: 2026-12-04
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -20,7 +21,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visi
 
 /** Animates its own height to fit whatever is inside, so swapping content never jumps. The padding (cancelled
  * by the negative margin) keeps focus outlines inside the clipped area. */
-function AutoHeight({ children }: { children: React.ReactNode }) {
+export function AutoHeight({ children }: { children: React.ReactNode }) {
   const inner = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number | "auto">("auto");
   const reduce = useReducedMotion();
