@@ -1,6 +1,7 @@
 // Site footer: a closing call to action, then page links, Resume (once a real file exists), GitHub and Email, and a line saying
 // Clarity is used (when it is on).
-// It slides up over the last section like the rest of the page. Last changed: 2026-12-03
+// The call to action jumps straight to the inquiry form. It slides up over the last section like the rest of the page.
+// Last changed: 2026-12-04
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -29,7 +30,7 @@ export function SiteFooter({ nav }: { nav: NavLink[] }) {
               Need a website for your business?
             </p>
           </div>
-          <Link href="/contact" className={`btn btn-primary shrink-0 ${focus}`}>
+          <Link href="/contact#inquiry-form" className={`btn btn-primary shrink-0 ${focus}`}>
             <Slide>Tell me about it</Slide>
           </Link>
         </div>

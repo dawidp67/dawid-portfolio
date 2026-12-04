@@ -10,6 +10,7 @@ import { FadeIn, RevealText } from "@/components/fx";
 import { PageHero } from "@/components/page-hero";
 import { Section } from "@/components/ui-bits";
 import { InquiryForm } from "@/components/inquiry-form";
+import { HashScroll } from "@/components/hash-scroll";
 import { Todo } from "@/components/todo";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function ContactPage() {
   const action = formspreeAction(process.env.NEXT_PUBLIC_FORMSPREE_ID);
   return (
     <>
+      <HashScroll />
       <PageHero eyebrow="Contact" title="Need a website?" intro="Tell me about your business and what you need. I'll write back with what I'd build and what it costs." />
 
       <Section tone="cream" id="inquiry">
@@ -44,7 +46,7 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="rounded-[2rem] border bg-card p-6 sm:p-10">
+          <div id="inquiry-form" className="scroll-mt-44 rounded-[2rem] border bg-card p-6 sm:p-10">
             {action ? (
               <InquiryForm action={action} email={CONTACT_EMAIL} />
             ) : (
