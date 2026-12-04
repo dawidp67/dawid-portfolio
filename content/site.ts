@@ -1,5 +1,5 @@
 // Site-wide facts: contact details, prices, the steps on /contact, About text and the timeline.
-// Last changed: 2026-12-03
+// Last changed: 2026-12-04
 
 import type { TimelineEntry } from "./types";
 
@@ -14,7 +14,8 @@ export const INCLUDED: string[] = [
   "A site designed for phones first",
   "A contact form that sends to your email",
   "Set up on your domain and live",
-  "TODO: confirm with Dawid what else is included",
+  "Set up so Google can find it",
+  "Linked to your Google Business Profile",
 ];
 
 /** The three steps on /contact, from first message to a live site. [title, body] */
