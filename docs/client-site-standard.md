@@ -1,7 +1,7 @@
 # Client site standard
 
 The rules every session follows when building or changing a website for one of Dawid's clients.
-Copy this file into each client repo as `CLAUDE.md` (or link it from there). When this file and a
+It is copied into each client repo as `CLAUDE.md` (the `client-site-starter` template already has it). When this file and a
 client's own notes disagree, the client's notes win for that client; everything else here still applies.
 
 Last changed: 2026-12-04
@@ -83,32 +83,115 @@ what the admin panel edits.
 
 ## 5. Design
 
-### Do
+**The bar:** every client site must look as considered as Dawid's own sites: dawidapps.dev, the Studio
+app's website (getstudio.app) and Rang Productions. A visitor should think "this business is good at
+what it does" within five seconds. "Clean and fine" is not enough: a site that looks like a free
+template is the fastest way to lose a client, and a care plan client who isn't proud of their site
+cancels. If you are unsure whether something is good enough, it isn't yet.
+
+### 5.1 What makes Dawid's sites look good
+
+Study these before designing, and hold every client site to them.
+
+- **Real photos do the work.** Rang opens with a collage of the studio's own photos, edge to edge,
+  next to a short intro: no stock, no icons, no empty space waiting for content. The best 5 to 10 of
+  the client's photos decide the layout, not the other way round.
+- **Big, confident type.** A display face for headings, a calm text face for reading.
+  - Hero heading: about 44px on a phone up to about 100px on desktop,
+    e.g. `clamp(2.9rem, 1.25rem + 7vw, 7rem)`, line height about 1, letter spacing about -0.03em.
+  - Section headings around `clamp(2.2rem, 1.2rem + 3.6vw, 4rem)`.
+  - Small uppercase labels ("eyebrows") with wide letter spacing (0.2em) above headings.
+  - An italic or serif accent for a word or two can add personality (dawidapps.dev's margin notes).
+- **A tight palette with contrast.** One dark, one light (warm off-white, not pure #fff), one accent
+  taken from the brand. Sections alternate between the dark and light tone, which gives the page rhythm
+  without lines and boxes everywhere.
+- **Lots of space.** Section padding around `clamp(5rem, 11vw, 9rem)` top and bottom; a content width
+  of about 72rem with `clamp(1rem, 4vw, 2rem)` side padding. When it feels crowded, add space before
+  adding anything else.
+- **Motion that feels expensive and stays out of the way:**
+  - heading words rise into place the first time they scroll into view
+  - photos and blocks fade up slightly (about 20px) as they appear
+  - buttons have a hover state with a little life (the label rolls, the arrow moves)
+  - sections can slide over each other with rounded top corners (dawidapps.dev)
+  - all of it CSS or a few lines of script, under 3 KB, never hiding content if the script doesn't run,
+    and off under `prefers-reduced-motion`
+- **The details are finished:** a visible custom focus ring, hover states on every link, consistent
+  corner radii, a designed link-preview image, a favicon from the logo, a 404 page in the same style.
+- **Copy is short and specific.** "Event photography, film and livestream from one team, across the
+  Chicago suburbs" beats "We are passionate about quality". Headings say something.
+
+### 5.2 Give each site its own idea
+
+Never ship the starter's look. Before writing code, write down in the client notes:
+
+1. **Three words** for how the site should feel, from the business itself (a bakery: warm, fresh,
+   neighbourly; a contractor: solid, precise, local).
+2. **Palette:** dark, light and accent hex values, picked from the logo, storefront or best photos.
+   Check contrast (4.5:1 for text).
+3. **Type pair:** a display and a text face that fit the three words, free for web use (Google Fonts
+   families under the SIL Open Font License are fine), self-hosted with `@fontsource` or `.woff2` files.
+4. **Hero idea:** what the first screen shows: a photo collage, one big photo with the name over a dark
+   overlay, the menu's signature dish, the team at work. It must use the client's real photos.
+5. **One signature detail** that makes it theirs: a hand-drawn underline, a ticket-stub menu, a
+   blueprint grid for a builder, the shop's sign colours. One, done well.
+
+Then design the home page's first screen, take screenshots (see 5.4), and only then build the rest.
+
+### 5.3 Do
+
 - **Design for a phone first.** Most visitors are on a phone, often in a hurry or in a car.
 - Put the three things people come for at the top on a phone: **what the business is, how to contact or
   book, and where and when** (address and hours).
 - **One main action per page** (Call, Book, Get directions, or Send a message), styled as the main
   button. A phone number is a `tel:` link. An address links to Google Maps directions.
-- Build the look from the client's logo and photos: 1 to 2 brand colours, plus neutrals.
-- At most two typefaces. Self-host them (`.woff2` in the repo). Check the licence allows web use.
-- Body text at least 16px, line length around 60 to 75 characters, generous spacing.
-- Real photos, cropped well, with useful `alt` text ("Fresh tamales on the counter at Rosa's", not
-  "image1").
+- At most two typefaces (plus an optional accent face for a word or two).
+- Body text at least 16px (18px is often better), line length around 60 to 75 characters.
+- Real photos, cropped with intent (faces and food close, rooms wide), with useful `alt` text
+  ("Fresh tamales on the counter at Rosa's", not "image1"). Give photos the same treatment across the
+  site: same corner radius, same aspect ratios in a grid.
 - A clear footer on every page: name, address, phone, hours, social links, and a line of copyright.
-- A favicon from the logo, a link preview (Open Graph) image, and a friendly 404 page.
-- Keep animation small and purposeful, and turn it off under `prefers-reduced-motion`.
+- A favicon from the logo, a designed link-preview image (1200×630, the business name on one of their
+  photos), and a friendly 404 page.
 
-### Don't
+### 5.4 Don't
+
+- No template look: no centered-everything pages, no row of three icon cards saying "Quality ·
+  Service · Trust", no gradient blobs, no emoji as icons, no generic icon sets standing in for photos.
 - No auto-playing carousels or sliders. Nobody waits for slide 3.
 - No pop-ups, chat bubbles, cookie walls or "subscribe" modals.
 - No auto-playing video or sound.
-- No stock photos of handshakes and laptops. No AI-looking icon sets or illustrations.
+- No stock photos of handshakes and laptops. No AI-generated images.
 - No text inside images (it can't be read by Google, screen readers or translation).
 - No light grey text on white, and no text over busy photos without a solid or dimmed backing.
 - No horizontal scrolling at any width down to 320px.
 - No "Welcome to our website!" headlines. Say what the business does in the first line.
 - Don't hide the phone number or hours inside a menu.
-- Don't copy another business's site, logo, wording or photos.
+- No animation that delays reading: content is visible immediately; motion only decorates it.
+
+### 5.5 Design review (before Dawid sees anything)
+
+Do this for the first screen, again for the whole site before the preview link goes to Dawid, and
+after any big change.
+
+1. Take full-page screenshots of every page at **375px, 768px and 1440px** wide (Playwright), and look
+   at them, don't just generate them. Also check 320px for overflow.
+2. Look at them next to dawidapps.dev and the Rang Productions site. Would this sit comfortably in
+   Dawid's portfolio next to those? If not, say what's weaker and fix it.
+3. Score each line 1 to 5. **Anything under 4 gets fixed before Dawid sees it.**
+
+   | Check | What a 5 looks like |
+   | --- | --- |
+   | First five seconds | On a phone, you know what the business is, where it is and how to reach it, and it looks premium |
+   | Photos | Real, sharp, well cropped, consistent, doing most of the work |
+   | Type | Clear hierarchy; headings big and tight; body easy to read; no orphans in headings |
+   | Space and alignment | Consistent rhythm; nothing cramped; edges line up |
+   | Colour | Matches the brand; contrast passes; sections alternate with purpose |
+   | Personality | Couldn't be mistaken for another business's site; the signature detail lands |
+   | Details | Hover and focus states, motion, favicon, preview image, 404 all finished |
+   | The owner | They'd proudly send the link to a customer |
+
+4. Give Dawid the scores with the screenshots and the preview link, and say honestly what you'd
+   still improve.
 
 ## 6. Performance and accessibility
 
@@ -254,13 +337,16 @@ Never promise rankings, in copy or in conversation.
 1. **Read** the client notes in the repo (from Dawid's intake checklist). List anything missing as
    questions for Dawid, all at once.
 2. **Set up** the repo from the layout above, with `site.json` filled from the client notes.
-3. **Build** phones first, then check tablet and desktop.
-4. **Preview:** push a branch; give Dawid the Cloudflare preview link and a short list of what to look at.
-5. **Changes** are included until the client is happy. Keep each round of changes in its own commit.
-6. **Pre-launch checklist** (all must pass):
+3. **Direction:** fill in the design idea (5.2), build the home page's first screen, run the design
+   review (5.5) on it, and show Dawid before building the rest.
+4. **Build** phones first, then check tablet and desktop. Run the design review on the whole site.
+5. **Preview:** push a branch; give Dawid the Cloudflare preview link and a short list of what to look at.
+6. **Changes** are included until the client is happy. Keep each round of changes in its own commit.
+7. **Pre-launch checklist** (all must pass):
    - [ ] No `TODO`, lorem ipsum or placeholder images (`grep -rn "TODO" src/`)
    - [ ] Contact form sends a test message that arrives at the owner's email
    - [ ] Phone link dials, address opens directions, every link works
+   - [ ] Design review (5.5) scores 4 or more on every line, with screenshots given to Dawid
    - [ ] Lighthouse targets met on mobile
    - [ ] No horizontal scroll at 320px; checked on a real phone
    - [ ] Favicon, link preview image, 404 page, Privacy page if needed
@@ -268,9 +354,9 @@ Never promise rankings, in copy or in conversation.
    - [ ] Sitemap, robots.txt, structured data valid (Google's Rich Results Test)
    - [ ] `npm audit` clean of high/critical
    - [ ] Photos stripped of location data
-7. **Launch** only when Dawid says to: connect the domain, confirm https and the www redirect, send a
+8. **Launch** only when Dawid says to: connect the domain, confirm https and the www redirect, send a
    real test through the form, and tell Dawid it's live.
-8. **Write the client README:**
+9. **Write the client README:**
    - what the site is
    - where each account lives (names only, never logins)
    - how to change hours, prices and photos
@@ -282,6 +368,7 @@ Never promise rankings, in copy or in conversation.
 - Every care plan site has an UptimeRobot monitor from launch day (setup in the starter README), so
   Dawid hears about an outage before the owner does.
 - Check that the site loads and that the form delivers.
+- Write the monthly note for the owner (section 14).
 - `npm audit` and update dependencies, then check that the build still passes.
 - Make the owner's text and photo changes. A small change is a text or photo change; bigger
   requests go to Dawid to price.
@@ -294,3 +381,55 @@ Never promise rankings, in copy or in conversation.
 - Never commit `.env` files, secrets, client logins, or the client's private documents.
 - No AI model names in commits, code or docs.
 - Push to a branch; `main` is what's live. Merge to `main` only when Dawid approves.
+
+## 14. Keeping clients happy (and on the care plan)
+
+A care plan client keeps paying when they're proud of the site and can see that Dawid looks after it.
+Help Dawid with both.
+
+**During the build**
+- Show the direction early: the home page's first screen within 2 to 3 days, before building every
+  page. A wrong direction caught then costs an hour; caught at the end, it costs the client.
+- Use the client's own words and photos wherever possible. Owners love seeing their business shown well.
+- Changes are included until they're happy (section 2). Make each round quickly and list what changed.
+
+**At launch**
+- Give Dawid a short, friendly launch message to send: the link, how customers will find it (Google
+  profile link), how to ask for changes, and what the care plan covers.
+- Two weeks after launch, remind Dawid to ask for a short quote he can use as a testimonial.
+
+**Every month (care plan)**
+- Write Dawid a short report he can forward to the owner. Keep it to five lines, all true:
+
+  ```
+  Hi <first name>, here's your website for <month>:
+  - Up and running all month (checked every 5 minutes)       <- only if UptimeRobot shows it
+  - <n> messages came in through the contact form             <- from Formspree, if available
+  - Changes made: <list, or "none requested">
+  - Coming up: <e.g. "Want holiday hours on the site? Just send them.">
+  ```
+
+- Look ahead for the owner: holiday hours, seasonal menus, new photos from their Instagram. Suggest
+  one small useful update a month; don't push extras.
+- Changes the owner asks for: done within 2 to 3 days, and say when it's live.
+- Never surprise the owner with a charge. Anything beyond a small change goes to Dawid to quote first.
+
+**If something goes wrong**
+- Tell Dawid straight away what broke, what you did, and what to tell the owner. Fix first, explain
+  plainly, don't hide it.
+
+## 15. Demo and practice sites
+
+Practice sites test this standard and the starter before a real client depends on them, and can be
+shown as samples. They must never pass as a real business.
+
+- Invent the business: a made-up name that isn't a real business nearby (search for it first), a
+  `555-01xx` phone number, a made-up street address, and `example.com` email addresses.
+- Every page shows a small, visible line: **"Demo site by Dawid Pankiewicz. Not a real business."**
+- Add `<meta name="robots" content="noindex">` and no `LocalBusiness` structured data, so Google never
+  lists it as a real place.
+- Contact form: point it at Dawid's own Formspree test form, or turn it off with a note.
+- Photos: only ones Dawid has the rights to use (his own, or free-licence photos with the licence noted
+  in the README). No AI-generated people or food.
+- Build them to the full standard (design review, Lighthouse, checklist), since that's the point.
+- On dawidapps.dev, list them as "Demo", never next to "client" wording.
