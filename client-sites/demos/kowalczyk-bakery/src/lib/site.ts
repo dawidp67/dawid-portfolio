@@ -83,6 +83,13 @@ export function longDate(iso: string, lang: Lang): string {
   }).format(new Date(iso + "T12:00:00Z"));
 }
 
+/** Date with the year, no weekday: "February 9, 2027" / "9 lutego 2027". */
+export function dayDate(iso: string, lang: Lang): string {
+  return new Intl.DateTimeFormat(lang === "pl" ? "pl-PL" : "en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
+    .format(new Date(iso + "T12:00:00Z"))
+    .replace(/ r\.$/, "");
+}
+
 /** Short date for the banner badge: "Feb 9" / "9 lut". */
 export function shortDate(iso: string, lang: Lang): string {
   return new Intl.DateTimeFormat(lang === "pl" ? "pl-PL" : "en-US", { month: "short", day: "numeric", timeZone: "UTC" })

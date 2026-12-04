@@ -1,0 +1,66 @@
+---
+// About page, used by /about and /pl/o-nas: the Kraków story in Teresa and Ania's words, "since 2012",
+// three facts set large, photos of the shop (never of Teresa), then Order online.
+// Last changed: 2026-12-04
+import Base from "../layouts/Base.astro";
+import Rise from "../components/Rise.astro";
+import Accent from "../components/Accent.astro";
+import Photo from "../components/Photo.astro";
+import Btn from "../components/Btn.astro";
+import { site, copy, routes, fill, type Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const a = t.about;
+---
+
+<Base lang={lang} page="about" title={a.title} description={a.description}>
+  <section class="tone-cream pb-28 md:pb-36">
+    <div class="shell pt-10 md:pt-16">
+      <p class="eyebrow text-red">{fill(a.eyebrow, { since: site.since })}</p>
+      <Rise as="h1" text={a.heading} class="mt-5 max-w-4xl text-hero font-semibold" />
+      <div class="mt-10 grid gap-6 text-lead md:grid-cols-2 md:gap-10 lg:max-w-4xl">
+        <p>{a.p1}</p>
+        <p>{a.p2}</p>
+      </div>
+      <Photo id="front" lang={lang} ratio="16/9" eager class="mt-14 md:mt-20" sizes="(min-width: 1216px) 1152px, 100vw" />
+    </div>
+  </section>
+
+  <section class="tone-paper overlap" aria-labelledby="facts-title">
+    <div class="shell section-pad">
+      <h2 id="facts-title" class="display max-w-4xl text-statement font-medium" data-fade><Accent text={a.statement} /></h2>
+      <ol class="mt-14 border-t border-line md:mt-20">
+        {a.facts.map((f) => (
+          <li data-fade class="grid gap-2 border-b border-line py-7 md:grid-cols-[minmax(0,22rem)_1fr] md:items-baseline md:gap-10 md:py-9">
+            <p class="display text-[2.75rem] font-semibold leading-none tracking-[-0.03em] text-red md:text-6xl">{f.big}</p>
+            <p class="max-w-md text-lead text-muted">{f.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="tone-cream overlap" aria-label={t.nav.gallery}>
+    <div class="shell section-pad grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12">
+      <Photo id="counter" lang={lang} ratio="4/3" class="col-span-2 md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
+      <Photo id="breadWide" lang={lang} ratio="1/1" class="md:col-span-5 md:aspect-auto! md:h-full" sizes="(min-width: 768px) 40vw, 50vw" />
+      <Photo id="boxes" lang={lang} ratio="1/1" class="md:hidden" sizes="50vw" />
+    </div>
+  </section>
+
+  <section class="tone-paper overlap pb-12" aria-labelledby="cta-title">
+    <div class="shell section-pad flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <Rise id="cta-title" text={a.ctaHeading} scroll class="text-section font-semibold" />
+        <p class="mt-5 text-lead text-muted">{a.ctaBody}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Btn href={site.orderUrl} label={t.nav.order} arrow />
+        <Btn href={routes.contact[lang]} label={t.home.visit.eyebrow} variant="ghost" />
+      </div>
+    </div>
+  </section>
+</Base>

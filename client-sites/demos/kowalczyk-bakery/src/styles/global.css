@@ -65,6 +65,9 @@
   .tone-red :focus-visible {
     outline-color: var(--color-on-red);
   }
+  a[href^="tel:"] {
+    white-space: nowrap;
+  }
   ::selection {
     background: var(--color-red);
     color: var(--color-on-red);

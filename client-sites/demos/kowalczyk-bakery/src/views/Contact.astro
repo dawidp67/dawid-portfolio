@@ -1,0 +1,81 @@
+---
+// Visit & contact page, used by /contact and /pl/kontakt: address with directions, phone, email, hours
+// (with Fat Tuesday's early opening), online ordering pickup times, and the contact form.
+// No embedded map: Google Maps tracks on load (standard section 8), so the address links to directions.
+// Last changed: 2026-12-04
+import Base from "../layouts/Base.astro";
+import Rise from "../components/Rise.astro";
+import Btn from "../components/Btn.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site, copy, fill, time, dayDate, hoursText, pickupText, telHref, street, cityLine, type Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const c = t.contact;
+const ft = site.fatTuesday;
+const [introBefore, introAfter] = c.formIntro.split("{phone}");
+---
+
+<Base lang={lang} page="contact" title={c.title} description={c.description}>
+  <section class="tone-cream pb-28 md:pb-36">
+    <div class="shell pt-10 md:pt-16">
+      <p class="eyebrow text-red">{c.eyebrow}</p>
+      <Rise as="h1" text={c.heading} class="mt-5 max-w-4xl text-hero font-semibold" />
+      <dl class="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+        <div>
+          <dt class="eyebrow text-muted">{c.whereHeading}</dt>
+          <dd class="mt-2">
+            <p class="display text-2xl font-medium leading-snug tracking-tight">{street}<br />{cityLine}</p>
+            <Btn href={site.mapsUrl} label={c.directions} arrow small class="mt-4" />
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-muted">{c.callHeading}</dt>
+          <dd class="mt-2"><a href={telHref(site.phone)} class="display link text-2xl font-medium tracking-tight">{site.phone}</a></dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-muted">{c.emailHeading}</dt>
+          <dd class="mt-2"><a href={`mailto:${site.email}`} class="display link text-2xl font-medium tracking-tight">{site.email}</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="tone-paper overlap" aria-labelledby="hours-title">
+    <div class="shell section-pad grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      <div>
+        <h2 id="hours-title" class="text-section font-semibold">{c.hoursHeading}</h2>
+        <dl class="mt-8 border-t border-line text-lg">
+          {site.hours.map((d) => (
+            <div class="flex justify-between gap-6 border-b border-line py-3.5">
+              <dt class="font-medium">{t.days[d.day]}</dt>
+              <dd class={d.open ? "" : "text-muted"}>{hoursText(d, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+        {ft.show && <p class="mt-5 font-semibold text-red">{fill(t.home.visit.fatNote, { date: dayDate(ft.date, lang), time: time(ft.open, lang) })}</p>}
+      </div>
+      <div data-fade class="self-start rounded-[1.5rem] bg-red p-7 text-on-red tone-red sm:p-9">
+        <h2 class="text-[2rem] font-semibold leading-tight tracking-tight md:text-[2.5rem]">{c.orderHeading}</h2>
+        <p class="mt-3 text-lead">{fill(c.orderBody, { pickup: pickupText(lang) })}</p>
+        <Btn href={site.orderUrl} label={t.nav.order} arrow class="mt-7" />
+      </div>
+    </div>
+  </section>
+
+  <section class="tone-cream overlap pb-12" aria-labelledby="form-title">
+    <div class="shell section-pad grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <div>
+        <Rise id="form-title" text={c.formHeading} scroll class="text-section font-semibold" />
+        <p class="mt-6 text-lead text-muted">
+          {introBefore}<a href={telHref(site.phone)} class="link text-ink">{site.phone}</a>{introAfter}
+        </p>
+      </div>
+      <div data-fade class="rounded-[1.5rem] border border-line bg-paper p-6 sm:p-10">
+        <ContactForm lang={lang} />
+      </div>
+    </div>
+  </section>
+</Base>

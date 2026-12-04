@@ -19,10 +19,34 @@
   "wordmarkSub": "Corner Bakery",
   "category": "Polska piekarnia",
   "announcement": "Ostatki: otwieramy o {time}. Zamów pączki online",
-  "days": ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"],
-  "daysShort": ["niedz.", "pon.", "wt.", "śr.", "czw.", "pt.", "sob."],
+  "days": [
+    "Niedziela",
+    "Poniedziałek",
+    "Wtorek",
+    "Środa",
+    "Czwartek",
+    "Piątek",
+    "Sobota"
+  ],
+  "daysShort": [
+    "niedz.",
+    "pon.",
+    "wt.",
+    "śr.",
+    "czw.",
+    "pt.",
+    "sob."
+  ],
   "closed": "Nieczynne",
-  "daysGen": ["niedzieli", "poniedziałku", "wtorku", "środy", "czwartku", "piątku", "soboty"],
+  "daysGen": [
+    "niedzieli",
+    "poniedziałku",
+    "wtorku",
+    "środy",
+    "czwartku",
+    "piątku",
+    "soboty"
+  ],
   "pickupDays": "od {from} do {to}, {time}",
   "units": {
     "each": "za sztukę",
@@ -96,9 +120,18 @@
     "p2": "W 2012 roku otworzyła Kowalczyk's Corner Bakery w Des Plaines, z tymi samymi przepisami.",
     "statement": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o *4 rano*.",
     "facts": [
-      { "big": "Kraków", "text": "Tu Teresa nauczyła się piec, w piekarni swoich rodziców." },
-      { "big": "2012", "text": "W tym roku Kowalczyk's Corner Bakery otworzyła się w Des Plaines." },
-      { "big": "4:00", "text": "O tej godzinie zaczyna się pieczenie, w każdy dzień, kiedy jesteśmy otwarci." }
+      {
+        "big": "Kraków",
+        "text": "Tu Teresa nauczyła się piec, w piekarni swoich rodziców."
+      },
+      {
+        "big": "2012",
+        "text": "W tym roku Kowalczyk's Corner Bakery otworzyła się w Des Plaines."
+      },
+      {
+        "big": "4:00",
+        "text": "O tej godzinie zaczyna się pieczenie, w każdy dzień, kiedy jesteśmy otwarci."
+      }
     ],
     "ctaHeading": "Zapraszamy na *świeże* wypieki.",
     "ctaBody": "Zamów online z odbiorem albo przyjdź do nas."
@@ -119,7 +152,8 @@
     "description": "Zdjęcia z Kowalczyk's Corner Bakery w Des Plaines: lada, świeże pączki, babka, chleb żytni i więcej.",
     "eyebrow": "Galeria",
     "heading": "Tak wygląda nasza *piekarnia*.",
-    "intro": "Lada, półka z chlebem i poranne tace."
+    "intro": "Lada, półka z chlebem i poranne tace.",
+    "cta": "Coś wpadło Ci w oko?"
   },
   "contact": {
     "title": "Kontakt i dojazd",
@@ -133,7 +167,8 @@
     "orderHeading": "Zamówienia online",
     "orderBody": "Tylko z odbiorem w piekarni, {pickup}.",
     "formHeading": "Napisz do nas",
-    "formIntro": "Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}."
+    "formIntro": "Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}.",
+    "directions": "Jak dojechać"
   },
   "form": {
     "subject": "Nowa wiadomość ze strony {name} (wersja polska)",
@@ -151,9 +186,18 @@
     "heading": "Jakie dane zbiera ta *strona*.",
     "updated": "Ostatnia aktualizacja: 4 grudnia 2026 r.",
     "sections": [
-      { "h": "Formularz kontaktowy", "p": "Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę." },
-      { "h": "Zamówienia online", "p": "Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square." },
-      { "h": "Odwiedzanie strony", "p": "Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona." }
+      {
+        "h": "Formularz kontaktowy",
+        "p": "Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę."
+      },
+      {
+        "h": "Zamówienia online",
+        "p": "Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square."
+      },
+      {
+        "h": "Odwiedzanie strony",
+        "p": "Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona."
+      }
     ],
     "questionsHeading": "Pytania",
     "questions": "Napisz na adres {email}, aby zapytać, jakie dane mamy, albo poprosić o ich usunięcie."

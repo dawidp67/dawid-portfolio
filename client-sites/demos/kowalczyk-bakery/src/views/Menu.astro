@@ -1,0 +1,97 @@
+---
+// Menu page with prices, used by /menu and /pl/menu. Paczki get the big spot (with their flavors), then
+// the rest of the counter as photo cards with a dotted price leader, then custom cakes (call for price).
+// Every price comes from site.json, exactly as in the brief. Last changed: 2026-12-04
+import Base from "../layouts/Base.astro";
+import Rise from "../components/Rise.astro";
+import Photo from "../components/Photo.astro";
+import Btn from "../components/Btn.astro";
+import PriceText from "../components/PriceText.astro";
+import { site, copy, fill, time, dayDate, priceText, menuItem, pickupText, telHref, type Lang, type PhotoId } from "../lib/site";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const m = t.menu;
+const paczki = menuItem("paczki");
+const rest: [string, PhotoId][] = [
+  ["babka", "babka"],
+  ["chrusciki", "chrusciki"],
+  ["rye", "rye"],
+  ["kolaczki", "kolaczki"],
+];
+const cakes = menuItem("cakes");
+---
+
+<Base lang={lang} page="menu" title={m.title} description={m.description}>
+  <section class="tone-cream pb-28 md:pb-36">
+    <div class="shell grid gap-10 pt-10 md:pt-16 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      <div>
+        <p class="eyebrow text-red">{m.eyebrow}</p>
+        <Rise as="h1" text={m.heading} class="mt-5 text-hero font-semibold" />
+        <p class="mt-6 max-w-xl text-lead text-muted">{m.intro}</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-paper p-6 md:p-7">
+        <p class="eyebrow text-muted">{m.pickupLabel}</p>
+        <p class="mt-2 text-lg font-medium first-letter:uppercase">{pickupText(lang)}</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <Btn href={site.orderUrl} label={t.nav.order} arrow />
+          <Btn href={telHref(site.phone)} label={site.phone} variant="ghost" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paczki -->
+  <section class="tone-paper overlap" aria-labelledby="paczki">
+    <div class="shell section-pad grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
+      <Photo id="paczkiTrays" lang={lang} ratio="4/3" sizes="(min-width: 1024px) 54vw, 100vw" />
+      <div data-fade>
+        <h2 id="paczki" class="text-section font-semibold">{t.items.paczki}</h2>
+        <p class="display mt-4 text-[1.75rem] font-medium leading-tight tracking-tight text-red"><PriceText id="paczki" lang={lang} /></p>
+        <p class="eyebrow mt-8 text-muted">{t.flavorsLabel}</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {paczki.flavors?.map((f) => (
+            <li class="rounded-full border border-line bg-cream px-3.5 py-1.5 text-[0.9375rem]">{t.flavors[f as keyof typeof t.flavors]}</li>
+          ))}
+        </ul>
+        {site.fatTuesday.show && (
+          <div class="mt-8 border-l-[3px] border-red pl-4">
+            <p class="eyebrow text-red">{fill(t.home.fat.eyebrow, { date: dayDate(site.fatTuesday.date, lang) })}</p>
+            <p class="mt-2">{fill(t.home.fat.body, { time: time(site.fatTuesday.open, lang) })} <a href={site.orderUrl} class="link font-semibold text-red">{t.home.fat.cta}</a></p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- The rest of the counter -->
+  <section class="tone-cream overlap" aria-label={t.nav.menu}>
+    <div class="shell section-pad">
+      <ul class="grid gap-x-5 gap-y-12 sm:grid-cols-2">
+        {rest.map(([id, photo]) => (
+          <li data-fade>
+            <Photo id={photo} lang={lang} ratio="4/3" sizes="(min-width: 640px) 48vw, 100vw" />
+            <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 class="text-[1.75rem] font-semibold leading-tight tracking-tight md:text-[2rem]">{t.items[id as keyof typeof t.items]}</h2>
+              <span class="leader" aria-hidden="true"></span>
+              <p class="display text-xl font-medium text-red md:text-2xl">{priceText(menuItem(id), lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div data-fade class="mt-16 grid gap-8 rounded-[1.5rem] border border-line bg-paper p-6 sm:p-8 md:mt-20 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-12 md:p-10">
+        <Photo id="cake" lang={lang} ratio="4/3" sizes="(min-width: 768px) 45vw, 100vw" />
+        <div>
+          <h2 class="text-[2rem] font-semibold leading-tight tracking-tight md:text-[2.5rem]">{t.items.cakes}</h2>
+          <p class="display mt-3 text-xl font-medium text-red">{priceText(cakes, lang)}</p>
+          <p class="mt-4 text-lead text-muted">{m.cakesBody}</p>
+          <Btn href={telHref(site.phone)} label={fill(m.cakesCta, { phone: site.phone })} arrow class="mt-7" />
+        </div>
+      </div>
+      <p class="mt-8 text-sm text-muted">{m.note}</p>
+    </div>
+  </section>
+</Base>

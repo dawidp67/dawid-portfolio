@@ -19,10 +19,34 @@
   "wordmarkSub": "Corner Bakery",
   "category": "Polish bakery",
   "announcement": "Fat Tuesday: we open at {time}. Pre-order your paczki online",
-  "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-  "daysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "days": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "daysShort": [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+  ],
   "closed": "Closed",
-  "daysGen": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  "daysGen": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
   "pickupDays": "{from} to {to}, {time}",
   "units": {
     "each": "each",
@@ -96,9 +120,18 @@
     "p2": "In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes.",
     "statement": "Everything is made fresh every morning. Teresa starts baking at *4 AM*.",
     "facts": [
-      { "big": "Kraków", "text": "Where Teresa learned to bake, in her parents' bakery." },
-      { "big": "2012", "text": "The year Kowalczyk's Corner Bakery opened in Des Plaines." },
-      { "big": "4 AM", "text": "When the baking starts, every morning we're open." }
+      {
+        "big": "Kraków",
+        "text": "Where Teresa learned to bake, in her parents' bakery."
+      },
+      {
+        "big": "2012",
+        "text": "The year Kowalczyk's Corner Bakery opened in Des Plaines."
+      },
+      {
+        "big": "4 AM",
+        "text": "When the baking starts, every morning we're open."
+      }
     ],
     "ctaHeading": "Taste it for *yourself*.",
     "ctaBody": "Order online for pickup, or come by the counter."
@@ -119,7 +152,8 @@
     "description": "Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more.",
     "eyebrow": "Gallery",
     "heading": "A look around the *bakery*.",
-    "intro": "The counter, the bread shelf and the morning's trays."
+    "intro": "The counter, the bread shelf and the morning's trays.",
+    "cta": "See something you like?"
   },
   "contact": {
     "title": "Visit & contact",
@@ -133,7 +167,8 @@
     "orderHeading": "Order online",
     "orderBody": "Pickup only, {pickup}.",
     "formHeading": "Send a message",
-    "formIntro": "We'll get back to you soon. In a hurry? Call {phone}."
+    "formIntro": "We'll get back to you soon. In a hurry? Call {phone}.",
+    "directions": "Get directions"
   },
   "form": {
     "subject": "New message from the {name} website",
@@ -151,9 +186,18 @@
     "heading": "What this site *collects*.",
     "updated": "Last updated December 4, 2026.",
     "sections": [
-      { "h": "The contact form", "p": "When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask." },
-      { "h": "Online orders", "p": "Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there." },
-      { "h": "Visiting the site", "p": "The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site." }
+      {
+        "h": "The contact form",
+        "p": "When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask."
+      },
+      {
+        "h": "Online orders",
+        "p": "Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there."
+      },
+      {
+        "h": "Visiting the site",
+        "p": "The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site."
+      }
     ],
     "questionsHeading": "Questions",
     "questions": "Email {email} to ask what we have or to have it deleted."
