@@ -89,8 +89,8 @@
       "call": "Or call {phone}"
     },
     "favorites": {
-      "eyebrow": "From the counter",
-      "heading": "Made fresh every *morning*.",
+      "heading": "From the counter",
+      "sub": "Baked fresh every morning. Teresa starts at 4 AM.",
       "link": "See the full menu"
     },
     "story": {
@@ -99,8 +99,7 @@
       "link": "Read our story"
     },
     "gallery": {
-      "eyebrow": "A look inside",
-      "heading": "Come see the *counter*.",
+      "label": "A look inside",
       "link": "See more photos"
     },
     "visit": {
@@ -119,21 +118,7 @@
     "p1": "Teresa's parents opened a bakery in Kraków. That's where Teresa learned to bake.",
     "p2": "In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes.",
     "statement": "Everything is made fresh every morning. Teresa starts baking at *4 AM*.",
-    "facts": [
-      {
-        "big": "Kraków",
-        "text": "Where Teresa learned to bake, in her parents' bakery."
-      },
-      {
-        "big": "2012",
-        "text": "The year Kowalczyk's Corner Bakery opened in Des Plaines."
-      },
-      {
-        "big": "4 AM",
-        "text": "When the baking starts, every morning we're open."
-      }
-    ],
-    "ctaHeading": "Taste it for *yourself*.",
+    "ctaHeading": "Open {hours}.",
     "ctaBody": "Order online for pickup, or come by the counter."
   },
   "menu": {
@@ -143,7 +128,6 @@
     "heading": "Menu & *prices*.",
     "intro": "Everything is baked fresh every morning. Order online for pickup, or give us a call.",
     "pickupLabel": "Pickup times",
-    "cakesBody": "Tell us about your party and we'll talk it through.",
     "cakesCta": "Call {phone}",
     "note": "Prices in US dollars."
   },
@@ -153,7 +137,7 @@
     "eyebrow": "Gallery",
     "heading": "A look around the *bakery*.",
     "intro": "The counter, the bread shelf and the morning's trays.",
-    "cta": "See something you like?"
+    "cta": "Order online for pickup, {pickup}."
   },
   "contact": {
     "title": "Visit & contact",

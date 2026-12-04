@@ -1,13 +1,13 @@
 ---
 // About page, used by /about and /pl/o-nas: the Kraków story in Teresa and Ania's words, "since 2012",
-// three facts set large, photos of the shop (never of Teresa), then Order online.
+// the 4 AM line beside the bread shelf, one photo edge to edge (never of Teresa), then Order online.
 // Last changed: 2026-12-04
 import Base from "../layouts/Base.astro";
 import Rise from "../components/Rise.astro";
 import Accent from "../components/Accent.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
-import { site, copy, routes, fill, type Lang } from "../lib/site";
+import { site, copy, routes, fill, hoursSummary, type Lang } from "../lib/site";
 interface Props {
   lang: Lang;
 }
@@ -29,32 +29,25 @@ const a = t.about;
     </div>
   </section>
 
-  <section class="tone-paper overlap" aria-labelledby="facts-title">
-    <div class="shell section-pad">
-      <h2 id="facts-title" class="display max-w-4xl text-statement font-medium" data-fade><Accent text={a.statement} /></h2>
-      <ol class="mt-14 border-t border-line md:mt-20">
-        {a.facts.map((f) => (
-          <li data-fade class="grid gap-2 border-b border-line py-7 md:grid-cols-[minmax(0,22rem)_1fr] md:items-baseline md:gap-10 md:py-9">
-            <p class="display text-[2.75rem] font-semibold leading-none tracking-[-0.03em] text-red md:text-6xl">{f.big}</p>
-            <p class="max-w-md text-lead text-muted">{f.text}</p>
-          </li>
-        ))}
-      </ol>
+  <!-- Asymmetric: a tall photo of the bread shelf, the 4 AM line set large beside it -->
+  <section class="tone-paper overlap" aria-labelledby="morning-title">
+    <div class="shell section-pad grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
+      <Photo id="breadWide" lang={lang} ratio="4/5" class="md:col-span-5" sizes="(min-width: 768px) 40vw, 100vw" />
+      <h2 id="morning-title" class="display text-statement font-medium md:col-span-6 md:col-start-7 md:pb-6"><Accent text={a.statement} /></h2>
     </div>
   </section>
 
   <section class="tone-cream overlap" aria-label={t.nav.gallery}>
-    <div class="shell section-pad grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12">
-      <Photo id="counter" lang={lang} ratio="4/3" class="col-span-2 md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
-      <Photo id="breadWide" lang={lang} ratio="1/1" class="md:col-span-5 md:aspect-auto! md:h-full" sizes="(min-width: 768px) 40vw, 50vw" />
-      <Photo id="boxes" lang={lang} ratio="1/1" class="md:hidden" sizes="50vw" />
+    <div class="section-pad">
+      <Photo id="counter" lang={lang} ratio="21/9" class="full-bleed hidden md:block" sizes="100vw" />
+      <Photo id="counter" lang={lang} ratio="4/3" class="full-bleed md:hidden" sizes="100vw" />
     </div>
   </section>
 
   <section class="tone-paper overlap pb-12" aria-labelledby="cta-title">
     <div class="shell section-pad flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <Rise id="cta-title" text={a.ctaHeading} scroll class="text-section font-semibold" />
+        <h2 id="cta-title" class="text-section font-semibold">{fill(a.ctaHeading, { hours: hoursSummary(lang) })}</h2>
         <p class="mt-5 text-lead text-muted">{a.ctaBody}</p>
       </div>
       <div class="flex flex-wrap gap-3">

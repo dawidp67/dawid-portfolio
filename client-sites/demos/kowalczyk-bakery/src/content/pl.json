@@ -89,8 +89,8 @@
       "call": "Albo zadzwoń: {phone}"
     },
     "favorites": {
-      "eyebrow": "Z naszej lady",
-      "heading": "Świeże każdego *ranka*.",
+      "heading": "Z naszej lady",
+      "sub": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4:00.",
       "link": "Zobacz całe menu"
     },
     "story": {
@@ -99,8 +99,7 @@
       "link": "Poznaj naszą historię"
     },
     "gallery": {
-      "eyebrow": "Zajrzyj do środka",
-      "heading": "Zobacz naszą *ladę*.",
+      "label": "Zajrzyj do środka",
       "link": "Więcej zdjęć"
     },
     "visit": {
@@ -119,21 +118,7 @@
     "p1": "Rodzice Teresy otworzyli piekarnię w Krakowie. To tam Teresa nauczyła się piec.",
     "p2": "W 2012 roku otworzyła Kowalczyk's Corner Bakery w Des Plaines, z tymi samymi przepisami.",
     "statement": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o *4 rano*.",
-    "facts": [
-      {
-        "big": "Kraków",
-        "text": "Tu Teresa nauczyła się piec, w piekarni swoich rodziców."
-      },
-      {
-        "big": "2012",
-        "text": "W tym roku Kowalczyk's Corner Bakery otworzyła się w Des Plaines."
-      },
-      {
-        "big": "4:00",
-        "text": "O tej godzinie zaczyna się pieczenie, w każdy dzień, kiedy jesteśmy otwarci."
-      }
-    ],
-    "ctaHeading": "Zapraszamy na *świeże* wypieki.",
+    "ctaHeading": "Otwarte: {hours}.",
     "ctaBody": "Zamów online z odbiorem albo przyjdź do nas."
   },
   "menu": {
@@ -143,7 +128,6 @@
     "heading": "Menu i *ceny*.",
     "intro": "Wszystko pieczemy na świeżo każdego ranka. Zamów online z odbiorem w piekarni albo zadzwoń.",
     "pickupLabel": "Odbiór zamówień",
-    "cakesBody": "Opowiedz nam o swoim przyjęciu, a wszystko razem ustalimy.",
     "cakesCta": "Zadzwoń: {phone}",
     "note": "Ceny w dolarach amerykańskich."
   },
@@ -153,7 +137,7 @@
     "eyebrow": "Galeria",
     "heading": "Tak wygląda nasza *piekarnia*.",
     "intro": "Lada, półka z chlebem i poranne tace.",
-    "cta": "Coś wpadło Ci w oko?"
+    "cta": "Zamów online z odbiorem w piekarni, {pickup}."
   },
   "contact": {
     "title": "Kontakt i dojazd",

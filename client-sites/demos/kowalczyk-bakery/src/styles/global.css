@@ -330,6 +330,28 @@
       #f0dfc4;
   }
 
+  /* The home page price card: like the printed card by the till, a thin red frame inside the edge. */
+  .price-card {
+    background: var(--color-paper);
+    border-radius: 0.5rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    box-shadow: 0 1px 0 var(--color-line), 0 18px 40px -28px rgb(42 28 22 / 0.35);
+    outline: 1.5px solid color-mix(in srgb, var(--color-red) 55%, transparent);
+    outline-offset: -0.6rem;
+  }
+  /* The hours, like the sign hung on the shop door. */
+  .door-sign {
+    background: var(--color-cream);
+    border: 2px solid var(--color-ink);
+    border-radius: 0.5rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    box-shadow: 6px 6px 0 var(--color-red);
+  }
+  /* A photo that runs edge to edge, no rounded corners. */
+  .full-bleed {
+    border-radius: 0;
+  }
+
   /* Price list rows: name, a dotted leader, price. */
   .leader {
     flex: 1;

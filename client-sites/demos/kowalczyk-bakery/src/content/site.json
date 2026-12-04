@@ -54,7 +54,7 @@
     "rye": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A rye loaf on the counter, crust close up", "pl": "Bochenek chleba żytniego na ladzie, skórka z bliska" } },
     "kolaczki": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "Kolaczki on a tray, from above", "pl": "Kołaczki na tacy, z góry" } },
     "cake": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A finished party cake, a custom order, whole", "pl": "Gotowy tort na przyjęcie, na zamówienie, w całości" } },
-    "counter": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "The counter display case in the morning, full trays, no people", "pl": "Witryna przy ladzie rano, pełne tace, bez ludzi" } },
+    "counter": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "The counter display case in the morning, every tray full", "pl": "Witryna przy ladzie rano, wszystkie tace pełne" } },
     "front": { "src": "TODO", "w": 2000, "h": 1250, "alt": { "en": "The bakery from across the street, red awning and window, wide", "pl": "Piekarnia z drugiej strony ulicy: czerwona markiza i witryna" } },
     "boxes": { "src": "TODO", "w": 1600, "h": 2000, "alt": { "en": "Cream bakery boxes stacked by the till", "pl": "Kremowe pudełka ułożone przy kasie" } },
     "breadWide": { "src": "TODO", "w": 1600, "h": 2000, "alt": { "en": "The full bread shelf, wide, first thing in the morning", "pl": "Pełna półka z chlebem, wcześnie rano" } }

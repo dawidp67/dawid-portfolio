@@ -1,6 +1,6 @@
 ---
 // Menu page with prices, used by /menu and /pl/menu. Paczki get the big spot (with their flavors), then
-// the rest of the counter as photo cards with a dotted price leader, then custom cakes (call for price).
+// the rest of the counter in a staggered photo layout with dotted price leaders, then custom cakes (call for price).
 // Every price comes from site.json, exactly as in the brief. Last changed: 2026-12-04
 import Base from "../layouts/Base.astro";
 import Rise from "../components/Rise.astro";
@@ -47,7 +47,7 @@ const cakes = menuItem("cakes");
   <section class="tone-paper overlap" aria-labelledby="paczki">
     <div class="shell section-pad grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
       <Photo id="paczkiTrays" lang={lang} ratio="4/3" sizes="(min-width: 1024px) 54vw, 100vw" />
-      <div data-fade>
+      <div>
         <h2 id="paczki" class="text-section font-semibold">{t.items.paczki}</h2>
         <p class="display mt-4 text-[1.75rem] font-medium leading-tight tracking-tight text-red"><PriceText id="paczki" lang={lang} /></p>
         <p class="eyebrow mt-8 text-muted">{t.flavorsLabel}</p>
@@ -69,10 +69,10 @@ const cakes = menuItem("cakes");
   <!-- The rest of the counter -->
   <section class="tone-cream overlap" aria-label={t.nav.menu}>
     <div class="shell section-pad">
-      <ul class="grid gap-x-5 gap-y-12 sm:grid-cols-2">
-        {rest.map(([id, photo]) => (
-          <li data-fade>
-            <Photo id={photo} lang={lang} ratio="4/3" sizes="(min-width: 640px) 48vw, 100vw" />
+      <ul class="grid gap-y-12 sm:grid-cols-12 sm:gap-x-5">
+        {rest.map(([id, photo], i) => (
+          <li class={["sm:col-span-7", "sm:col-span-5 sm:mt-28", "sm:col-span-5", "sm:col-span-7 sm:mt-28"][i]}>
+            <Photo id={photo} lang={lang} ratio={["4/3", "4/5", "4/5", "4/3"][i]} sizes="(min-width: 640px) 56vw, 100vw" />
             <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h2 class="text-[1.75rem] font-semibold leading-tight tracking-tight md:text-[2rem]">{t.items[id as keyof typeof t.items]}</h2>
               <span class="leader" aria-hidden="true"></span>
@@ -82,12 +82,11 @@ const cakes = menuItem("cakes");
         ))}
       </ul>
 
-      <div data-fade class="mt-16 grid gap-8 rounded-[1.5rem] border border-line bg-paper p-6 sm:p-8 md:mt-20 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-12 md:p-10">
+      <div class="mt-16 grid gap-8 rounded-[1.5rem] border border-line bg-paper p-6 sm:p-8 md:mt-20 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-12 md:p-10">
         <Photo id="cake" lang={lang} ratio="4/3" sizes="(min-width: 768px) 45vw, 100vw" />
         <div>
           <h2 class="text-[2rem] font-semibold leading-tight tracking-tight md:text-[2.5rem]">{t.items.cakes}</h2>
           <p class="display mt-3 text-xl font-medium text-red">{priceText(cakes, lang)}</p>
-          <p class="mt-4 text-lead text-muted">{m.cakesBody}</p>
           <Btn href={telHref(site.phone)} label={fill(m.cakesCta, { phone: site.phone })} arrow class="mt-7" />
         </div>
       </div>

@@ -24,7 +24,6 @@ const h = t.home;
 const ft = site.fatTuesday;
 const fatDate = dayDate(ft.date, lang);
 const paczki = menuItem("paczki");
-const favourites = ["babka", "chrusciki", "rye", "kolaczki"] as const;
 ---
 
 <Base lang={lang} page="home" title={fill(h.title, { name: site.name })} description={h.description}>
@@ -89,27 +88,30 @@ const favourites = ["babka", "chrusciki", "rye", "kolaczki"] as const;
     </section>
   )}
 
-  <!-- Favourites from the counter -->
+  <!-- The counter, set like the printed price card by the till -->
   <section class="tone-cream overlap" aria-labelledby="fav-title">
-    <div class="shell section-pad">
-      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div>
-          <p class="eyebrow text-red">{h.favorites.eyebrow}</p>
-          <Rise id="fav-title" text={h.favorites.heading} scroll class="mt-5 text-section font-semibold" />
-        </div>
-        <More href={routes.menu[lang]} label={h.favorites.link} />
+    <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
+      <div class="grid grid-cols-[1fr_0.7fr] items-start gap-3 sm:gap-4">
+        <Photo id="babka" lang={lang} ratio="4/5" sizes="(min-width: 1024px) 27vw, 56vw" />
+        <Photo id="chrusciki" lang={lang} ratio="3/4" class="mt-16 sm:mt-24" sizes="(min-width: 1024px) 19vw, 40vw" />
       </div>
-      <ul class="mt-12 grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5">
-        {favourites.map((id) => (
-          <li data-fade>
-            <a href={routes.menu[lang]} class="group block">
-              <Photo id={id === "rye" ? "rye" : id} lang={lang} ratio="4/5" sizes="(min-width: 1024px) 23vw, 48vw" />
-              <h3 class="mt-4 text-[1.375rem] font-semibold leading-tight tracking-tight transition-colors group-hover:text-red sm:text-2xl">{t.items[id]}</h3>
-              <p class="mt-1 text-muted">{priceText(menuItem(id), lang)}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div class="price-card">
+        <h2 id="fav-title" class="text-[2.25rem] font-semibold leading-none tracking-[-0.02em] md:text-5xl">{h.favorites.heading}</h2>
+        <p class="mt-3 text-muted">{h.favorites.sub}</p>
+        <ul class="mt-7 space-y-3.5">
+          {site.menu.map((item) => (
+            <li class="flex flex-wrap items-baseline gap-x-3">
+              <span class="display text-[1.3rem] font-medium tracking-tight md:text-2xl">{t.items[item.id as keyof typeof t.items]}</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="font-semibold text-red"><PriceText id={item.id} lang={lang} /></span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-4 text-sm text-muted">
+          <span>{t.menu.note}</span>
+          <More href={routes.menu[lang]} label={h.favorites.link} />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -117,7 +119,7 @@ const favourites = ["babka", "chrusciki", "rye", "kolaczki"] as const;
   <section class="tone-paper overlap" aria-labelledby="story-title">
     <div class="shell section-pad grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
       <Photo id="front" lang={lang} ratio="4/5" class="order-last lg:order-none" sizes="(min-width: 1024px) 44vw, 100vw" />
-      <div data-fade>
+      <div>
         <h2 id="story-title" class="eyebrow text-red" style="font-family: var(--font-sans)">{h.story.eyebrow}</h2>
         <p class="display mt-6 text-statement font-medium"><Accent text={h.story.statement} /></p>
         <More href={routes.about[lang]} label={h.story.link} class="mt-8" />
@@ -125,30 +127,23 @@ const favourites = ["babka", "chrusciki", "rye", "kolaczki"] as const;
     </div>
   </section>
 
-  <!-- A look inside -->
-  <section class="tone-cream overlap" aria-labelledby="look-title">
-    <div class="shell section-pad">
-      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div>
-          <p class="eyebrow text-red">{h.gallery.eyebrow}</p>
-          <Rise id="look-title" text={h.gallery.heading} scroll class="mt-5 text-section font-semibold" />
-        </div>
-        <More href={routes.gallery[lang]} label={h.gallery.link} />
-      </div>
-      <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12">
-        <Photo id="counter" lang={lang} ratio="4/3" class="col-span-2 md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
-        <Photo id="boxes" lang={lang} ratio="1/1" class="md:col-span-5 md:aspect-auto! md:h-full" sizes="(min-width: 768px) 40vw, 50vw" />
-        <Photo id="breadWide" lang={lang} ratio="1/1" class="md:hidden" sizes="50vw" />
-      </div>
-    </div>
+  <!-- A look inside: one photo, edge to edge -->
+  <section class="tone-cream overlap overflow-hidden pt-10 md:pt-14" aria-label={h.gallery.label}>
+    <a href={routes.gallery[lang]} class="group block">
+      <Photo id="counter" lang={lang} ratio="21/9" class="full-bleed hidden md:block" sizes="100vw" />
+      <Photo id="counter" lang={lang} ratio="4/3" class="full-bleed md:hidden" sizes="100vw" />
+      <span class="shell mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-24 md:pb-28">
+        <span class="text-muted">{site.photos.counter.alt[lang]}</span>
+        <span class="more"><span>{h.gallery.link}</span><span class="arrow" aria-hidden="true">→</span></span>
+      </span>
+    </a>
   </section>
 
-  <!-- Visit -->
+  <!-- Visit: a split block, the hours set like the sign on the shop door -->
   <section class="tone-paper overlap pb-12" aria-labelledby="visit-title">
-    <div class="shell section-pad grid gap-14 lg:grid-cols-2 lg:gap-20">
+    <div class="shell section-pad grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
       <div>
-        <p class="eyebrow text-red">{h.visit.eyebrow}</p>
-        <Rise id="visit-title" text={h.visit.heading} scroll class="mt-5 text-section font-semibold" />
+        <h2 id="visit-title" class="text-section font-semibold"><Accent text={h.visit.heading} /></h2>
         <p class="display mt-8 text-[1.625rem] font-medium leading-snug tracking-tight md:text-3xl">
           {street}<br />{cityLine}
         </p>
@@ -156,19 +151,19 @@ const favourites = ["babka", "chrusciki", "rye", "kolaczki"] as const;
           <Btn href={site.mapsUrl} label={h.visit.directions} arrow />
           <Btn href={telHref(site.phone)} label={site.phone} variant="ghost" />
         </div>
+        <p class="mt-8 max-w-md text-muted">{fill(h.pickup, { pickup: pickupText(lang) })}</p>
       </div>
-      <div data-fade class="lg:pt-4">
-        <h3 class="eyebrow text-muted" style="font-family: var(--font-sans)">{h.visit.hoursHeading}</h3>
-        <dl class="mt-4 border-t border-line">
+      <div class="door-sign">
+        <h3 class="text-center text-[1.75rem] font-semibold tracking-tight">{h.visit.hoursHeading}</h3>
+        <dl class="mt-5">
           {site.hours.map((d) => (
-            <div class="flex justify-between gap-6 border-b border-line py-3.5">
+            <div class="flex justify-between gap-6 border-b border-dashed border-line py-2.5 last:border-0">
               <dt class="font-medium">{t.days[d.day]}</dt>
               <dd class={d.open ? "" : "text-muted"}>{hoursText(d, lang)}</dd>
             </div>
           ))}
         </dl>
-        {ft.show && <p class="mt-5 font-semibold text-red">{fill(h.visit.fatNote, { date: fatDate, time: time(ft.open, lang) })}</p>}
-        <p class="mt-2 text-muted">{fill(h.pickup, { pickup: pickupText(lang) })}</p>
+        {ft.show && <p class="mt-4 rounded-lg bg-red px-3 py-2 text-center text-sm font-semibold text-on-red">{fill(h.visit.fatNote, { date: fatDate, time: time(ft.open, lang) })}</p>}
       </div>
     </div>
   </section>
