@@ -54,7 +54,9 @@ If a request goes beyond what was quoted, stop and tell Dawid. Do not build it f
   Dawid's free Vercel account: that plan doesn't allow business use.
 - Care plan clients: the Cloudflare project lives in Dawid's account. Handoff clients: in an account in
   the client's name.
-- **Repo:** one private GitHub repo per client, named after the business (`rang-productions-site`).
+- **Repo:** one private GitHub repo per client, named after the business (`rang-productions-site`),
+  created from Dawid's `client-site-starter` template repo (it already has this layout, the headers,
+  sitemap, privacy page and this standard as `CLAUDE.md`).
 - **Contact form:** Formspree, one form per client, sending to the owner's email. Keep the honeypot
   field (`_gotcha`) and a `_subject` line naming the site. The form must also work without JavaScript.
 - **No database and no server code** unless the admin panel (section 9) is part of the job.
@@ -277,6 +279,8 @@ Never promise rankings, in copy or in conversation.
 
 ## 12. Care plan upkeep (monthly)
 
+- Every care plan site has an UptimeRobot monitor from launch day (setup in the starter README), so
+  Dawid hears about an outage before the owner does.
 - Check that the site loads and that the form delivers.
 - `npm audit` and update dependencies, then check that the build still passes.
 - Make the owner's text and photo changes. A small change is a text or photo change; bigger
