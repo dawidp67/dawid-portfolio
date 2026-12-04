@@ -1,0 +1,174 @@
+{
+  "_about": "Every Polish word on the site (DRAFT: Dawid edits it, Ania checks it before launch). Same keys as en.json. Words in *stars* are set in the red italic accent. {name} placeholders are filled from site.json. Last changed: 2026-12-04",
+  "lang": "pl",
+  "locale": "pl_PL",
+  "langName": "Polski",
+  "skip": "Przejdź do treści",
+  "nav": {
+    "label": "Menu główne",
+    "menu": "Menu",
+    "about": "O nas",
+    "gallery": "Galeria",
+    "contact": "Kontakt",
+    "order": "Zamów online",
+    "orderShort": "Zamów",
+    "call": "Zadzwoń",
+    "langLabel": "Język",
+    "home": "Kowalczyk's Corner Bakery, strona główna"
+  },
+  "wordmarkSub": "Corner Bakery",
+  "category": "Polska piekarnia",
+  "announcement": "Ostatki: otwieramy o {time}. Zamów pączki online",
+  "days": ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"],
+  "daysShort": ["niedz.", "pon.", "wt.", "śr.", "czw.", "pt.", "sob."],
+  "closed": "Nieczynne",
+  "daysGen": ["niedzieli", "poniedziałku", "wtorku", "środy", "czwartku", "piątku", "soboty"],
+  "pickupDays": "od {from} do {to}, {time}",
+  "units": {
+    "each": "za sztukę",
+    "dozen": "za tuzin",
+    "box": "za pudełko",
+    "lb": "za funt",
+    "call": "Cena do ustalenia telefonicznie"
+  },
+  "flavorsLabel": "Do wyboru",
+  "flavors": {
+    "rose": "z różą",
+    "custard": "z budyniem",
+    "prune": "z powidłami śliwkowymi",
+    "raspberry": "z malinami",
+    "apricot": "z morelą"
+  },
+  "items": {
+    "paczki": "Pączki",
+    "babka": "Babka",
+    "chrusciki": "Chruściki",
+    "rye": "Chleb żytni",
+    "kolaczki": "Kołaczki",
+    "cakes": "Torty na przyjęcia, na zamówienie"
+  },
+  "photoNeeded": "Potrzebne zdjęcie",
+  "home": {
+    "title": "{name} · polska piekarnia w Des Plaines",
+    "description": "Pączki, babka, chruściki i chleb żytni, pieczone na świeżo każdego ranka w Des Plaines od 2012 roku. Zamów online z odbiorem, od wtorku do soboty.",
+    "eyebrow": "Polska piekarnia · {city} · od {since} roku",
+    "heading": "Pączki, babka i chleb żytni, pieczone *na świeżo* każdego ranka.",
+    "intro": "Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o 4 rano.",
+    "callCta": "Zadzwoń: {phone}",
+    "openLabel": "Otwarte",
+    "pickup": "Zamówienia online tylko z odbiorem w piekarni, {pickup}.",
+    "fat": {
+      "eyebrow": "Ostatki · {date}",
+      "heading": "Zamów *pączki* wcześniej.",
+      "body": "W ostatki otwieramy wcześniej, o {time}. Zamów online przed tym dniem i odbierz pączki przy ladzie.",
+      "cta": "Zamów online",
+      "call": "Albo zadzwoń: {phone}"
+    },
+    "favorites": {
+      "eyebrow": "Z naszej lady",
+      "heading": "Świeże każdego *ranka*.",
+      "link": "Zobacz całe menu"
+    },
+    "story": {
+      "eyebrow": "Od 2012 roku",
+      "statement": "Rodzice Teresy otworzyli piekarnię w Krakowie. Tam nauczyła się piec i te *same przepisy* przywiozła do Des Plaines.",
+      "link": "Poznaj naszą historię"
+    },
+    "gallery": {
+      "eyebrow": "Zajrzyj do środka",
+      "heading": "Zobacz naszą *ladę*.",
+      "link": "Więcej zdjęć"
+    },
+    "visit": {
+      "eyebrow": "Odwiedź nas",
+      "heading": "Zapraszamy do *Des Plaines*.",
+      "directions": "Jak dojechać",
+      "hoursHeading": "Godziny otwarcia",
+      "fatNote": "Ostatki, {date}: otwarte od {time}."
+    }
+  },
+  "about": {
+    "title": "O nas",
+    "description": "Jak powstała Kowalczyk's Corner Bakery: Teresa nauczyła się piec w piekarni rodziców w Krakowie, a w 2012 roku otworzyła piekarnię w Des Plaines z tymi samymi przepisami.",
+    "eyebrow": "Nasza historia · od {since} roku",
+    "heading": "Z *Krakowa* do Des Plaines.",
+    "p1": "Rodzice Teresy otworzyli piekarnię w Krakowie. To tam Teresa nauczyła się piec.",
+    "p2": "W 2012 roku otworzyła Kowalczyk's Corner Bakery w Des Plaines, z tymi samymi przepisami.",
+    "statement": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o *4 rano*.",
+    "facts": [
+      { "big": "Kraków", "text": "Tu Teresa nauczyła się piec, w piekarni swoich rodziców." },
+      { "big": "2012", "text": "W tym roku Kowalczyk's Corner Bakery otworzyła się w Des Plaines." },
+      { "big": "4:00", "text": "O tej godzinie zaczyna się pieczenie, w każdy dzień, kiedy jesteśmy otwarci." }
+    ],
+    "ctaHeading": "Zapraszamy na *świeże* wypieki.",
+    "ctaBody": "Zamów online z odbiorem albo przyjdź do nas."
+  },
+  "menu": {
+    "title": "Menu i ceny",
+    "description": "Menu Kowalczyk's Corner Bakery z cenami: pączki, babka, chruściki, chleb żytni, kołaczki i torty na przyjęcia. Des Plaines, IL.",
+    "eyebrow": "Menu",
+    "heading": "Menu i *ceny*.",
+    "intro": "Wszystko pieczemy na świeżo każdego ranka. Zamów online z odbiorem w piekarni albo zadzwoń.",
+    "pickupLabel": "Odbiór zamówień",
+    "cakesBody": "Opowiedz nam o swoim przyjęciu, a wszystko razem ustalimy.",
+    "cakesCta": "Zadzwoń: {phone}",
+    "note": "Ceny w dolarach amerykańskich."
+  },
+  "gallery": {
+    "title": "Galeria",
+    "description": "Zdjęcia z Kowalczyk's Corner Bakery w Des Plaines: lada, świeże pączki, babka, chleb żytni i więcej.",
+    "eyebrow": "Galeria",
+    "heading": "Tak wygląda nasza *piekarnia*.",
+    "intro": "Lada, półka z chlebem i poranne tace."
+  },
+  "contact": {
+    "title": "Kontakt i dojazd",
+    "description": "Godziny otwarcia, adres i telefon Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Otwarte od wtorku do soboty, 6:00–14:00.",
+    "eyebrow": "Kontakt i dojazd",
+    "heading": "Odwiedź nas albo napisz *wiadomość*.",
+    "hoursHeading": "Godziny otwarcia",
+    "whereHeading": "Adres",
+    "callHeading": "Telefon",
+    "emailHeading": "E-mail",
+    "orderHeading": "Zamówienia online",
+    "orderBody": "Tylko z odbiorem w piekarni, {pickup}.",
+    "formHeading": "Napisz do nas",
+    "formIntro": "Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}."
+  },
+  "form": {
+    "subject": "Nowa wiadomość ze strony {name} (wersja polska)",
+    "name": "Imię",
+    "email": "E-mail",
+    "message": "Wiadomość",
+    "send": "Wyślij wiadomość",
+    "note": "Używamy tych danych tylko po to, żeby odpowiedzieć.",
+    "privacy": "Prywatność"
+  },
+  "privacy": {
+    "title": "Prywatność",
+    "description": "Jakie dane zbiera strona Kowalczyk's Corner Bakery i jak poprosić o ich usunięcie.",
+    "eyebrow": "Prywatność",
+    "heading": "Jakie dane zbiera ta *strona*.",
+    "updated": "Ostatnia aktualizacja: 4 grudnia 2026 r.",
+    "sections": [
+      { "h": "Formularz kontaktowy", "p": "Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę." },
+      { "h": "Zamówienia online", "p": "Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square." },
+      { "h": "Odwiedzanie strony", "p": "Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona." }
+    ],
+    "questionsHeading": "Pytania",
+    "questions": "Napisz na adres {email}, aby zapytać, jakie dane mamy, albo poprosić o ich usunięcie."
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony",
+    "heading": "Nie ma takiej *strony*.",
+    "body": "Może została przeniesiona. Menu, godziny otwarcia i zamówienia online są o jedno kliknięcie stąd.",
+    "home": "Wróć na stronę główną"
+  },
+  "footer": {
+    "findUs": "Gdzie jesteśmy",
+    "hours": "Godziny otwarcia",
+    "more": "Więcej",
+    "review": "Wystaw opinię",
+    "demo": "Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma."
+  }
+}

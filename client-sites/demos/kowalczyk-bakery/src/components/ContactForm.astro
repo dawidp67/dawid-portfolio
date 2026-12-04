@@ -1,0 +1,36 @@
+---
+// Contact form posting straight to Formspree. Works without JavaScript.
+// Collects only name, email and message (standard section 8). _gotcha is the spam honeypot.
+// Sits on a light section. Last changed: 2026-12-04
+import { site, copy, routes, fill, type Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang].form;
+const field =
+  "mt-2 block w-full rounded-xl border-[1.5px] border-line bg-white/60 px-4 py-3.5 text-base text-ink transition-colors hover:border-muted focus:border-red focus:bg-white focus:outline-none";
+---
+
+<form action={`https://formspree.io/f/${site.formspreeId}`} method="POST" class="grid gap-5">
+  <input type="hidden" name="_subject" value={fill(t.subject, { name: site.name })} />
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="block text-[0.9375rem] font-semibold">
+      {t.name}
+      <input name="name" required autocomplete="name" class={field} />
+    </label>
+    <label class="block text-[0.9375rem] font-semibold">
+      {t.email}
+      <input name="email" type="email" required autocomplete="email" class={field} />
+    </label>
+  </div>
+  <label class="block text-[0.9375rem] font-semibold">
+    {t.message}
+    <textarea name="message" required rows="5" class={field}></textarea>
+  </label>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+    <button type="submit" class="btn btn-primary cursor-pointer"><span class="lbl" data-label={t.send}><span>{t.send}</span></span><span class="arrow" aria-hidden="true">→</span></button>
+    <p class="text-sm text-muted">{t.note} <a href={routes.privacy[lang]} class="link">{t.privacy}</a></p>
+  </div>
+</form>

@@ -1,0 +1,398 @@
+/* Global styles for Kowalczyk's Corner Bakery: Tailwind, the brand tokens and type scale, section tones,
+   the striped awning (the site's signature detail), buttons and motion.
+   Colors are the client's own: red #b3202a from the awning, cream #f4e9d8 from the bakery boxes.
+   Motion is CSS only: heading words rise into place, blocks fade up as they scroll in (where the browser
+   supports scroll-driven animations), button labels roll on hover. Everything is visible without it, and
+   it all stops under prefers-reduced-motion.
+   Last changed: 2026-12-04 */
+
+@import "tailwindcss";
+
+@theme {
+  --color-red: #b3202a; /* the awning. 5.5:1 on cream, 6.2:1 on paper */
+  --color-red-deep: #8f1820; /* hover and pressed */
+  --color-cream: #f4e9d8; /* the bakery boxes: main background */
+  --color-paper: #fbf6ee; /* second light tone, cards and form */
+  --color-crust: #ecdcc2; /* placeholder blocks, quiet fills */
+  --color-ink: #2a1c16; /* text. 13.7:1 on cream */
+  --color-muted: #6a5244; /* secondary text. 6.0:1 on cream */
+  --color-line: #dcc7a6; /* rules and borders (decorative only) */
+  --color-on-red: #f4e9d8; /* cream on red, 5.5:1 */
+  --color-on-red-muted: #f0d9b5; /* 4.9:1 on red */
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(2.6rem, 1.4rem + 4.6vw, 5.4rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.03em;
+  --text-section: clamp(2.2rem, 1.2rem + 3.6vw, 4.25rem);
+  --text-section--line-height: 1.04;
+  --text-section--letter-spacing: -0.028em;
+  --text-statement: clamp(1.75rem, 1rem + 2.6vw, 3.2rem);
+  --text-statement--line-height: 1.16;
+  --text-statement--letter-spacing: -0.02em;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--letter-spacing: 0.2em;
+
+  --radius-photo: 1.125rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .tone-red :focus-visible {
+    outline-color: var(--color-on-red);
+  }
+  ::selection {
+    background: var(--color-red);
+    color: var(--color-on-red);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .section-pad {
+    padding-block: clamp(5rem, 11vw, 9rem);
+  }
+  .eyebrow {
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  /* The red italic accent for a word or two in a heading (*word* in the copy files). */
+  .accent {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Section tones. Mostly light: cream and paper alternate, red is kept for Fat Tuesday and the footer. */
+  .tone-cream {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    --muted: var(--color-muted);
+    --line: var(--color-line);
+    --accent: var(--color-red);
+    --bg: var(--color-cream);
+  }
+  .tone-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    --muted: var(--color-muted);
+    --line: var(--color-line);
+    --accent: var(--color-red);
+    --bg: var(--color-paper);
+  }
+  .tone-red {
+    background: var(--color-red);
+    color: var(--color-on-red);
+    --muted: var(--color-on-red-muted);
+    --line: color-mix(in srgb, var(--color-on-red) 35%, transparent);
+    --accent: var(--color-on-red);
+    --bg: var(--color-red);
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .border-line {
+    border-color: var(--line);
+  }
+
+  /* Each section after the first slides up over the one before, with rounded top corners. */
+  .overlap {
+    position: relative;
+    margin-top: -2.25rem;
+    border-radius: 2rem 2rem 0 0;
+    box-shadow: 0 -18px 40px -24px rgb(42 28 22 / 0.28);
+  }
+  @media (min-width: 768px) {
+    .overlap {
+      margin-top: -3rem;
+      border-radius: 3rem 3rem 0 0;
+    }
+  }
+
+  /* ---- Signature detail: the striped awning over the shop door, scalloped edge and all. ----
+     Stripes of red and paper, each ending in a half circle, with a soft shadow below it. */
+  .awning {
+    --s: 26px; /* one stripe */
+    --drop: 22px; /* height of the striped band */
+    position: relative;
+    z-index: 2;
+    height: calc(var(--drop) + var(--s) / 2);
+    filter: drop-shadow(0 5px 4px rgb(42 28 22 / 0.18));
+  }
+  .awning::before,
+  .awning::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+  }
+  .awning::before {
+    top: 0;
+    height: var(--drop);
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 0.14), transparent 45%),
+      repeating-linear-gradient(90deg, var(--color-red) 0 var(--s), var(--color-paper) var(--s) calc(var(--s) * 2));
+  }
+  .awning::after {
+    top: calc(var(--drop) - 1px);
+    height: calc(var(--s) / 2 + 1px);
+    background:
+      radial-gradient(circle at calc(var(--s) / 2) 1px, var(--color-red) calc(var(--s) / 2 - 0.5px), transparent calc(var(--s) / 2)),
+      radial-gradient(circle at calc(var(--s) * 1.5) 1px, var(--color-paper) calc(var(--s) / 2 - 0.5px), transparent calc(var(--s) / 2));
+    background-size: calc(var(--s) * 2) 100%;
+    background-repeat: repeat-x;
+  }
+  @media (min-width: 768px) {
+    .awning {
+      --s: 36px;
+      --drop: 30px;
+    }
+  }
+
+  /* Buttons: classic rounded rectangles. On hover the label rolls up and the arrow nudges. */
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border-radius: 0.875rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn .lbl {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .btn .lbl > span,
+  .btn .lbl::after {
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn .lbl::after {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    position: absolute;
+    inset: 100% 0 auto 0;
+    white-space: nowrap;
+  }
+  .btn:hover .lbl > span,
+  .btn:hover .lbl::after {
+    transform: translateY(-100%);
+  }
+  .btn .arrow {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .btn-primary {
+    background: var(--color-red);
+    color: var(--color-on-red);
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.16);
+  }
+  .btn-primary:hover {
+    background: var(--color-red-deep);
+  }
+  .tone-red .btn-primary {
+    background: var(--color-paper);
+    color: var(--color-red);
+  }
+  .tone-red .btn-primary:hover {
+    background: var(--color-cream);
+  }
+  .btn-ghost {
+    border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .btn-ghost:hover {
+    border-color: currentColor;
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.9375rem;
+    border-radius: 0.75rem;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2.5px;
+  }
+  /* "See the full menu →": a text link whose arrow moves. */
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 650;
+    color: var(--accent);
+  }
+  .more span:first-child {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .more:hover span:first-child {
+    background-size: 100% 1.5px;
+  }
+  .more .arrow {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .more:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* Photos: one corner radius everywhere; hover zooms slightly inside the frame. */
+  .photo {
+    overflow: hidden;
+    border-radius: var(--radius-photo);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a:hover .photo img {
+    transform: scale(1.03);
+  }
+
+  /* Missing photo: a ruled block naming the exact shot needed and its crop. Never ships (TODO check). */
+  .photo-todo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: clamp(0.9rem, 2.5vw, 1.4rem);
+    color: var(--color-muted);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgb(106 82 68 / 0.09) 14px 15px),
+      var(--color-crust);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .photo-todo b {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-red);
+  }
+  .tone-red .photo-todo {
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgb(42 28 22 / 0.08) 14px 15px),
+      #f0dfc4;
+  }
+
+  /* Price list rows: name, a dotted leader, price. */
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted var(--line);
+    transform: translateY(-0.35em);
+  }
+}
+
+/* Motion */
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes awning-in {
+  from { transform: scaleY(0.4); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+
+/* <Rise>: each word sits in a mask and rises into place, staggered. */
+.rise .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  padding-inline: 0.04em;
+  margin-inline: -0.04em;
+}
+.rise .w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .awning {
+    transform-origin: top;
+    animation: awning-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise .w > span {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 55ms + 120ms);
+  }
+  @supports (animation-timeline: view()) {
+    /* Headings below the first screen rise as they scroll in. */
+    .rise[data-scroll] .w > span {
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+      animation-delay: 0s;
+    }
+    [data-fade] {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

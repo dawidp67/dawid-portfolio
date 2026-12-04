@@ -1,0 +1,42 @@
+---
+// One photo from site.json, by id. While its src is still TODO, shows a ruled block naming the exact shot
+// needed and its crop, in the page's language. Real photos: resized WebP in public/images/, location data
+// stripped (standard section 6), width and height from site.json.
+// Last changed: 2026-12-04
+import { site, copy, type Lang, type PhotoId } from "../lib/site";
+interface Props {
+  id: PhotoId;
+  lang: Lang;
+  /** Crop as shown, e.g. "4/5". The real photo is cropped to this too. */
+  ratio: string;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { id, lang, ratio, class: className = "", eager = false, sizes = "100vw" } = Astro.props;
+const photo = site.photos[id];
+const alt = photo.alt[lang];
+const missing = photo.src.startsWith("TODO");
+const [rw, rh] = ratio.split("/").map(Number);
+const ratioLabel = `${rw}:${rh} ${rw > rh ? (lang === "pl" ? "poziome" : "landscape") : rw < rh ? (lang === "pl" ? "pionowe" : "portrait") : lang === "pl" ? "kwadrat" : "square"}`;
+---
+
+<div class={`photo ${className}`} style={`aspect-ratio:${ratio}`}>
+  {missing ? (
+    <div class="photo-todo h-full w-full" role="img" aria-label={alt}>
+      <b>{copy[lang].photoNeeded} · {ratioLabel}</b>
+      <span>{alt}</span>
+    </div>
+  ) : (
+    <img
+      src={photo.src}
+      alt={alt}
+      width={photo.w}
+      height={photo.h}
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      decoding="async"
+    />
+  )}
+</div>

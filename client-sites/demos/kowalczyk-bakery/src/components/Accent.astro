@@ -1,0 +1,10 @@
+---
+// Plain text with *starred* words set in the red italic accent, for statements and paragraphs that
+// don't need the rising-words motion. Last changed: 2026-12-04
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(\*[^*]+\*)/g).filter(Boolean);
+---
+
+{parts.map((p) => (p.startsWith("*") ? <em class="accent">{p.slice(1, -1)}</em> : p))}

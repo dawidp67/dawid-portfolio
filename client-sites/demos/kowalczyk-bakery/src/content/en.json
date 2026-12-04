@@ -1,0 +1,174 @@
+{
+  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. Words in *stars* are set in the red italic accent. {name} placeholders are filled from site.json. Last changed: 2026-12-04",
+  "lang": "en",
+  "locale": "en_US",
+  "langName": "English",
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "about": "About",
+    "gallery": "Gallery",
+    "contact": "Visit",
+    "order": "Order online",
+    "orderShort": "Order",
+    "call": "Call",
+    "langLabel": "Language",
+    "home": "Kowalczyk's Corner Bakery, home page"
+  },
+  "wordmarkSub": "Corner Bakery",
+  "category": "Polish bakery",
+  "announcement": "Fat Tuesday: we open at {time}. Pre-order your paczki online",
+  "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  "daysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "closed": "Closed",
+  "daysGen": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  "pickupDays": "{from} to {to}, {time}",
+  "units": {
+    "each": "each",
+    "dozen": "a dozen",
+    "box": "a box",
+    "lb": "/lb",
+    "call": "Call for price"
+  },
+  "flavorsLabel": "Flavors",
+  "flavors": {
+    "rose": "rose",
+    "custard": "custard",
+    "prune": "prune",
+    "raspberry": "raspberry",
+    "apricot": "apricot"
+  },
+  "items": {
+    "paczki": "Paczki",
+    "babka": "Babka",
+    "chrusciki": "Chrusciki",
+    "rye": "Rye bread",
+    "kolaczki": "Kolaczki",
+    "cakes": "Custom cakes for parties"
+  },
+  "photoNeeded": "Photo needed",
+  "home": {
+    "title": "{name} · Polish bakery in Des Plaines, IL",
+    "description": "Paczki, babka, chrusciki and rye bread, baked fresh every morning in Des Plaines since 2012. Order online for pickup, Tuesday to Saturday.",
+    "eyebrow": "Polish bakery · {city} · since {since}",
+    "heading": "Paczki, babka and rye, baked *fresh* every morning.",
+    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4 AM.",
+    "callCta": "Call {phone}",
+    "openLabel": "Open",
+    "pickup": "Online orders are for pickup, {pickup}.",
+    "fat": {
+      "eyebrow": "Fat Tuesday · {date}",
+      "heading": "Pre-order your *paczki*.",
+      "body": "On Fat Tuesday we open early, at {time}. Order online ahead of the day, then pick them up at the counter.",
+      "cta": "Pre-order online",
+      "call": "Or call {phone}"
+    },
+    "favorites": {
+      "eyebrow": "From the counter",
+      "heading": "Made fresh every *morning*.",
+      "link": "See the full menu"
+    },
+    "story": {
+      "eyebrow": "Since 2012",
+      "statement": "Teresa's parents opened a bakery in Kraków. She learned there, and brought the *same recipes* to Des Plaines.",
+      "link": "Read our story"
+    },
+    "gallery": {
+      "eyebrow": "A look inside",
+      "heading": "Come see the *counter*.",
+      "link": "See more photos"
+    },
+    "visit": {
+      "eyebrow": "Visit",
+      "heading": "Find us in *Des Plaines*.",
+      "directions": "Get directions",
+      "hoursHeading": "Hours",
+      "fatNote": "Fat Tuesday, {date}: open from {time}."
+    }
+  },
+  "about": {
+    "title": "Our story",
+    "description": "How Kowalczyk's Corner Bakery began: Teresa learned to bake in her parents' bakery in Kraków, and opened in Des Plaines in 2012 with the same recipes.",
+    "eyebrow": "Our story · since {since}",
+    "heading": "From *Kraków* to Des Plaines.",
+    "p1": "Teresa's parents opened a bakery in Kraków. That's where Teresa learned to bake.",
+    "p2": "In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes.",
+    "statement": "Everything is made fresh every morning. Teresa starts baking at *4 AM*.",
+    "facts": [
+      { "big": "Kraków", "text": "Where Teresa learned to bake, in her parents' bakery." },
+      { "big": "2012", "text": "The year Kowalczyk's Corner Bakery opened in Des Plaines." },
+      { "big": "4 AM", "text": "When the baking starts, every morning we're open." }
+    ],
+    "ctaHeading": "Taste it for *yourself*.",
+    "ctaBody": "Order online for pickup, or come by the counter."
+  },
+  "menu": {
+    "title": "Menu & prices",
+    "description": "The Kowalczyk's Corner Bakery menu with prices: paczki, babka, chrusciki, rye bread, kolaczki and custom party cakes. Des Plaines, IL.",
+    "eyebrow": "Menu",
+    "heading": "Menu & *prices*.",
+    "intro": "Everything is baked fresh every morning. Order online for pickup, or give us a call.",
+    "pickupLabel": "Pickup times",
+    "cakesBody": "Tell us about your party and we'll talk it through.",
+    "cakesCta": "Call {phone}",
+    "note": "Prices in US dollars."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "description": "Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more.",
+    "eyebrow": "Gallery",
+    "heading": "A look around the *bakery*.",
+    "intro": "The counter, the bread shelf and the morning's trays."
+  },
+  "contact": {
+    "title": "Visit & contact",
+    "description": "Hours, address and phone for Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Open Tuesday to Saturday, 6 AM to 2 PM.",
+    "eyebrow": "Visit & contact",
+    "heading": "Come by, or send us a *message*.",
+    "hoursHeading": "Hours",
+    "whereHeading": "Where",
+    "callHeading": "Phone",
+    "emailHeading": "Email",
+    "orderHeading": "Order online",
+    "orderBody": "Pickup only, {pickup}.",
+    "formHeading": "Send a message",
+    "formIntro": "We'll get back to you soon. In a hurry? Call {phone}."
+  },
+  "form": {
+    "subject": "New message from the {name} website",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "note": "Only used to reply to you.",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "What the Kowalczyk's Corner Bakery website collects and how to have it deleted.",
+    "eyebrow": "Privacy",
+    "heading": "What this site *collects*.",
+    "updated": "Last updated December 4, 2026.",
+    "sections": [
+      { "h": "The contact form", "p": "When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask." },
+      { "h": "Online orders", "p": "Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there." },
+      { "h": "Visiting the site", "p": "The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site." }
+    ],
+    "questionsHeading": "Questions",
+    "questions": "Email {email} to ask what we have or to have it deleted."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "heading": "That page isn't *here*.",
+    "body": "It may have moved. The menu, hours and online ordering are one click away.",
+    "home": "Back to the home page"
+  },
+  "footer": {
+    "findUs": "Find us",
+    "hours": "Hours",
+    "more": "More",
+    "review": "Leave a review",
+    "demo": "Demo site by Dawid Pankiewicz. Not a real business."
+  }
+}

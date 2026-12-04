@@ -1,0 +1,63 @@
+{
+  "_about": "Every fact the owner might change: name, phone, hours, menu prices, links, photos. Words in English and Polish live in en.json and pl.json. DEMO: all contact details are invented (BRIEF.md). Last changed: 2026-12-04",
+  "demo": true,
+  "url": "https://kowalczykbakery.com",
+  "name": "Kowalczyk's Corner Bakery",
+  "since": "2012",
+  "phone": "(847) 555-0148",
+  "email": "teresa@example.com",
+  "address": {
+    "street": "100 Example Street",
+    "city": "Des Plaines",
+    "region": "IL",
+    "postalCode": "60018"
+  },
+  "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=100+Example+Street%2C+Des+Plaines%2C+IL+60018",
+  "orderUrl": "https://kowalczyk-bakery.square.site",
+  "reviewUrl": "",
+  "hours": [
+    { "day": 1, "open": null, "close": null },
+    { "day": 2, "open": "06:00", "close": "14:00" },
+    { "day": 3, "open": "06:00", "close": "14:00" },
+    { "day": 4, "open": "06:00", "close": "14:00" },
+    { "day": 5, "open": "06:00", "close": "14:00" },
+    { "day": 6, "open": "06:00", "close": "14:00" },
+    { "day": 0, "open": null, "close": null }
+  ],
+  "pickup": { "fromDay": 2, "toDay": 6, "open": "06:30", "close": "13:30" },
+  "fatTuesday": {
+    "show": true,
+    "date": "2027-02-09",
+    "open": "05:00"
+  },
+  "menu": [
+    { "id": "paczki", "price": 2.25, "unit": "each", "price2": 24, "unit2": "dozen", "flavors": ["rose", "custard", "prune", "raspberry", "apricot"] },
+    { "id": "babka", "price": 14, "unit": "" },
+    { "id": "chrusciki", "price": 9, "unit": "box" },
+    { "id": "rye", "price": 6.5, "unit": "" },
+    { "id": "kolaczki", "price": 12, "unit": "lb" },
+    { "id": "cakes", "price": null, "unit": "" }
+  ],
+  "social": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "formspreeId": "TODO Dawid: the id of your own Formspree test form (the part after /f/)",
+  "photos": {
+    "paczkiTrays": { "src": "TODO", "w": 1600, "h": 2000, "alt": { "en": "Trays of fresh paczki on the bakery counter, close up", "pl": "Tace ze świeżymi pączkami na ladzie, z bliska" } },
+    "awning": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "The red awning over the bakery's front door", "pl": "Czerwona markiza nad wejściem do piekarni" } },
+    "breadShelf": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "Rye loaves lined up on the bread shelf", "pl": "Bochenki żytniego chleba na półce" } },
+    "paczkiBox": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A dozen paczki in an open cream bakery box, from above", "pl": "Tuzin pączków w otwartym kremowym pudełku, z góry" } },
+    "paczkiCut": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A raspberry paczek cut in half, filling showing", "pl": "Pączek z malinami przekrojony na pół" } },
+    "babka": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A whole babka on a board, one slice cut", "pl": "Cała babka na desce, z jednym odkrojonym kawałkiem" } },
+    "chrusciki": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "Chrusciki dusted with powdered sugar in a cream box", "pl": "Chruściki posypane cukrem pudrem w kremowym pudełku" } },
+    "rye": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A rye loaf on the counter, crust close up", "pl": "Bochenek chleba żytniego na ladzie, skórka z bliska" } },
+    "kolaczki": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "Kolaczki on a tray, from above", "pl": "Kołaczki na tacy, z góry" } },
+    "cake": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "A finished party cake, a custom order, whole", "pl": "Gotowy tort na przyjęcie, na zamówienie, w całości" } },
+    "counter": { "src": "TODO", "w": 1600, "h": 1200, "alt": { "en": "The counter display case in the morning, full trays, no people", "pl": "Witryna przy ladzie rano, pełne tace, bez ludzi" } },
+    "front": { "src": "TODO", "w": 2000, "h": 1250, "alt": { "en": "The bakery from across the street, red awning and window, wide", "pl": "Piekarnia z drugiej strony ulicy: czerwona markiza i witryna" } },
+    "boxes": { "src": "TODO", "w": 1600, "h": 2000, "alt": { "en": "Cream bakery boxes stacked by the till", "pl": "Kremowe pudełka ułożone przy kasie" } },
+    "breadWide": { "src": "TODO", "w": 1600, "h": 2000, "alt": { "en": "The full bread shelf, wide, first thing in the morning", "pl": "Pełna półka z chlebem, wcześnie rano" } }
+  },
+  "gallery": ["paczkiTrays", "awning", "babka", "chrusciki", "paczkiCut", "breadWide", "counter", "kolaczki", "paczkiBox", "boxes", "rye", "cake"]
+}

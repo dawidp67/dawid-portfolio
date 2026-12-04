@@ -1,0 +1,66 @@
+---
+// Page shell: fonts, <head> (title, description, canonical, hreflang alternates, link preview), skip link,
+// header and footer, in the page's language. Every page passes its language and own title and description.
+// Demo sites (site.demo) get noindex and no structured data (standard section 15).
+// Last changed: 2026-12-04
+import "@fontsource-variable/fraunces/soft.css";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/figtree/wght.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site, copy, routes, jsonLd, type Lang, type PageId } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+  page?: PageId;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { lang, page, title, description = copy[lang].home.description, noindex = false } = Astro.props;
+const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL("/og.png", site.url).href;
+const alternates = page ? (Object.entries(routes[page]) as [Lang, string][]) : [];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map(([code, path]) => <link rel="alternate" hreflang={code} href={new URL(path, site.url).href} />)}
+    {page && <link rel="alternate" hreflang="x-default" href={new URL(routes[page].en, site.url).href} />}
+    {(noindex || site.demo) && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#b3202a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={copy[lang].locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!site.demo && <script type="application/ld+json" set:html={jsonLd()} />}
+  </head>
+  <body class="min-h-dvh antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-5 focus:py-3 focus:text-cream"
+      >{copy[lang].skip}</a
+    >
+    <Header lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
