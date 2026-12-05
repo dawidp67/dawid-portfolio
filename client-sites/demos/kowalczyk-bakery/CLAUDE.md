@@ -3,7 +3,7 @@
      Below: the client site standard, copied from dawid-portfolio/docs/client-site-standard.md
      (version with 5.4b, commit a42ec37 on redesign-aj1nzs).
      When the standard changes there, copy it here too.
-     Last changed: 2026-12-04 -->
+     Last changed: 2026-12-05 -->
 
 # Client notes
 
@@ -30,23 +30,27 @@ contact detail is invented. Full source of truth: `BRIEF.md` in this folder.
 - **Google Business Profile:** exists; no real link in the demo (`reviewUrl` stays empty).
 - **Brand:** no logo file. Colors from the brief: red **#b3202a** (the awning), cream **#f4e9d8** (the
   bakery boxes). **Not pink.** Mostly light. Liked: a Chicago bakery site with big food photos, not cluttered.
-- **Design idea (standard 5.2):**
-  - Three words: **warm, trusted, handmade** (the brief ticked warm and friendly, classic and trusted,
-    rustic and handmade).
-  - Palette: red **#b3202a** (the "dark" tone: buttons, the Fat Tuesday band, footer), cream
-    **#f4e9d8** (main background), paper **#fbf6ee** (second light tone), ink **#2a1c16** (text), muted
-    **#6a5244**. Contrast: red on cream 5.54:1, cream on red 5.54:1, ink on cream 13.7:1, muted on cream
-    6.0:1. No shade change needed.
-  - Type pair: **Fraunces** (soft, old-style serif with warm, slightly rounded letters: classic, but
-    hand-made rather than corporate) for headings, with its italic for a word or two; **Figtree**
-    (friendly, very readable sans) for text. Both SIL OFL, self-hosted with `@fontsource-variable`, both
-    with full Polish diacritics.
-  - Hero idea: under the awning, the plain line "Paczki, babka and rye, baked fresh every morning", the
-    Order online and Call buttons, address and hours; beside it (below on a phone) a big close-up of the
-    paczki trays on the counter, with the red awning and the bread shelf as two smaller photos.
-  - Signature detail: **the red-and-cream striped awning with a scalloped edge** across the top of every
-    page, drawn in CSS from the brand colors, like the awning over the shop door. The favicon is the same
-    awning.
+- **Design idea (standard 5.2), round 2 (2026-12-05).** Round 1 (Fraunces + Figtree, rounded sliding
+  sections, an awning) read as AI-made to Dawid; see REVIEW.md. Now:
+  - Three words: **warm, trusted, handmade**, shown as *printed and made by hand*: a paper menu board,
+    a receipt, a shop-door sign. Not app-like.
+  - Palette: red **#b3202a** used as solid blocks and thick rules (hero menu board, Fat Tuesday note,
+    order box, custom cakes, footer), cream **#f4e9d8** (main), paper **#fbf6ee** (receipt, door
+    sign, form), ink **#2a1c16** (text and rules), muted **#6a5244**. Contrast: red/cream 5.54:1,
+    ink/cream 13.7:1, muted/cream 6.0:1.
+  - Type pair: **Big Shoulders** (condensed sign lettering, designed for Chicago) for headings, prices
+    and buttons; **Alegreya** (a sturdy, calligraphic book serif) for reading. Both OFL, self-hosted
+    with `@fontsource-variable`, checked for every Polish letter. Banned for this site: Fraunces,
+    Figtree, Playfair, Inter, DM Sans/Serif, Poppins, Montserrat, Lora, Cormorant, Outfit, Plus Jakarta,
+    Manrope, Space Grotesk, Instrument Serif, Funnel.
+  - Structure: square corners, flat color, no shadows, no rounded or overlapping sections. Rules,
+    borders and type size do the work. One huge word or number against small text, used sparingly.
+    Rectangle buttons. Labels only where they help. Motion: only each page's h1 rises once.
+  - Hero idea: a red menu board with PACZKI / BABKA / RYE and their prices set huge, beside the plain
+    line "Paczki, babka and rye, baked fresh every morning.", Order online and Call, and the address
+    and hours set like a receipt; the paczki trays photo under it on wide screens.
+  - Signature detail: a strip of **wycinanki** (Polish folk paper-cutting, the Kraków link) drawn in
+    SVG across the top of every page (`public/wycinanki.svg`). The favicon is its tulip.
 - **Photos:** none yet in the demo. Real ones will be Dawid's 14 visit shots (counter, paczki trays, the
   red awning, bread shelf) and ~30 of Ania's, mostly food; their Google listing photos are OK'd. Every
   placeholder names the exact shot it needs.

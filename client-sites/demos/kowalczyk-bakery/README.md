@@ -1,5 +1,5 @@
 <!-- Kowalczyk's Corner Bakery demo site: what it is, how to run it, how to change common things.
-     Last changed: 2026-12-04 -->
+     Last changed: 2026-12-05 -->
 
 # Kowalczyk's Corner Bakery (demo)
 
@@ -30,11 +30,9 @@ visitors. Built from `client-sites/starter`.
 | A new page | `src/views/`, a route file in `src/pages/` and `src/pages/pl/`, and the route map in `src/lib/site.ts` (the sitemap and EN \| PL switch read it) |
 | Security headers | `public/_headers` |
 
-Words in `*stars*` in the copy files are set in the red italic accent.
-
 ## Photos
 
-Every photo slot shows a striped placeholder naming the exact shot and crop it needs (for example
+Every photo slot shows a plain framed placeholder naming the exact shot and crop it needs (for example
 "Photo needed · 4:5 portrait · Trays of fresh paczki on the bakery counter, close up"). To fill one:
 
 1. Pick the shot from Dawid's visit photos or Ania's (never photos of Teresa).
@@ -57,5 +55,5 @@ This demo is not deployed.
 
 ## Fonts
 
-Fraunces and Figtree, both SIL Open Font License, self-hosted through `@fontsource-variable` (no
-requests to Google).
+Big Shoulders (headings, prices, buttons) and Alegreya (text), both SIL Open Font License,
+self-hosted through `@fontsource-variable` (no requests to Google). Both have every Polish letter.
