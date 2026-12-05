@@ -7,6 +7,28 @@ Built 2026-12-04 on branch `demo-kowalczyk-bakery`. Not deployed, so there is no
 run `npm run build && npm run preview` in this folder to see it. Screenshots of every page in both
 languages at 375, 768 and 1440 px are in [`review/`](review/) (`home-375.webp`, `pl-menu-1440.webp`, …).
 
+## Round 2: two first-screen directions (2026-12-05)
+
+Dawid's feedback on round 1: it still looked AI-made (Fraunces with one red italic word per heading on
+cream, Figtree, an eyebrow label over every heading, rounded sliding sections with soft shadows, pills).
+Two clearly different first screens, mocked up with the real copy in both languages. Screenshots at 375
+and 1440 px, English and Polish, in [`review/directions/`](review/directions/).
+
+- **A · Shop sign** (`a-shop-sign-*`): Alfa Slab One, a wood-type poster slab, with Vollkorn for text.
+  One huge red "Paczki," over the rest of the line, a solid red Fat Tuesday bar, a flat awning, an info
+  board split by thick rules, rectangle buttons. Sturdy and classic, but slab-plus-awning drifts toward
+  a generic diner sign.
+- **B · Menu board + wycinanki** (`b-menu-board-wycinanki-*`): Big Shoulders (a condensed face made for
+  Chicago) with Alegreya for text. A red paper-cut **wycinanki** border drawn in SVG (Polish folk
+  paper-cutting, the Kraków link) as the one signature; the hero is a solid red menu board with PACZKI /
+  BABKA / RYE stacked huge against small prices, beside a receipt-style address and hours list.
+  **Chosen:** more specific to this bakery, more contrast, red as a solid block.
+
+Both fonts checked for every Polish letter (ą ć ę ł ń ó ś ź ż and capitals) before use; Rye was
+dropped because it lacks ą ć ę ś ź ż.
+
+## Round 1 (superseded)
+
 ## The design idea (standard 5.2)
 
 - **Three words:** warm, trusted, handmade (from the brief: warm and friendly, classic and trusted, rustic
