@@ -30,13 +30,14 @@ export function fill(text: string, vars: Record<string, string> = {}): string {
   return text.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);
 }
 
-/** "06:30" -> "6:30 AM" (en) or "6:30" (pl). Whole hours drop the minutes in English: "6 AM". */
+/** "06:30" -> "6:30 AM" (en) or "6:30" (pl). Whole hours drop the minutes in English: "6 AM".
+ *  A non-breaking space keeps "6:30" and "AM" on one line. */
 export function time(t: string, lang: Lang): string {
   const [h, m] = t.split(":").map(Number);
   if (lang === "pl") return `${h}:${String(m).padStart(2, "0")}`;
   const hour = h % 12 || 12;
   const suffix = h >= 12 ? "PM" : "AM";
-  return m ? `${hour}:${String(m).padStart(2, "0")} ${suffix}` : `${hour} ${suffix}`;
+  return m ? `${hour}:${String(m).padStart(2, "0")}\u00a0${suffix}` : `${hour}\u00a0${suffix}`;
 }
 
 export function range(open: string, close: string, lang: Lang): string {

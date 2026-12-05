@@ -1,0 +1,4 @@
+<!-- The wycinanki border tile again, cut from cream instead of red: it hangs from the top of the red
+     footer, so the paper-cut strip bookends every page.
+     Last changed: 2026-12-05 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="46" viewBox="0 0 72 46"><g fill="#f4e9d8"><rect width="72" height="7"/><rect x="35" y="7" width="2" height="13"/><path d="M36 40c-8-3-11-11-7-18 2 5 4 7 7 7s5-2 7-7c4 7 1 15-7 18z"/><path d="M34 16c-6 0-10-3-12-6 6-1 10 1 12 6zM38 16c6 0 10-3 12-6-6-1-10 1-12 6z"/><path d="M0 7l6 10 6-10zM60 7l6 10 6-10z"/><circle cx="12" cy="15" r="4.5"/><circle cx="60" cy="15" r="4.5"/><circle cx="12" cy="27" r="2"/><circle cx="60" cy="27" r="2"/><circle cx="24" cy="34" r="1.6"/><circle cx="48" cy="34" r="1.6"/></g><g fill="#b3202a"><path d="M36 27c-2-3-2-7 0-10 2 3 2 7 0 10z"/><circle cx="12" cy="15" r="1.6"/><circle cx="60" cy="15" r="1.6"/></g></svg>

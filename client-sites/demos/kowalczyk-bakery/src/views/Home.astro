@@ -35,9 +35,12 @@ const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki"
   <!-- Hero: the menu board (left on wide screens) and what the bakery is, how to order, where and when -->
   <section class="tone-cream border-b-[3px] border-ink">
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div class="tone-red order-2 px-[clamp(1rem,4vw,2.5rem)] py-8 lg:order-1 lg:py-12">
-        <p class="label">{h.boardTop}<br />{fill(h.boardSub, { since: site.since })}</p>
-        <ul class="board mt-5" aria-label={t.nav.menu}>
+      <div class="tone-red order-2 flex flex-col px-[clamp(1rem,4vw,2.5rem)] py-8 lg:order-1 lg:py-10">
+        <div class="flex items-start justify-between gap-4">
+          <p class="label pt-1">{h.boardTop}<br />{fill(h.boardSub, { since: site.since })}</p>
+          <Seal lang={lang} class="-mr-1 -mt-1" />
+        </div>
+        <ul class="board mt-4 flex flex-1 flex-col justify-evenly" aria-label={t.nav.menu}>
           {board.map((id, i) => (
             <li class={`flex items-baseline gap-3 pb-1 pt-2 ${i < board.length - 1 ? "border-b-[3px] border-on-red" : ""}`}>
               <span class="sign board-word font-black">{h.board[id]}</span>
@@ -46,13 +49,10 @@ const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki"
             </li>
           ))}
         </ul>
-        <div class="mt-6 flex items-end justify-between gap-4">
-          <More href={routes.menu[lang]} label={h.boardLink} />
-          <Seal lang={lang} class="-mb-2" />
-        </div>
+        <More href={routes.menu[lang]} label={h.boardLink} class="mt-6 self-start" />
       </div>
 
-      <div class="order-1 flex flex-col gap-6 px-[clamp(1rem,4vw,2.5rem)] py-7 lg:order-2 lg:py-12">
+      <div class="order-1 flex flex-col gap-6 px-[clamp(1rem,4vw,2.5rem)] py-7 lg:order-2 lg:py-10">
         <h1 class="hero-line">{h.heading}</h1>
         <div class="flex flex-wrap gap-2.5">
           <Btn href={site.orderUrl} label={t.nav.order} arrow />
@@ -69,7 +69,7 @@ const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki"
           </div>
         </dl>
         <p class="max-w-xl text-lead text-muted"><Marked text={h.intro} /></p>
-        <Photo id="paczkiTrays" lang={lang} ratio="3/2" eager class="hidden lg:block" sizes="50vw" />
+        <Photo id="paczkiTrays" lang={lang} ratio="2/1" eager class="hidden lg:block" sizes="50vw" />
       </div>
     </div>
   </section>
@@ -79,7 +79,8 @@ const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki"
     <section class="tone-cream border-b-[3px] border-ink" aria-labelledby="fat-title">
       <div class="shell section-pad grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p class="sign text-giant font-black text-red" aria-hidden="true">{shortDate(ft.date, lang)}</p>
+          <p class="label text-red">{fill(h.fat.eyebrow, { date: ft.date.slice(0, 4) })}</p>
+          <p class="sign mt-2 text-giant font-black text-red" aria-hidden="true">{shortDate(ft.date, lang)}</p>
           <h2 id="fat-title" class="mt-5 border-t-[3px] border-ink pt-4 text-section"><Marked text={h.fat.heading} /></h2>
           <p class="mt-5 max-w-xl text-lead">{fill(h.fat.body, { time: time(ft.open, lang) })}</p>
           <p class="mt-5 max-w-xl border-y-2 border-ink py-3">
@@ -91,9 +92,10 @@ const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki"
             <Btn href={site.orderUrl} label={h.fat.cta} arrow />
             <a href={telHref(site.phone)} class="link inline-flex min-h-11 items-center">{fill(h.fat.call, { phone: site.phone })}</a>
           </div>
-          <p class="mt-4 text-muted">{fill(h.fat.eyebrow, { date: dayDate(ft.date, lang) })}</p>
         </div>
-        <Photo id="paczkiBox" lang={lang} ratio="4/5" class="lg:mt-24" sizes="(min-width: 1024px) 40vw, 100vw" />
+        <div class="print self-start lg:mt-10" style="--tilt: 1deg">
+          <Photo id="paczkiBox" lang={lang} ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />
+        </div>
       </div>
     </section>
   )}
@@ -102,8 +104,8 @@ const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki"
   <section class="tone-cream border-b-[3px] border-ink" aria-labelledby="fav-title">
     <div class="shell section-pad grid gap-10 md:grid-cols-12 md:items-start md:gap-8">
       <div class="grid grid-cols-[1fr_0.75fr] items-start gap-3 md:col-span-7 md:gap-4">
-        <Photo id="babka" lang={lang} ratio="4/5" sizes="(min-width: 768px) 32vw, 56vw" />
-        <Photo id="chrusciki" lang={lang} ratio="3/4" class="mt-20" sizes="(min-width: 768px) 24vw, 42vw" />
+        <div class="print print-sm" style="--tilt: -1deg"><Photo id="babka" lang={lang} ratio="4/5" sizes="(min-width: 768px) 32vw, 56vw" /></div>
+        <div class="print print-sm mt-20" style="--tilt: 0.8deg"><Photo id="chrusciki" lang={lang} ratio="3/4" sizes="(min-width: 768px) 24vw, 42vw" /></div>
       </div>
       <div class="border-2 border-ink bg-paper px-5 py-6 sm:px-7 md:col-span-5">
         <p class="label text-center">{site.name}</p>

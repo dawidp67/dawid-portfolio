@@ -1,7 +1,8 @@
 ---
 // Bottom of every page: a solid red block with the name in sign lettering, address, phone, email, the hours in
 // one line (the full week is already on the page), links, copyright, and the demo notice every demo page
-// must show (standard section 15). Last changed: 2026-12-05
+// must show (standard section 15). The cream wycinanki strip at its top bookends the one in the header.
+// Last changed: 2026-12-05
 import { site, copy, routes, hoursSummary, telHref, street, cityLine, type Lang } from "../lib/site";
 interface Props {
   lang: Lang;
@@ -12,7 +13,8 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="tone-red border-t-[3px] border-ink">
-  <div class="shell pb-8 pt-12 md:pt-16">
+  <div class="wycinanki-cream" aria-hidden="true"></div>
+  <div class="shell pb-8 pt-8 md:pt-12">
     <p class="sign text-[clamp(2.6rem,1.6rem+4vw,4.5rem)] leading-[0.85]" aria-hidden="true">Kowalczyk's</p>
     <div class="mt-10 grid gap-8 border-t-2 border-on-red pt-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
       <div>

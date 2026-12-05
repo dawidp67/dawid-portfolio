@@ -81,7 +81,7 @@
     padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
   .section-pad {
-    padding-block: clamp(4rem, 9vw, 7.5rem);
+    padding-block: clamp(3.5rem, 7.5vw, 6.25rem);
   }
   /* The home page's h1: the plain line of what the bakery is, in the reading face, beside the board. */
   .hero-line {
@@ -133,6 +133,10 @@
   .wycinanki {
     height: 46px;
     background: url("/wycinanki.svg") repeat-x 0 0 / 72px 46px;
+  }
+  .wycinanki-cream {
+    height: 46px;
+    background: url("/wycinanki-cream.svg") repeat-x 0 0 / 72px 46px;
   }
 
   /* Buttons: rectangles, sign lettering. Hover swaps to ink; the arrow moves. */
@@ -436,6 +440,9 @@ h2:has(.mark) {
 }
 .print .photo {
   border-width: 1px;
+}
+.print-sm {
+  padding: 0.45rem 0.45rem 1rem;
 }
 .prints > li:nth-child(even) {
   margin-top: 2.5rem;
