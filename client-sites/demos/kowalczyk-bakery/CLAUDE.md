@@ -45,7 +45,13 @@ contact detail is invented. Full source of truth: `BRIEF.md` in this folder.
     Manrope, Space Grotesk, Instrument Serif, Funnel.
   - Structure: square corners, flat color, no shadows, no rounded or overlapping sections. Rules,
     borders and type size do the work. One huge word or number against small text, used sparingly.
-    Rectangle buttons. Labels only where they help. Motion: only each page's h1 rises once.
+    Rectangle "pop" buttons with a hard offset edge. Labels only where they help.
+  - Dawid's eight UI picks, rebuilt in the printed style (see REVIEW.md for where each is): image reveal
+    menu list, hand-drawn highlighter, scribble link underlines, pop buttons, one spinning seal, one
+    receipt-tape marquee, staggered gallery prints, a native `<details>` pre-order FAQ.
+  - Motion budget: the seal, the marquee, the highlighter drawing once and the menu's image reveal.
+    Nothing else moves; all of it stops under reduced motion. One small script, `public/site.js`;
+    everything works without it.
   - Hero idea: a red menu board with PACZKI / BABKA / RYE and their prices set huge, beside the plain
     line "Paczki, babka and rye, baked fresh every morning.", Order online and Call, and the address
     and hours set like a receipt; the paczki trays photo under it on wide screens.

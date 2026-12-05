@@ -8,8 +8,8 @@ phone number and email on it is invented (`BRIEF.md`, standard section 15). Ever
 footer, and every page has `noindex`.
 
 A small Polish bakery website in English and Polish: home, about, menu with prices, gallery, visit &
-contact (with a Formspree form), privacy and 404. Astro (static), Tailwind CSS, no JavaScript sent to
-visitors. Built from `client-sites/starter`.
+contact (with a Formspree form), privacy and 404. Astro (static), Tailwind CSS, and one 2 KB script
+(`public/site.js`) for the menu's floating photos and the highlighter; every page works without it. Built from `client-sites/starter`.
 
 - English at `/`, Polish at `/pl` (`/pl/o-nas`, `/pl/menu`, `/pl/galeria`, `/pl/kontakt`, `/pl/prywatnosc`)
 - Design notes and client notes: `CLAUDE.md`. Design review, Lighthouse and the open checklist: `REVIEW.md`.
@@ -29,6 +29,8 @@ visitors. Built from `client-sites/starter`.
 | Page layouts | `src/views/*.astro` (one per page, shared by both languages) |
 | A new page | `src/views/`, a route file in `src/pages/` and `src/pages/pl/`, and the route map in `src/lib/site.ts` (the sitemap and EN \| PL switch read it) |
 | Security headers | `public/_headers` |
+| Highlighted words | put `[[...]]` around a word or two in `en.json` / `pl.json` |
+| Pre-order FAQ | `contact.faq` in `en.json` / `pl.json` (only facts Teresa gave) |
 
 ## Photos
 

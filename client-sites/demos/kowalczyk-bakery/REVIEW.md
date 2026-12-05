@@ -43,16 +43,38 @@ Both fonts were checked for every Polish letter (ą ć ę ł ń ó ś ź ż and 
 - **Structure:** square corners, flat color, no shadows, no overlapping sections. Sections are divided
   by 3 px ink rules. Rectangle buttons. Labels only in the board, receipts and hours rows.
 - **Signature:** the wycinanki strip across the top of every page; the favicon is its tulip.
-- **Motion:** only each page's h1 rises once on load (off under reduced motion). Nothing fades.
+- **Motion (after Dawid's picks, below):** the seal turning, the receipt-tape marquee, the highlighter
+  drawing once and the menu's image reveal. Headings no longer rise; nothing fades. All of it stops under
+  reduced motion.
 - **Placeholders:** plain and flat, a thin ink frame plus the shot and crop needed.
+
+### Dawid's eight picks from UI libraries, and where each one is
+
+Rebuilt in plain CSS (and one small script) inside Astro, in the printed look: square edges, Teresa's
+red and cream, Big Shoulders and Alegreya. No React, no library installed. The Magic UI ideas (MIT) were
+rebuilt from their descriptions; for Vengeance UI only the idea was used, no code copied.
+
+| # | Pick | Where it is | How |
+| --- | --- | --- | --- |
+| 1 | Image reveal list | **Menu page**, the centerpiece: every item as a printed row, "Babka ........ $14" | Each row is a native `<details>`: tap it and the photo opens inline under it, with or without JavaScript, on phones and keyboards. With a mouse, `public/site.js` floats the same photo next to the pointer. |
+| 2 | Text highlighter | Home: "**4 AM**" in the intro, and "**Pre-order**" in the Fat Tuesday heading (Polish: "4 rano", "Zamów") | A hand-drawn red SVG stroke under the word (`[[...]]` in the copy files). Draws once: on load on the first screen, on scroll-in further down. Replaces the old red italic accent words entirely. |
+| 3 | Line hover link (scribble) | Every text link and every "See the full menu →" link | A thin underline at rest; on hover and keyboard focus a hand-drawn scribble draws in under the text (CSS background SVG). Cream on red sections. |
+| 4 | Pop button | Every button: Order online, Call, Get directions, Send message | Rectangles with a hard 4 px ink edge (no blur); they lift 1 px on hover and press flat on click, like a cash register key. |
+| 5 | Spinning text | Home, once: a round seal in the corner of the red menu board, beside "Full menu" | SVG `textPath`: "SINCE 2012 · DES PLAINES · PĄCZKI ·" (Polish "OD 2012 · DES PLAINES · PĄCZKI ·") around the wycinanki tulip. Turns once every 40 s; still under reduced motion; `aria-hidden` (the same facts are in the text). |
+| 6 | Marquee | Home, once: between the price receipt and KRAKÓW | One strip of receipt tape: "Paczki · Babka · Chrusciki · Rye bread · Kolaczki ·" (Polish names on Polish pages). CSS only, 45 s a loop, pauses on hover, still under reduced motion, `aria-hidden`. |
+| 7 | Staggered grid | **Gallery page** | The 12 photos as prints on paper mats, four rows of three with different widths, drops and a slight tilt (±1°); two staggered columns on phones. Square corners, no cards. |
+| 8 | Accordion | **Visit & contact page**, "Pre-orders and pickup" | Native `<details>` with a red + that turns to ×. Five questions, every answer from BRIEF.md: how to pre-order for Fat Tuesday (Square or phone), the 5 AM opening, pickup times (Tue–Sat 6:30 AM – 1:30 PM), pickup only (no delivery), custom cakes (call for price). Nothing about refunds, deposits or anything else the brief doesn't say. |
+
+Not used, as asked: glowing or animated borders, meteors, particles, shiny or gradient text, shimmer,
+rainbow or glow buttons, grid or aurora backgrounds, bento grids, number counters, testimonial marquees.
 
 ### Every section is built differently (home)
 
 Red menu board + receipt-style info → Fat Tuesday with the date set huge, flavors as a slash list, the
 photo offset lower → the price list printed as a **receipt** beside two staggered photos → **KRAKÓW** set
-huge over the story → one photo **edge to edge** → the address set large beside the hours as a
+huge over the story (with the receipt-tape marquee just above it) → one photo **edge to edge** → the address set large beside the hours as a
 **door sign**. Menu: PACZKI huge, then ruled rows with dotted leaders beside staggered photos, then custom
-cakes on red. About: 4 AM huge beside a tall photo. Gallery: a masonry whose columns never line up.
+cakes on red. About: 4 AM huge beside a tall photo. Gallery: staggered prints. Contact: the FAQ.
 
 ### Also fixed, as asked
 
@@ -66,7 +88,7 @@ cakes on red. About: 4 AM huge beside a tall photo. Gallery: a masonry whose col
 Other fixes from the review: the board's huge words are sized to the board's own width, so the price
 always fits; the Fat Tuesday desktop layout no longer squeezes the heading; call buttons may wrap after
 "Zadzwoń:" but keep the number together (the Polish menu overflowed at 320 px); the gallery's crops follow
-a 7-step pattern so its columns never form a grid of identical boxes; the footer wordmark was cut down
+a 7-step pattern so its columns never form a grid of identical boxes (now replaced by the staggered prints); the footer wordmark was cut down
 from huge, so "one huge word" doesn't become a pattern of its own; the About call to action spells out
 "Open Tuesday to Saturday, 6 AM – 2 PM" instead of capitalised abbreviations.
 
@@ -82,20 +104,20 @@ Scored strictly on the screenshots in `review/`, all pages, both languages.
 | Space and alignment | 4 | Everything hangs off the same column and the same 3 px rules; nothing cramped. The phone home is long (about 6,000 px), mostly from photo slots. |
 | Colour | 5 | Teresa's exact red and cream; red now used as solid blocks with purpose; contrast passes (Lighthouse accessibility 100). |
 | Personality | 4 | Wycinanki, the menu board with prices, the receipt, the door sign: things only a Polish corner bakery would have. |
-| Not AI-looking | 4 | Strict check against 5.4b: no centered hero, badge, gradient, glass, glow, icons, emoji, stats strip, identical card row, soft shadows or rounded cards; buttons are rectangles; sections all differ; motion on h1s only; none of the banned words; no em dashes in the copy. Not 5: "one huge word against small text" now appears five times and could itself read as a formula; and with placeholders instead of real photos, a stranger can't yet tell it's a real place. |
-| Details | 4 | Ink-colored focus ring, hover on every link and button (ink swap, moving arrows), wycinanki favicon and home-screen icon, a 1200×630 preview image in the new style, bilingual 404. Not 5: the preview image has no photo yet. |
+| Not AI-looking | 4 | Strict check against 5.4b: no centered hero, badge, gradient, glass, glow, icons, emoji, stats strip, identical card row, soft shadows or rounded cards; buttons are rectangles; sections all differ; none of the banned words; no em dashes in the copy. Motion is limited to four things, each used once. Not 5: "one huge word against small text" appears five times and could read as a formula; a spinning seal and a marquee are both well-known component-library moves, so they're kept to one each and drawn in the bakery's own style; and with placeholders instead of photos, a stranger can't yet tell it's a real place. |
+| Details | 4 | Red focus ring, scribble underline on every link, pop buttons that press down, the menu's photo reveal, a native FAQ, wycinanki favicon and home-screen icon, a 1200×630 preview image in the new style, bilingual 404. Not 5: the preview image has no photo yet. |
 | The owner | 3 | With her own food photos, Teresa would send this link proudly. With empty frames she wouldn't yet. |
 
 Round 1, for the record: it scored 4 on "Not AI-looking" by my own reading, and Dawid disagreed. The
 round-2 score is meant to be stricter, but he should judge it the same way.
 
-## Lighthouse (mobile, built site, round 2)
+## Lighthouse (mobile, built site, round 2 with Dawid's picks)
 
 Lighthouse 13.7 on `npm run preview`, every page:
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 100 | 100 | 100 | 66* | 0.8 s | 0 |
+| `/` | 99 | 100 | 100 | 66* | 0.8 s | 0 |
 | `/about` | 100 | 100 | 100 | 66* | 0.8 s | 0 |
 | `/menu` | 100 | 100 | 100 | 66* | 0.8 s | 0 |
 | `/gallery` | 100 | 100 | 100 | 66* | 0.8 s | 0 |
@@ -111,18 +133,26 @@ Lighthouse 13.7 on `npm run preview`, every page:
 
 \* The only failing SEO audit is "Page is blocked from indexing": the `noindex` demo sites must have
 (standard 15). A copy built with `"demo": false` scored **SEO 100** (checked in round 1; nothing that
-affects SEO changed). Performance will drop a little once real photos are added; the hero photo is
-already `eager` + `fetchpriority="high"` and the rest lazy-load. The first screen's two fonts are
-preloaded (plus their Polish subsets on `/pl` pages), which keeps layout shift at 0.
+affects SEO changed). The home page varies between 98 and 100 from run to run: the turning seal first
+cost 160 ms of main-thread time; it now spins as its own GPU layer and the home page measures 60–70 ms.
+Performance will drop a little once real photos are added; the hero photo is already `eager` +
+`fetchpriority="high"` and the rest lazy-load. The first screen's fonts are preloaded, so layout shift
+is 0.
 
 ## Other checks (round 2)
 
-- **No JavaScript:** zero `<script>` tags and zero `.js` files. Every page loaded with JavaScript off:
-  all content there, links work, the form is a plain POST.
+- **JavaScript:** one small file, `public/site.js` (2 KB, deferred, same-origin, no inline script). It
+  only waits marks that are below the first screen and floats the menu photo for mouse users. Every page
+  was loaded with JavaScript off: all content there, menu rows and FAQ open by tap or keyboard (native
+  `<details>`), links work, the form is a plain POST.
 - **Security headers:** `public/_headers` unchanged from the starter (the standard 7 policy). Every page
   loaded with those headers applied: no CSP errors, no blocked or failed requests, no console errors.
-  The wycinanki border is a same-origin SVG file, so `img-src 'self'` covers it.
-- **Links:** all 19 internal links (pages, fonts, CSS, icons, the SVG) return 200.
+  The wycinanki border is a same-origin SVG file, so `img-src 'self'` covers it; `site.js` is covered by
+  `script-src 'self'`; the scribble underlines are `data:` SVGs, covered by `img-src data:`.
+- **Links:** all 20 internal links and files (pages, fonts, CSS, icons, the SVG, the script) return 200.
+- **Interaction, tested in the browser:** the floating menu photo appears on mouse hover; tapping a
+  menu row opens its photo inline with JavaScript off; the FAQ opens with Enter; the seal and marquee
+  animate, and both stop under reduced motion.
 - **No overflow at 320 px** on any page, in either language.
 - **Privacy:** fonts self-hosted, no analytics, no map embed, no third-party requests.
 - **Languages:** `lang` per page, `hreflang` en / pl / x-default, both languages in the sitemap, the
@@ -134,10 +164,12 @@ preloaded (plus their Polish subsets on `/pl` pages), which keeps layout shift a
 ## What I'd still improve
 
 1. **Real photos.** Everything else is waiting on them.
-2. Cut "one huge word" from one more place (probably the 404 or About's 4 AM) if Dawid feels it repeats.
-3. A preview image (`og.png`) with the best paczki photo in the board's place.
-4. Long Polish headings on phones could be shortened with Ania (e.g. "Odwiedź nas albo napisz").
-5. Test on a real phone through a Cloudflare preview link.
+2. Watch that the four moving things (seal, marquee, highlighter, reveal) don't start to feel like a
+   component library on a second look; drop the marquee first if they do.
+3. Cut "one huge word" from one more place (probably the 404 or About's 4 AM) if Dawid feels it repeats.
+4. A preview image (`og.png`) with the best paczki photo in the board's place.
+5. Long Polish headings on phones could be shortened with Ania (e.g. "Odwiedź nas albo napisz").
+6. Test on a real phone through a Cloudflare preview link.
 
 ## Questions for Dawid (all at once)
 
@@ -153,8 +185,11 @@ preloaded (plus their Polish subsets on `/pl` pages), which keeps layout shift a
 7. **Prices in Polish** are written "2,25 $". Some Polish-American shops write "$2.25" on Polish pages.
 8. **The hero board says "Rye" / "Chleb"** (short, for the sign); the menu says "Rye bread" / "Chleb
    żytni". OK?
-9. **Where this feedback came from:** the round-2 brief reached this session as a message relayed from
-   your main session, not typed here. If that wasn't from you, say so and round 1 is one commit back.
+9. **Where this feedback came from:** the round-2 brief and the list of eight UI picks both reached
+   this session as messages relayed from your main session, not typed here. If either wasn't from you,
+   say so: each step is its own commit and easy to undo.
+10. **FAQ wording:** the five answers only restate the brief. Is Teresa happy saying "No" to delivery
+    that plainly?
 
 ## Pre-launch checklist (standard 11.7)
 
@@ -175,9 +210,9 @@ preloaded (plus their Polish subsets on `/pl` pages), which keeps layout shift a
 ## Every Polish string, for Dawid (and Ania) to check
 
 From `src/content/pl.json` unless noted. "␣" marks a non-breaking space (keeps "na świeżo" and "o 4 rano"
-together). Placeholders like `{time}` are filled in from `site.json`. Also made by code (no file to
+together); `[[...]]` marks the word that gets the red highlighter stroke. Placeholders like `{time}` are filled in from `site.json`. Also made by code (no file to
 edit): dates "9 lutego 2027" and "9 lut", hours "wt.–sob. 6:00–14:00" and "6:00–14:00", "od wtorku do
-soboty, 6:00–14:00" (About), prices "2,25 $ za sztukę · 24 $ za tuzin", "14 $", "6,50 $", "12 $ za funt".
+soboty, 6:00–14:00" (About and the FAQ), prices "2,25 $ za sztukę · 24 $ za tuzin", "14 $", "6,50 $", "12 $ za funt".
 The footer demo line is shown in English (as the standard requires) with this file's Polish under it.
 
 | # | Key (pl.json) | Polish | English |
@@ -222,12 +257,12 @@ The footer demo line is shown in English (as the standard requires) with this fi
 | 38 | `home.title` | {name} · polska piekarnia w Des Plaines | {name} · Polish bakery in Des Plaines, IL |
 | 39 | `home.description` | Pączki, babka, chruściki i chleb żytni, pieczone na świeżo każdego ranka w Des Plaines od 2012 roku. Zamów online z odbiorem, od wtorku do soboty. | Paczki, babka, chrusciki and rye bread, baked fresh every morning in Des Plaines since 2012. Order online for pickup, Tuesday to Saturday. |
 | 40 | `home.heading` | Pączki, babka i chleb żytni, pieczone na␣świeżo każdego ranka. | Paczki, babka and rye, baked fresh every morning. |
-| 41 | `home.intro` | Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o␣4␣rano. | Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4␣AM. |
+| 41 | `home.intro` | Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o␣[[4␣rano]]. | Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at [[4␣AM]]. |
 | 42 | `home.callCta` | Zadzwoń: {phone} | Call {phone} |
 | 43 | `home.openLabel` | Otwarte | Open |
 | 44 | `home.pickup` | Zamówienia online tylko z odbiorem w piekarni, {pickup}. | Online orders are for pickup, {pickup}. |
 | 45 | `home.fat.eyebrow` | Ostatki · {date} | Fat Tuesday · {date} |
-| 46 | `home.fat.heading` | Zamów pączki wcześniej. | Pre-order your paczki. |
+| 46 | `home.fat.heading` | [[Zamów]] pączki wcześniej. | [[Pre-order]] your paczki. |
 | 47 | `home.fat.body` | W ostatki otwieramy wcześniej, o {time}. Zamów online przed tym dniem i odbierz pączki przy ladzie. | On Fat Tuesday we open early, at {time}. Order online ahead of the day, then pick them up at the counter. |
 | 48 | `home.fat.cta` | Zamów online | Pre-order online |
 | 49 | `home.fat.call` | Albo zadzwoń: {phone} | Or call {phone} |
@@ -269,69 +304,82 @@ The footer demo line is shown in English (as the standard requires) with this fi
 | 85 | `menu.pickupLabel` | Odbiór zamówień | Pickup times |
 | 86 | `menu.cakesCta` | Zadzwoń: {phone} | Call {phone} |
 | 87 | `menu.note` | Ceny w dolarach amerykańskich. | Prices in US dollars. |
-| 88 | `gallery.title` | Galeria | Gallery |
-| 89 | `gallery.description` | Zdjęcia z Kowalczyk's Corner Bakery w Des Plaines: lada, świeże pączki, babka, chleb żytni i więcej. | Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more. |
-| 90 | `gallery.eyebrow` | Galeria | Gallery |
-| 91 | `gallery.heading` | Tak wygląda nasza piekarnia. | A look around the bakery. |
-| 92 | `gallery.intro` | Lada, półka z chlebem i poranne tace. | The counter, the bread shelf and the morning's trays. |
-| 93 | `gallery.cta` | Zamów online z odbiorem w piekarni, {pickup}. | Order online for pickup, {pickup}. |
-| 94 | `contact.title` | Kontakt i dojazd | Visit & contact |
-| 95 | `contact.description` | Godziny otwarcia, adres i telefon Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Otwarte od wtorku do soboty, 6:00–14:00. | Hours, address and phone for Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Open Tuesday to Saturday, 6 AM to 2 PM. |
-| 96 | `contact.eyebrow` | Kontakt i dojazd | Visit & contact |
-| 97 | `contact.heading` | Odwiedź nas albo napisz wiadomość. | Come by, or send us a message. |
-| 98 | `contact.hoursHeading` | Godziny otwarcia | Hours |
-| 99 | `contact.whereHeading` | Adres | Where |
-| 100 | `contact.callHeading` | Telefon | Phone |
-| 101 | `contact.emailHeading` | E-mail | Email |
-| 102 | `contact.orderHeading` | Zamówienia online | Order online |
-| 103 | `contact.orderBody` | Tylko z odbiorem w piekarni, {pickup}. | Pickup only, {pickup}. |
-| 104 | `contact.formHeading` | Napisz do nas | Send a message |
-| 105 | `contact.formIntro` | Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}. | We'll get back to you soon. In a hurry? Call {phone}. |
-| 106 | `contact.directions` | Jak dojechać | Get directions |
-| 107 | `form.subject` | Nowa wiadomość ze strony {name} (wersja polska) | New message from the {name} website |
-| 108 | `form.name` | Imię | Name |
-| 109 | `form.email` | E-mail | Email |
-| 110 | `form.message` | Wiadomość | Message |
-| 111 | `form.send` | Wyślij wiadomość | Send message |
-| 112 | `form.note` | Używamy tych danych tylko po to, żeby odpowiedzieć. | Only used to reply to you. |
-| 113 | `form.privacy` | Prywatność | Privacy |
-| 114 | `privacy.title` | Prywatność | Privacy |
-| 115 | `privacy.description` | Jakie dane zbiera strona Kowalczyk's Corner Bakery i jak poprosić o ich usunięcie. | What the Kowalczyk's Corner Bakery website collects and how to have it deleted. |
-| 116 | `privacy.eyebrow` | Prywatność | Privacy |
-| 117 | `privacy.heading` | Jakie dane zbiera ta strona. | What this site collects. |
-| 118 | `privacy.updated` | Ostatnia aktualizacja: 4 grudnia 2026 r. | Last updated December 4, 2026. |
-| 119 | `privacy.sections[0].h` | Formularz kontaktowy | The contact form |
-| 120 | `privacy.sections[0].p` | Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę. | When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask. |
-| 121 | `privacy.sections[1].h` | Zamówienia online | Online orders |
-| 122 | `privacy.sections[1].p` | Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square. | Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there. |
-| 123 | `privacy.sections[2].h` | Odwiedzanie strony | Visiting the site |
-| 124 | `privacy.sections[2].p` | Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona. | The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site. |
-| 125 | `privacy.questionsHeading` | Pytania | Questions |
-| 126 | `privacy.questions` | Napisz na adres {email}, aby zapytać, jakie dane mamy, albo poprosić o ich usunięcie. | Email {email} to ask what we have or to have it deleted. |
-| 127 | `notFound.title` | Nie ma takiej strony | Page not found |
-| 128 | `notFound.heading` | Nie ma takiej strony. | That page isn't here. |
-| 129 | `notFound.body` | Może została przeniesiona. Menu, godziny otwarcia i zamówienia online są o jedno kliknięcie stąd. | It may have moved. The menu, hours and online ordering are one click away. |
-| 130 | `notFound.home` | Wróć na stronę główną | Back to the home page |
-| 131 | `footer.findUs` | Gdzie jesteśmy | Find us |
-| 132 | `footer.hours` | Godziny otwarcia | Hours |
-| 133 | `footer.more` | Więcej | More |
-| 134 | `footer.review` | Wystaw opinię | Leave a review |
-| 135 | `footer.demo` | Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma. | Demo site by Dawid Pankiewicz. Not a real business. |
-| 136 | `site.json photos.paczkiTrays.alt.pl` | Tace ze świeżymi pączkami na ladzie, z bliska | Trays of fresh paczki on the bakery counter, close up |
-| 137 | `site.json photos.awning.alt.pl` | Czerwona markiza nad wejściem do piekarni | The red awning over the bakery's front door |
-| 138 | `site.json photos.breadShelf.alt.pl` | Bochenki żytniego chleba na półce | Rye loaves lined up on the bread shelf |
-| 139 | `site.json photos.paczkiBox.alt.pl` | Tuzin pączków w otwartym kremowym pudełku, z góry | A dozen paczki in an open cream bakery box, from above |
-| 140 | `site.json photos.paczkiCut.alt.pl` | Pączek z malinami przekrojony na pół | A raspberry paczek cut in half, filling showing |
-| 141 | `site.json photos.babka.alt.pl` | Cała babka na desce, z jednym odkrojonym kawałkiem | A whole babka on a board, one slice cut |
-| 142 | `site.json photos.chrusciki.alt.pl` | Chruściki posypane cukrem pudrem w kremowym pudełku | Chrusciki dusted with powdered sugar in a cream box |
-| 143 | `site.json photos.rye.alt.pl` | Bochenek chleba żytniego na ladzie, skórka z bliska | A rye loaf on the counter, crust close up |
-| 144 | `site.json photos.kolaczki.alt.pl` | Kołaczki na tacy, z góry | Kolaczki on a tray, from above |
-| 145 | `site.json photos.cake.alt.pl` | Gotowy tort na przyjęcie, na zamówienie, w całości | A finished party cake, a custom order, whole |
-| 146 | `site.json photos.counter.alt.pl` | Witryna przy ladzie rano, wszystkie tace pełne | The counter display case in the morning, every tray full |
-| 147 | `site.json photos.front.alt.pl` | Piekarnia z drugiej strony ulicy: czerwona markiza i witryna | The bakery from across the street, red awning and window, wide |
-| 148 | `site.json photos.boxes.alt.pl` | Kremowe pudełka ułożone przy kasie | Cream bakery boxes stacked by the till |
-| 149 | `site.json photos.breadWide.alt.pl` | Pełna półka z chlebem, wcześnie rano | The full bread shelf, wide, first thing in the morning |
-| 150 | `Photo.astro` crop label | poziome | landscape |
-| 151 | `Photo.astro` crop label | pionowe | portrait |
-| 152 | `Photo.astro` crop label | kwadrat | square |
-| 153 | `Header.astro` language link | Polski | English |
+| 88 | `menu.tapHint` | Dotknij pozycji, aby zobaczyć zdjęcie. | Tap an item to see it. |
+| 89 | `gallery.title` | Galeria | Gallery |
+| 90 | `gallery.description` | Zdjęcia z Kowalczyk's Corner Bakery w Des Plaines: lada, świeże pączki, babka, chleb żytni i więcej. | Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more. |
+| 91 | `gallery.eyebrow` | Galeria | Gallery |
+| 92 | `gallery.heading` | Tak wygląda nasza piekarnia. | A look around the bakery. |
+| 93 | `gallery.intro` | Lada, półka z chlebem i poranne tace. | The counter, the bread shelf and the morning's trays. |
+| 94 | `gallery.cta` | Zamów online z odbiorem w piekarni, {pickup}. | Order online for pickup, {pickup}. |
+| 95 | `contact.title` | Kontakt i dojazd | Visit & contact |
+| 96 | `contact.description` | Godziny otwarcia, adres i telefon Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Otwarte od wtorku do soboty, 6:00–14:00. | Hours, address and phone for Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Open Tuesday to Saturday, 6 AM to 2 PM. |
+| 97 | `contact.eyebrow` | Kontakt i dojazd | Visit & contact |
+| 98 | `contact.heading` | Odwiedź nas albo napisz wiadomość. | Come by, or send us a message. |
+| 99 | `contact.hoursHeading` | Godziny otwarcia | Hours |
+| 100 | `contact.whereHeading` | Adres | Where |
+| 101 | `contact.callHeading` | Telefon | Phone |
+| 102 | `contact.emailHeading` | E-mail | Email |
+| 103 | `contact.orderHeading` | Zamówienia online | Order online |
+| 104 | `contact.orderBody` | Tylko z odbiorem w piekarni, {pickup}. | Pickup only, {pickup}. |
+| 105 | `contact.formHeading` | Napisz do nas | Send a message |
+| 106 | `contact.formIntro` | Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}. | We'll get back to you soon. In a hurry? Call {phone}. |
+| 107 | `contact.directions` | Jak dojechać | Get directions |
+| 108 | `contact.faq.heading` | Zamówienia i odbiór | Pre-orders and pickup |
+| 109 | `contact.faq.items[0].q` | Jak zamówić pączki na ostatki? | How do I pre-order paczki for Fat Tuesday? |
+| 110 | `contact.faq.items[0].a` | Zamów online przez Square z odbiorem w piekarni albo zadzwoń: {phone}. | Order online through Square for pickup, or call us at {phone}. |
+| 111 | `contact.faq.items[1].q` | O której otwieracie w ostatki? | What time do you open on Fat Tuesday? |
+| 112 | `contact.faq.items[1].a` | {date}: otwieramy o {fatTime}. | {date}: we open at {fatTime}. |
+| 113 | `contact.faq.items[2].q` | Kiedy mogę odebrać zamówienie online? | When can I pick up an online order? |
+| 114 | `contact.faq.items[2].a` | {pickup}. | {pickup}. |
+| 115 | `contact.faq.items[3].q` | Czy dowozicie zamówienia? | Do you deliver? |
+| 116 | `contact.faq.items[3].a` | Nie. Zamówienia online są tylko z odbiorem w piekarni. | No. Online orders are for pickup only. |
+| 117 | `contact.faq.items[4].q` | Czy mogę zamówić tort? | Can I order a custom cake? |
+| 118 | `contact.faq.items[4].a` | Tak, robimy torty na przyjęcia na zamówienie. Cenę ustalimy telefonicznie: {phone}. | Yes, custom cakes for parties. Call {phone} for a price. |
+| 119 | `form.subject` | Nowa wiadomość ze strony {name} (wersja polska) | New message from the {name} website |
+| 120 | `form.name` | Imię | Name |
+| 121 | `form.email` | E-mail | Email |
+| 122 | `form.message` | Wiadomość | Message |
+| 123 | `form.send` | Wyślij wiadomość | Send message |
+| 124 | `form.note` | Używamy tych danych tylko po to, żeby odpowiedzieć. | Only used to reply to you. |
+| 125 | `form.privacy` | Prywatność | Privacy |
+| 126 | `privacy.title` | Prywatność | Privacy |
+| 127 | `privacy.description` | Jakie dane zbiera strona Kowalczyk's Corner Bakery i jak poprosić o ich usunięcie. | What the Kowalczyk's Corner Bakery website collects and how to have it deleted. |
+| 128 | `privacy.eyebrow` | Prywatność | Privacy |
+| 129 | `privacy.heading` | Jakie dane zbiera ta strona. | What this site collects. |
+| 130 | `privacy.updated` | Ostatnia aktualizacja: 4 grudnia 2026 r. | Last updated December 4, 2026. |
+| 131 | `privacy.sections[0].h` | Formularz kontaktowy | The contact form |
+| 132 | `privacy.sections[0].p` | Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę. | When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask. |
+| 133 | `privacy.sections[1].h` | Zamówienia online | Online orders |
+| 134 | `privacy.sections[1].p` | Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square. | Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there. |
+| 135 | `privacy.sections[2].h` | Odwiedzanie strony | Visiting the site |
+| 136 | `privacy.sections[2].p` | Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona. | The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site. |
+| 137 | `privacy.questionsHeading` | Pytania | Questions |
+| 138 | `privacy.questions` | Napisz na adres {email}, aby zapytać, jakie dane mamy, albo poprosić o ich usunięcie. | Email {email} to ask what we have or to have it deleted. |
+| 139 | `notFound.title` | Nie ma takiej strony | Page not found |
+| 140 | `notFound.heading` | Nie ma takiej strony. | That page isn't here. |
+| 141 | `notFound.body` | Może została przeniesiona. Menu, godziny otwarcia i zamówienia online są o jedno kliknięcie stąd. | It may have moved. The menu, hours and online ordering are one click away. |
+| 142 | `notFound.home` | Wróć na stronę główną | Back to the home page |
+| 143 | `footer.findUs` | Gdzie jesteśmy | Find us |
+| 144 | `footer.hours` | Godziny otwarcia | Hours |
+| 145 | `footer.more` | Więcej | More |
+| 146 | `footer.review` | Wystaw opinię | Leave a review |
+| 147 | `footer.demo` | Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma. | Demo site by Dawid Pankiewicz. Not a real business. |
+| 148 | `seal` | OD 2012 · DES PLAINES · PĄCZKI ·  | SINCE 2012 · DES PLAINES · PĄCZKI ·  |
+| 149 | `site.json photos.paczkiTrays.alt.pl` | Tace ze świeżymi pączkami na ladzie, z bliska | Trays of fresh paczki on the bakery counter, close up |
+| 150 | `site.json photos.awning.alt.pl` | Czerwona markiza nad wejściem do piekarni | The red awning over the bakery's front door |
+| 151 | `site.json photos.breadShelf.alt.pl` | Bochenki żytniego chleba na półce | Rye loaves lined up on the bread shelf |
+| 152 | `site.json photos.paczkiBox.alt.pl` | Tuzin pączków w otwartym kremowym pudełku, z góry | A dozen paczki in an open cream bakery box, from above |
+| 153 | `site.json photos.paczkiCut.alt.pl` | Pączek z malinami przekrojony na pół | A raspberry paczek cut in half, filling showing |
+| 154 | `site.json photos.babka.alt.pl` | Cała babka na desce, z jednym odkrojonym kawałkiem | A whole babka on a board, one slice cut |
+| 155 | `site.json photos.chrusciki.alt.pl` | Chruściki posypane cukrem pudrem w kremowym pudełku | Chrusciki dusted with powdered sugar in a cream box |
+| 156 | `site.json photos.rye.alt.pl` | Bochenek chleba żytniego na ladzie, skórka z bliska | A rye loaf on the counter, crust close up |
+| 157 | `site.json photos.kolaczki.alt.pl` | Kołaczki na tacy, z góry | Kolaczki on a tray, from above |
+| 158 | `site.json photos.cake.alt.pl` | Gotowy tort na przyjęcie, na zamówienie, w całości | A finished party cake, a custom order, whole |
+| 159 | `site.json photos.counter.alt.pl` | Witryna przy ladzie rano, wszystkie tace pełne | The counter display case in the morning, every tray full |
+| 160 | `site.json photos.front.alt.pl` | Piekarnia z drugiej strony ulicy: czerwona markiza i witryna | The bakery from across the street, red awning and window, wide |
+| 161 | `site.json photos.boxes.alt.pl` | Kremowe pudełka ułożone przy kasie | Cream bakery boxes stacked by the till |
+| 162 | `site.json photos.breadWide.alt.pl` | Pełna półka z chlebem, wcześnie rano | The full bread shelf, wide, first thing in the morning |
+| 163 | `Photo.astro` crop label | poziome | landscape |
+| 164 | `Photo.astro` crop label | pionowe | portrait |
+| 165 | `Photo.astro` crop label | kwadrat | square |
+| 166 | `Header.astro` language link | Polski | English |
