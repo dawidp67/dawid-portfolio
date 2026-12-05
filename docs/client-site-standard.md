@@ -193,6 +193,15 @@ didn't care". None of these, unless the client's brand really calls for one:
 - **Visual tells:** purple, indigo or blue gradients; gradient text; glowing blurred blobs, dot grids
   or "glass" panels; everything in a card with the same soft shadow and the same big radius; hover lift
   on every card; generic icon sets standing in for photos; emoji in headings; one font at one weight.
+- **Type tells:** the fonts AI tools reach for by default: Inter, DM Sans, Poppins, Montserrat,
+  Manrope, Plus Jakarta, Outfit, Space Grotesk, Figtree, and for "warm" sites Fraunces, Playfair
+  Display, Lora or Cormorant, often with one italic accent word in a second color in every heading.
+  A cream background + soft serif + italic accent word is the most common AI look of all. Pick fonts
+  with real character for the business (old sign, wood type, print shop, hand lettering) and check
+  they cover every character the site needs (e.g. Polish ą ć ę ł ń ó ś ź ż).
+- **Softness everywhere:** every block rounded, pill buttons, pill tags, soft shadows, small letter-
+  spaced labels over every heading. Real design has contrast: square edges next to round ones, a huge
+  word next to small text, solid color blocks, thick rules.
 - **Motion tells:** every block fading up in exactly the same way. Use the rise and fade effects on a
   few things that deserve them (the hero, a section heading or two), not on everything.
 - **Copy tells:** "Elevate", "Unlock", "Seamless", "Discover", "Experience the difference",
