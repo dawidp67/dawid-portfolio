@@ -80,13 +80,6 @@
     "callCta": "Zadzwoń: {phone}",
     "openLabel": "Otwarte",
     "pickup": "Zamówienia online tylko z odbiorem w piekarni, {pickup}.",
-    "fat": {
-      "eyebrow": "Ostatki · {date}",
-      "heading": "[[Zamów]] pączki wcześniej.",
-      "body": "W ostatki otwieramy wcześniej, o {time}. Zamów online przed tym dniem i odbierz pączki przy ladzie.",
-      "cta": "Zamów online",
-      "call": "Albo zadzwoń: {phone}"
-    },
     "favorites": {
       "heading": "Z naszej lady",
       "sub": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4:00.",
@@ -106,8 +99,7 @@
       "eyebrow": "Odwiedź nas",
       "heading": "Zapraszamy do Des Plaines.",
       "directions": "Jak dojechać",
-      "hoursHeading": "Godziny otwarcia",
-      "fatNote": "Ostatki, {date}: otwarte od {time}."
+      "hoursHeading": "Godziny otwarcia"
     },
     "boardTop": "Polska piekarnia",
     "boardSub": "Des Plaines · od {since} roku",

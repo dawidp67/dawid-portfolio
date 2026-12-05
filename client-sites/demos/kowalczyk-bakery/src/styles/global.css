@@ -1,7 +1,7 @@
 /* Global styles for Kowalczyk's Corner Bakery: Tailwind, brand tokens, type, section tones, the
    wycinanki border (the site's signature detail), buttons and the little motion there is.
-   Direction: printed and made by hand, not app-like. Square corners, flat color, no shadows; structure
-   comes from rules, borders and type size, like a paper menu board, a bakery bag or a receipt.
+   Direction: printed and made by hand, and soft: rounded corners and pill buttons, scalloped edges
+   where sections meet, soft tan rules; like a paper menu board, a bakery box or a receipt.
    Colors are the client's own: red #b3202a from the awning, cream #f4e9d8 from the bakery boxes.
    Fonts: Big Shoulders (condensed, made for Chicago) for headings and signs; Alegreya for reading.
    Motion budget: the seal, the marquee, the highlighter drawing once and the image reveal; the rest
@@ -19,8 +19,13 @@
   --color-crust: #efe2cc; /* photo placeholders */
   --color-ink: #2a1c16; /* text and rules. 13.7:1 on cream */
   --color-muted: #6a5244; /* 6.0:1 on cream */
-  --color-line: #2a1c16;
+  --color-line: #d6bf9b; /* soft tan rules (decorative) */
   --color-on-red: #f4e9d8;
+
+  /* Round everything: one radius family, used everywhere. */
+  --radius-sm: 0.75rem;
+  --radius-photo: 1.25rem;
+  --radius-card: 1.75rem;
 
   --font-display: "Big Shoulders Variable", "Arial Narrow", sans-serif-condensed, sans-serif;
   --font-body: "Alegreya Variable", Georgia, serif;
@@ -60,6 +65,7 @@
   :focus-visible {
     outline: 3px solid var(--color-red);
     outline-offset: 3px;
+    border-radius: 0.5rem;
   }
   .tone-red :focus-visible {
     outline-color: var(--color-on-red);
@@ -112,18 +118,33 @@
   /* Section tones: flat color, divided by a thick ink rule. No rounded corners, no shadows. */
   .tone-cream {
     background: var(--color-cream);
+    --bg: var(--color-cream);
     color: var(--color-ink);
   }
   .tone-paper {
     background: var(--color-paper);
+    --bg: var(--color-paper);
     color: var(--color-ink);
   }
   .tone-red {
     background: var(--color-red);
+    --bg: var(--color-red);
     color: var(--color-on-red);
   }
-  .rule-top {
-    border-top: 3px solid var(--color-ink);
+  /* Sections meet with a scalloped edge, like a doily or the edge of a cake box. Each section's
+     scallops are cut from its own color and sit over the bottom of the section above. */
+  .scallop {
+    position: relative;
+  }
+  .scallop::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -13px;
+    height: 14px;
+    background: radial-gradient(circle at 14px 14px, var(--bg) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x;
+    pointer-events: none;
   }
   .text-muted {
     color: var(--color-muted);
@@ -146,24 +167,25 @@
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    padding: 0.6rem 1.4rem;
+    padding: 0.6rem 1.5rem;
     border: 2px solid var(--color-ink);
+    border-radius: 999px;
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 1.1875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1;
-    box-shadow: 4px 4px 0 var(--color-ink);
+    box-shadow: 0 4px 0 var(--color-ink);
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.12s, box-shadow 0.12s;
   }
   /* Pop button: a hard offset edge, like a cash register key; it presses down when clicked. */
   .btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--color-ink);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--color-ink);
   }
   .btn:active {
-    transform: translate(4px, 4px);
+    transform: translateY(4px);
     box-shadow: 0 0 0 var(--color-ink);
   }
   .btn[href^="tel:"] {
@@ -203,7 +225,7 @@
     border-color: var(--color-on-red);
   }
   .tone-red .btn {
-    box-shadow: 4px 4px 0 var(--color-ink);
+    box-shadow: 0 4px 0 var(--color-red-deep);
   }
   .tone-red .btn-ghost:hover {
     background: var(--color-on-red);
@@ -266,7 +288,7 @@
   /* Photos: square corners, a thin ink frame. */
   .photo {
     overflow: hidden;
-    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-photo);
   }
   .photo img {
     width: 100%;
@@ -274,7 +296,7 @@
     object-fit: cover;
   }
   .photo.bleed {
-    border-inline: 0;
+    border-radius: 0;
   }
 
   /* Missing photo: plain and flat, a frame plus the shot needed. Never ships (TODO check). */
@@ -287,6 +309,7 @@
     background: var(--color-crust);
     color: var(--color-muted);
     font-size: 0.9375rem;
+    border-radius: inherit;
     line-height: 1.35;
   }
   .photo-todo b {
@@ -302,7 +325,7 @@
     flex: 1;
     min-width: 1.5rem;
     border-bottom: 2px dotted currentColor;
-    opacity: 0.55;
+    opacity: 0.45;
     transform: translateY(-0.3em);
   }
 }
@@ -364,7 +387,7 @@ h2:has(.mark) {
 /* Marquee: one strip of receipt tape. Pauses on hover. */
 .marquee {
   overflow: hidden;
-  border-block: 2px dashed var(--color-ink);
+  border-block: 2px dashed var(--color-line);
   background: var(--color-paper);
 }
 .marquee-track {
@@ -419,7 +442,8 @@ h2:has(.mark) {
   opacity: 0;
   transform: translate(-999px, -999px);
   transition: opacity 0.2s;
-  box-shadow: 6px 6px 0 var(--color-ink);
+  border-radius: var(--radius-photo);
+  box-shadow: 0 6px 0 var(--color-ink);
 }
 .reveal-float.on {
   opacity: 1;
@@ -434,12 +458,13 @@ h2:has(.mark) {
 }
 .print {
   background: var(--color-paper);
-  border: 1.5px solid var(--color-ink);
-  padding: 0.5rem 0.5rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-photo);
+  padding: 0.55rem 0.55rem 1.3rem;
   transform: rotate(var(--tilt, 0deg));
 }
 .print .photo {
-  border-width: 1px;
+  border-radius: 0.8rem;
 }
 .print-sm {
   padding: 0.45rem 0.45rem 1rem;
@@ -460,7 +485,7 @@ h2:has(.mark) {
 
 /* FAQ: native <details>, square, a + that turns to × when open. */
 .faq details {
-  border-bottom: 2px solid var(--color-ink);
+  border-bottom: 1.5px solid var(--color-line);
 }
 .faq summary {
   display: flex;

@@ -19,7 +19,7 @@ const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.
 ---
 
 <Base lang={lang} page="contact" title={c.title} description={c.description}>
-  <section class="tone-cream border-b-[3px] border-ink">
+  <section class="tone-cream">
     <div class="shell pb-12 pt-10 md:pt-16">
       <h1 class="max-w-5xl text-hero">{c.heading}</h1>
       <div class="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
@@ -28,12 +28,12 @@ const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.
           <p class="sign mt-2 text-[clamp(2.2rem,1.5rem+2.4vw,3.5rem)] leading-[0.92]">{street}<br />{cityLine}</p>
           <Btn href={site.mapsUrl} label={c.directions} arrow class="mt-6" />
         </div>
-        <dl class="self-end border-t-[3px] border-ink">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-ink py-3">
+        <dl class="self-end border-t-2 border-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-line py-3">
             <dt class="label">{c.callHeading}</dt>
             <dd><a href={telHref(site.phone)} class="link sign text-[1.75rem] font-bold">{site.phone}</a></dd>
           </div>
-          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-ink py-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-line py-3">
             <dt class="label">{c.emailHeading}</dt>
             <dd><a href={`mailto:${site.email}`} class="link text-lg">{site.email}</a></dd>
           </div>
@@ -42,21 +42,20 @@ const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.
     </div>
   </section>
 
-  <section class="tone-paper border-b-[3px] border-ink" aria-labelledby="hours-title">
+  <section class="scallop tone-paper" aria-labelledby="hours-title">
     <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-      <div class="border-[3px] border-ink bg-cream p-5 sm:p-7">
-        <h2 id="hours-title" class="border-b-[3px] border-ink pb-2 text-center text-[2.4rem] leading-none">{c.hoursHeading}</h2>
+      <div class="rounded-[var(--radius-card)] border-2 border-ink bg-cream p-5 sm:p-7">
+        <h2 id="hours-title" class="pb-2 text-center text-[2.4rem] leading-none">{c.hoursHeading}</h2>
         <dl class="mt-2 text-lg">
           {site.hours.map((d) => (
-            <div class="flex justify-between gap-6 border-b border-dashed border-ink py-2.5 last:border-0">
+            <div class="flex justify-between gap-6 border-b border-dashed border-line py-2.5 last:border-0">
               <dt class="font-bold">{t.days[d.day]}</dt>
               <dd class={d.open ? "" : "text-muted"}>{hoursText(d, lang)}</dd>
             </div>
           ))}
         </dl>
-        {ft.show && <p class="tone-red mt-3 px-3 py-2 text-center font-bold">{fill(t.home.visit.fatNote, { date: dayDate(ft.date, lang), time: time(ft.open, lang) })}</p>}
       </div>
-      <div class="tone-red self-start p-6 sm:p-9">
+      <div class="tone-red self-start rounded-[var(--radius-card)] p-6 sm:p-9">
         <h2 class="text-section">{c.orderHeading}</h2>
         <p class="mt-4 text-lead">{fill(c.orderBody, { pickup: pickupText(lang) })}</p>
         <Btn href={site.orderUrl} label={t.nav.order} arrow class="mt-7" />
@@ -65,10 +64,10 @@ const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.
   </section>
 
   <!-- Pre-order and pickup questions: native <details>, answers only from the brief -->
-  <section id="faq" class="tone-cream border-b-[3px] border-ink" aria-labelledby="faq-title">
+  <section id="faq" class="scallop tone-cream" aria-labelledby="faq-title">
     <div class="shell section-pad grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
       <h2 id="faq-title" class="text-section">{c.faq.heading}</h2>
-      <div class="faq border-t-[3px] border-ink">
+      <div class="faq border-t-2 border-line">
         {c.faq.items.map((f) => (
           <details>
             <summary>{f.q}</summary>
@@ -79,7 +78,7 @@ const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.
     </div>
   </section>
 
-  <section class="tone-cream" aria-labelledby="form-title">
+  <section class="scallop tone-cream" aria-labelledby="form-title">
     <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
         <h2 id="form-title" class="text-section">{c.formHeading}</h2>
@@ -87,7 +86,7 @@ const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.
           {introBefore}<a href={telHref(site.phone)} class="link text-ink">{site.phone}</a>{introAfter}
         </p>
       </div>
-      <div class="border-t-[3px] border-ink pt-6">
+      <div class="border-t-2 border-line pt-6">
         <ContactForm lang={lang} />
       </div>
     </div>

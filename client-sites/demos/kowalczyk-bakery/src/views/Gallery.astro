@@ -23,14 +23,14 @@ const layout: [number, string, string, string][] = [
 ---
 
 <Base lang={lang} page="gallery" title={g.title} description={g.description}>
-  <section class="tone-cream border-b-[3px] border-ink">
+  <section class="tone-cream">
     <div class="shell flex flex-col gap-4 pb-10 pt-10 md:flex-row md:items-end md:justify-between md:pt-16">
       <h1 class="max-w-4xl text-hero">{g.heading}</h1>
       <p class="max-w-xs text-lead text-muted">{g.intro}</p>
     </div>
   </section>
 
-  <section class="tone-paper border-b-[3px] border-ink" aria-label={g.title}>
+  <section class="scallop tone-paper" aria-label={g.title}>
     <div class="shell py-12 md:py-16">
       <ul class="prints">
         {(site.gallery as PhotoId[]).map((id, i) => {
@@ -47,7 +47,7 @@ const layout: [number, string, string, string][] = [
     </div>
   </section>
 
-  <section class="tone-cream">
+  <section class="scallop tone-cream">
     <div class="shell flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
       <p class="max-w-xl text-lead">{fill(g.cta, { pickup: pickupText(lang) })}</p>
       <div class="flex flex-wrap gap-2.5">

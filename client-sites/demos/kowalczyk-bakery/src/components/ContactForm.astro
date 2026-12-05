@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang].form;
 const field =
-  "mt-2 block w-full border-2 border-ink bg-paper px-4 py-3 text-lg text-ink transition-colors focus:border-red focus:outline-none";
+  "mt-2 block w-full rounded-[var(--radius-sm)] border-2 border-muted bg-paper px-4 py-3 text-lg text-ink transition-colors focus:border-red focus:outline-none";
 ---
 
 <form action={`https://formspree.io/f/${site.formspreeId}`} method="POST" class="grid gap-5">

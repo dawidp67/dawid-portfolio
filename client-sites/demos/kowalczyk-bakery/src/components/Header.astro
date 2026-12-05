@@ -18,7 +18,8 @@ const links: [PageId, string][] = [
   ["contact", t.nav.contact],
 ];
 const ft = site.fatTuesday;
-const announcement = ft.show ? fill(t.announcement, { time: time(ft.open, lang) }) : "";
+// Seasonal banner: home page only, so it doesn't follow visitors around the site.
+const announcement = ft.show && page === "home" ? fill(t.announcement, { time: time(ft.open, lang) }) : "";
 const langs: [Lang, string, string][] = [
   ["en", "EN", "English"],
   ["pl", "PL", "Polski"],
@@ -26,14 +27,14 @@ const langs: [Lang, string, string][] = [
 ---
 
 <div class="wycinanki" aria-hidden="true"></div>
-<header class="tone-cream border-b-2 border-ink">
+<header class="tone-cream border-b-2 border-line">
   <div class="shell flex flex-wrap items-center justify-between gap-x-3 pt-3 lg:flex-nowrap lg:gap-x-10 lg:py-4">
     <a href={routes.home[lang]} aria-label={t.nav.home} class="group block py-1 leading-none">
       <span class="sign block text-[1.65rem] leading-[0.85] sm:text-[2rem] transition-colors group-hover:text-red md:text-[2.6rem]">Kowalczyk's</span>
       <span class="label mt-1 block text-[0.75rem] tracking-[0.3em] text-red">{t.wordmarkSub}<span class="hidden sm:inline"> · {site.address.city}</span></span>
     </a>
 
-    <nav aria-label={t.nav.label} class="order-last -mx-4 mt-3 w-[calc(100%+2rem)] border-t-2 border-ink sm:-mx-[4vw] sm:w-[calc(100%+8vw)] lg:order-none lg:mx-0 lg:mt-0 lg:w-auto lg:border-0">
+    <nav aria-label={t.nav.label} class="order-last -mx-4 mt-3 w-[calc(100%+2rem)] border-t-2 border-line sm:-mx-[4vw] sm:w-[calc(100%+8vw)] lg:order-none lg:mx-0 lg:mt-0 lg:w-auto lg:border-0">
       <ul class="flex justify-between px-1 sm:justify-start sm:gap-4 sm:px-[3vw] lg:gap-2 lg:px-0">
         {links.map(([id, label]) => (
           <li>
@@ -71,7 +72,7 @@ const langs: [Lang, string, string][] = [
   </div>
 </header>
 {announcement && (
-  <a href={site.orderUrl} class="group block border-b-2 border-ink bg-cream transition-colors hover:bg-paper">
+  <a href={site.orderUrl} class="group block border-b-2 border-line bg-cream transition-colors hover:bg-paper">
     <span class="shell flex items-baseline gap-3 py-2.5 text-[1.0625rem] leading-snug">
       <span class="sign shrink-0 text-[1.1875rem] tracking-[0.06em] text-red">{shortDate(ft.date, lang)}</span>
       <span>{announcement}<span class="ml-1.5 inline-block text-red transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>

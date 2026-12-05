@@ -27,13 +27,13 @@ const cakes = menuItem("cakes");
 ---
 
 <Base lang={lang} page="menu" title={m.title} description={m.description}>
-  <section class="tone-cream border-b-[3px] border-ink">
+  <section class="tone-cream">
     <div class="shell grid gap-8 pb-12 pt-10 md:pt-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
       <div>
         <h1 class="text-hero">{m.heading}</h1>
         <p class="mt-5 max-w-xl text-lead text-muted">{m.intro}</p>
       </div>
-      <div class="border-2 border-ink p-5">
+      <div class="rounded-[var(--radius-card)] border-2 border-line bg-paper p-6">
         <p class="label">{m.pickupLabel}</p>
         <p class="mt-1 text-lg first-letter:uppercase">{pickupText(lang)}</p>
         <div class="mt-4 flex flex-wrap gap-2.5">
@@ -46,14 +46,14 @@ const cakes = menuItem("cakes");
 
   <!-- The menu: a printed list with dotted leaders. Tap a row for its photo (native <details>, works
        without JavaScript); with a mouse, public/site.js floats the photo near the pointer. -->
-  <section class="tone-paper border-b-[3px] border-ink" aria-labelledby="list-title">
+  <section class="scallop tone-paper" aria-labelledby="list-title">
     <div class="shell section-pad">
       <h2 id="list-title" class="sr-only">{m.title}</h2>
-      <ul data-reveal class="border-t-[3px] border-ink">
+      <ul data-reveal class="border-t-2 border-line">
         {list.map(([id, photo, ratio]) => {
           const item = menuItem(id);
           return (
-            <li data-reveal-item class="border-b-2 border-ink">
+            <li data-reveal-item class="border-b-2 border-line">
               <details class="reveal-row">
                 <summary>
                   <span class="reveal-name sign text-[clamp(2.4rem,1.4rem+4vw,5rem)] font-black leading-[0.9] transition-colors">{t.items[id as keyof typeof t.items]}</span>
@@ -73,17 +73,11 @@ const cakes = menuItem("cakes");
         })}
       </ul>
       <p class="mt-4 text-muted">{m.note} {m.tapHint}</p>
-      {site.fatTuesday.show && (
-        <p class="mt-10 max-w-2xl border-l-[6px] border-red pl-4">
-          <span class="label text-red">{fill(t.home.fat.eyebrow, { date: dayDate(site.fatTuesday.date, lang) })}</span><br />
-          {fill(t.home.fat.body, { time: time(site.fatTuesday.open, lang) })} <a href={site.orderUrl} class="link font-bold">{t.home.fat.cta}</a>
-        </p>
-      )}
     </div>
   </section>
 
   <!-- Custom cakes -->
-  <section class="tone-red" aria-labelledby="cakes-title">
+  <section class="scallop tone-red" aria-labelledby="cakes-title">
     <div class="shell section-pad grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-14">
       <div>
         <h2 id="cakes-title" class="text-section">{t.items.cakes}</h2>

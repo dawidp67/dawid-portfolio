@@ -12,14 +12,14 @@ const pl = copy.pl.notFound;
   <section class="tone-cream">
     <div class="shell pb-20 pt-10 md:pt-16">
       <p class="sign text-giant font-black text-red" aria-hidden="true">404</p>
-      <h1 class="mt-6 max-w-4xl border-t-[3px] border-ink pt-5 text-hero">{en.heading}</h1>
+      <h1 class="mt-6 max-w-4xl border-t-2 border-line pt-5 text-hero">{en.heading}</h1>
       <p class="mt-6 max-w-xl text-lead text-muted">{en.body}</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <Btn href={routes.home.en} label={en.home} arrow />
         <Btn href={site.orderUrl} label={copy.en.nav.order} variant="ghost" />
         <Btn href={telHref(site.phone)} label={`${copy.en.nav.call} ${site.phone}`} variant="ghost" />
       </div>
-      <div lang="pl" class="mt-14 max-w-xl border-t-2 border-ink pt-6">
+      <div lang="pl" class="mt-14 max-w-xl border-t-2 border-line pt-6">
         <p class="sign text-[2.4rem] leading-none">{pl.heading}</p>
         <p class="mt-3 text-muted">{pl.body}</p>
         <a href={routes.home.pl} hreflang="pl" class="more mt-4"><span>{pl.home}</span><span class="arrow" aria-hidden="true">→</span></a>

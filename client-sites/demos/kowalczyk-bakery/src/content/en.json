@@ -80,13 +80,6 @@
     "callCta": "Call {phone}",
     "openLabel": "Open",
     "pickup": "Online orders are for pickup, {pickup}.",
-    "fat": {
-      "eyebrow": "Fat Tuesday · {date}",
-      "heading": "[[Pre-order]] your paczki.",
-      "body": "On Fat Tuesday we open early, at {time}. Order online ahead of the day, then pick them up at the counter.",
-      "cta": "Pre-order online",
-      "call": "Or call {phone}"
-    },
     "favorites": {
       "heading": "From the counter",
       "sub": "Baked fresh every morning. Teresa starts at 4 AM.",
@@ -106,8 +99,7 @@
       "eyebrow": "Visit",
       "heading": "Find us in Des Plaines.",
       "directions": "Get directions",
-      "hoursHeading": "Hours",
-      "fatNote": "Fat Tuesday, {date}: open from {time}."
+      "hoursHeading": "Hours"
     },
     "boardTop": "Polish bakery",
     "boardSub": "Des Plaines · since {since}",
