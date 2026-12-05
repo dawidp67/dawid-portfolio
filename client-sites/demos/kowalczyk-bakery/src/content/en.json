@@ -1,5 +1,5 @@
 {
-  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
+  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. [[Words in double brackets]] get the hand-drawn red highlighter stroke. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
   "lang": "en",
   "locale": "en_US",
   "langName": "English",
@@ -76,13 +76,13 @@
     "title": "{name} · Polish bakery in Des Plaines, IL",
     "description": "Paczki, babka, chrusciki and rye bread, baked fresh every morning in Des Plaines since 2012. Order online for pickup, Tuesday to Saturday.",
     "heading": "Paczki, babka and rye, baked fresh every morning.",
-    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4 AM.",
+    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at [[4 AM]].",
     "callCta": "Call {phone}",
     "openLabel": "Open",
     "pickup": "Online orders are for pickup, {pickup}.",
     "fat": {
       "eyebrow": "Fat Tuesday · {date}",
-      "heading": "Pre-order your paczki.",
+      "heading": "[[Pre-order]] your paczki.",
       "body": "On Fat Tuesday we open early, at {time}. Order online ahead of the day, then pick them up at the counter.",
       "cta": "Pre-order online",
       "call": "Or call {phone}"
@@ -138,7 +138,8 @@
     "intro": "Everything is baked fresh every morning. Order online for pickup, or give us a call.",
     "pickupLabel": "Pickup times",
     "cakesCta": "Call {phone}",
-    "note": "Prices in US dollars."
+    "note": "Prices in US dollars.",
+    "tapHint": "Tap an item to see it."
   },
   "gallery": {
     "title": "Gallery",
@@ -161,7 +162,32 @@
     "orderBody": "Pickup only, {pickup}.",
     "formHeading": "Send a message",
     "formIntro": "We'll get back to you soon. In a hurry? Call {phone}.",
-    "directions": "Get directions"
+    "directions": "Get directions",
+    "faq": {
+      "heading": "Pre-orders and pickup",
+      "items": [
+        {
+          "q": "How do I pre-order paczki for Fat Tuesday?",
+          "a": "Order online through Square for pickup, or call us at {phone}."
+        },
+        {
+          "q": "What time do you open on Fat Tuesday?",
+          "a": "{date}: we open at {fatTime}."
+        },
+        {
+          "q": "When can I pick up an online order?",
+          "a": "{pickup}."
+        },
+        {
+          "q": "Do you deliver?",
+          "a": "No. Online orders are for pickup only."
+        },
+        {
+          "q": "Can I order a custom cake?",
+          "a": "Yes, custom cakes for parties. Call {phone} for a price."
+        }
+      ]
+    }
   },
   "form": {
     "subject": "New message from the {name} website",
@@ -207,5 +233,6 @@
     "more": "More",
     "review": "Leave a review",
     "demo": "Demo site by Dawid Pankiewicz. Not a real business."
-  }
+  },
+  "seal": "SINCE 2012 · DES PLAINES · PĄCZKI · "
 }

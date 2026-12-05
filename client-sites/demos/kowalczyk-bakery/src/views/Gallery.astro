@@ -1,9 +1,8 @@
 ---
-// Gallery page, used by /gallery and /pl/galeria: the photos listed under "gallery" in site.json in a
-// masonry of columns (CSS only, no lightbox, no slider), square corners and thin ink frames. Mostly
+// Gallery page, used by /gallery and /pl/galeria: the photos listed under "gallery" in site.json as a
+// staggered grid of prints on paper mats, varied sizes, drops and tilts (CSS only, no lightbox, no slider). Mostly
 // food, plus the shop: never Teresa. Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
-import Rise from "../components/Rise.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
 import { site, copy, routes, fill, pickupText, type Lang, type PhotoId } from "../lib/site";
@@ -13,26 +12,37 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const g = t.gallery;
-// Seven crops, so with 2 or 3 columns no two columns repeat the same pattern and the rows never line up.
-const crops = ["4/5", "4/3", "1/1", "3/4", "4/3", "4/5", "1/1"];
+// Staggered prints: width (of 12 columns on wide screens), drop from the row top, tilt and crop, per photo.
+// Varied on purpose, like prints pinned to a wall; on phones, two columns with every other one dropped.
+const layout: [number, string, string, string][] = [
+  [5, "0", "-1deg", "4/5"], [4, "3rem", "0.8deg", "4/3"], [3, "1rem", "-0.6deg", "3/4"],
+  [3, "0", "0.7deg", "1/1"], [5, "2rem", "-0.8deg", "4/3"], [4, "0", "1deg", "4/5"],
+  [4, "2rem", "-0.5deg", "3/4"], [3, "0", "1deg", "1/1"], [5, "3rem", "-1deg", "4/3"],
+  [5, "0", "0.6deg", "4/3"], [3, "2.5rem", "-0.9deg", "4/5"], [4, "0.5rem", "0.8deg", "1/1"],
+];
 ---
 
 <Base lang={lang} page="gallery" title={g.title} description={g.description}>
   <section class="tone-cream border-b-[3px] border-ink">
     <div class="shell flex flex-col gap-4 pb-10 pt-10 md:flex-row md:items-end md:justify-between md:pt-16">
-      <Rise text={g.heading} class="max-w-4xl text-hero" />
+      <h1 class="max-w-4xl text-hero">{g.heading}</h1>
       <p class="max-w-xs text-lead text-muted">{g.intro}</p>
     </div>
   </section>
 
   <section class="tone-paper border-b-[3px] border-ink" aria-label={g.title}>
-    <div class="shell py-10 md:py-14">
-      <ul class="columns-2 gap-3 sm:gap-4 lg:columns-3">
-        {(site.gallery as PhotoId[]).map((id, i) => (
-          <li class="mb-3 break-inside-avoid sm:mb-4">
-            <Photo id={id} lang={lang} ratio={crops[i % crops.length]} eager={i < 2} sizes="(min-width: 1024px) 31vw, 48vw" />
-          </li>
-        ))}
+    <div class="shell py-12 md:py-16">
+      <ul class="prints">
+        {(site.gallery as PhotoId[]).map((id, i) => {
+          const [span, shift, tilt, ratio] = layout[i % layout.length];
+          return (
+            <li style={`--span:${span};--shift:${shift};--tilt:${tilt}`}>
+              <div class="print">
+                <Photo id={id} lang={lang} ratio={ratio} eager={i < 2} sizes={`(min-width: 1024px) ${Math.round((span / 12) * 100)}vw, 48vw`} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>

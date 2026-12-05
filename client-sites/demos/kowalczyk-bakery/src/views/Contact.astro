@@ -1,10 +1,9 @@
 ---
 // Visit & contact page, used by /contact and /pl/kontakt: the address set large with directions, phone
 // and email in ruled rows, the hours like the sign on the shop door (with Fat Tuesday's early opening),
-// online ordering on a red block, and the contact form. No embedded map: Google Maps tracks on load
+// online ordering on a red block, a short pre-order FAQ (facts from the brief only), and the contact form. No embedded map: Google Maps tracks on load
 // (standard section 8), so the address links to directions. Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
-import Rise from "../components/Rise.astro";
 import Btn from "../components/Btn.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { site, copy, fill, time, dayDate, hoursText, pickupText, telHref, street, cityLine, type Lang } from "../lib/site";
@@ -16,12 +15,13 @@ const t = copy[lang];
 const c = t.contact;
 const ft = site.fatTuesday;
 const [introBefore, introAfter] = c.formIntro.split("{phone}");
+const faqVars = { phone: site.phone, pickup: pickupText(lang), date: dayDate(ft.date, lang), fatTime: time(ft.open, lang) };
 ---
 
 <Base lang={lang} page="contact" title={c.title} description={c.description}>
   <section class="tone-cream border-b-[3px] border-ink">
     <div class="shell pb-12 pt-10 md:pt-16">
-      <Rise text={c.heading} class="max-w-5xl text-hero" />
+      <h1 class="max-w-5xl text-hero">{c.heading}</h1>
       <div class="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <p class="label text-red">{c.whereHeading}</p>
@@ -60,6 +60,21 @@ const [introBefore, introAfter] = c.formIntro.split("{phone}");
         <h2 class="text-section">{c.orderHeading}</h2>
         <p class="mt-4 text-lead">{fill(c.orderBody, { pickup: pickupText(lang) })}</p>
         <Btn href={site.orderUrl} label={t.nav.order} arrow class="mt-7" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-order and pickup questions: native <details>, answers only from the brief -->
+  <section id="faq" class="tone-cream border-b-[3px] border-ink" aria-labelledby="faq-title">
+    <div class="shell section-pad grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <h2 id="faq-title" class="text-section">{c.faq.heading}</h2>
+      <div class="faq border-t-[3px] border-ink">
+        {c.faq.items.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p class="max-w-2xl pb-5 text-lead first-letter:uppercase">{fill(f.a, faqVars)}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

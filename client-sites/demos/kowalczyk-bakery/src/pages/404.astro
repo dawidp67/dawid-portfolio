@@ -2,7 +2,6 @@
 // Not-found page, in the site's style and in both languages (one 404 serves every path). Cloudflare serves
 // 404.html for unknown paths. Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
-import Rise from "../components/Rise.astro";
 import Btn from "../components/Btn.astro";
 import { site, copy, routes, telHref } from "../lib/site";
 const en = copy.en.notFound;
@@ -13,7 +12,7 @@ const pl = copy.pl.notFound;
   <section class="tone-cream">
     <div class="shell pb-20 pt-10 md:pt-16">
       <p class="sign text-giant font-black text-red" aria-hidden="true">404</p>
-      <Rise text={en.heading} class="mt-6 max-w-4xl border-t-[3px] border-ink pt-5 text-hero" />
+      <h1 class="mt-6 max-w-4xl border-t-[3px] border-ink pt-5 text-hero">{en.heading}</h1>
       <p class="mt-6 max-w-xl text-lead text-muted">{en.body}</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <Btn href={routes.home.en} label={en.home} arrow />

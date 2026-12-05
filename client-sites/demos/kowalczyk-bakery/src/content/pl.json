@@ -1,5 +1,5 @@
 {
-  "_about": "Every Polish word on the site (DRAFT: Dawid edits it, Ania checks it before launch). Same keys as en.json. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
+  "_about": "Every Polish word on the site (DRAFT: Dawid edits it, Ania checks it before launch). Same keys as en.json. [[Words in double brackets]] get the hand-drawn red highlighter stroke. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
   "lang": "pl",
   "locale": "pl_PL",
   "langName": "Polski",
@@ -76,13 +76,13 @@
     "title": "{name} · polska piekarnia w Des Plaines",
     "description": "Pączki, babka, chruściki i chleb żytni, pieczone na świeżo każdego ranka w Des Plaines od 2012 roku. Zamów online z odbiorem, od wtorku do soboty.",
     "heading": "Pączki, babka i chleb żytni, pieczone na świeżo każdego ranka.",
-    "intro": "Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o 4 rano.",
+    "intro": "Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o [[4 rano]].",
     "callCta": "Zadzwoń: {phone}",
     "openLabel": "Otwarte",
     "pickup": "Zamówienia online tylko z odbiorem w piekarni, {pickup}.",
     "fat": {
       "eyebrow": "Ostatki · {date}",
-      "heading": "Zamów pączki wcześniej.",
+      "heading": "[[Zamów]] pączki wcześniej.",
       "body": "W ostatki otwieramy wcześniej, o {time}. Zamów online przed tym dniem i odbierz pączki przy ladzie.",
       "cta": "Zamów online",
       "call": "Albo zadzwoń: {phone}"
@@ -138,7 +138,8 @@
     "intro": "Wszystko pieczemy na świeżo każdego ranka. Zamów online z odbiorem w piekarni albo zadzwoń.",
     "pickupLabel": "Odbiór zamówień",
     "cakesCta": "Zadzwoń: {phone}",
-    "note": "Ceny w dolarach amerykańskich."
+    "note": "Ceny w dolarach amerykańskich.",
+    "tapHint": "Dotknij pozycji, aby zobaczyć zdjęcie."
   },
   "gallery": {
     "title": "Galeria",
@@ -161,7 +162,32 @@
     "orderBody": "Tylko z odbiorem w piekarni, {pickup}.",
     "formHeading": "Napisz do nas",
     "formIntro": "Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}.",
-    "directions": "Jak dojechać"
+    "directions": "Jak dojechać",
+    "faq": {
+      "heading": "Zamówienia i odbiór",
+      "items": [
+        {
+          "q": "Jak zamówić pączki na ostatki?",
+          "a": "Zamów online przez Square z odbiorem w piekarni albo zadzwoń: {phone}."
+        },
+        {
+          "q": "O której otwieracie w ostatki?",
+          "a": "{date}: otwieramy o {fatTime}."
+        },
+        {
+          "q": "Kiedy mogę odebrać zamówienie online?",
+          "a": "{pickup}."
+        },
+        {
+          "q": "Czy dowozicie zamówienia?",
+          "a": "Nie. Zamówienia online są tylko z odbiorem w piekarni."
+        },
+        {
+          "q": "Czy mogę zamówić tort?",
+          "a": "Tak, robimy torty na przyjęcia na zamówienie. Cenę ustalimy telefonicznie: {phone}."
+        }
+      ]
+    }
   },
   "form": {
     "subject": "Nowa wiadomość ze strony {name} (wersja polska)",
@@ -207,5 +233,6 @@
     "more": "Więcej",
     "review": "Wystaw opinię",
     "demo": "Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma."
-  }
+  },
+  "seal": "OD 2012 · DES PLAINES · PĄCZKI · "
 }

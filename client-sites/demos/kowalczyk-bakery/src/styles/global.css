@@ -4,6 +4,9 @@
    comes from rules, borders and type size, like a paper menu board, a bakery bag or a receipt.
    Colors are the client's own: red #b3202a from the awning, cream #f4e9d8 from the bakery boxes.
    Fonts: Big Shoulders (condensed, made for Chicago) for headings and signs; Alegreya for reading.
+   Motion budget: the seal, the marquee, the highlighter drawing once and the image reveal; the rest
+   is still. Ideas for the highlighter, seal and marquee adapted from Magic UI (MIT); the image reveal
+   list, scribble links, pop buttons and staggered grid rebuilt from Vengeance UI ideas, no code copied.
    Last changed: 2026-12-05 */
 
 @import "tailwindcss";
@@ -147,7 +150,17 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    box-shadow: 4px 4px 0 var(--color-ink);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.12s, box-shadow 0.12s;
+  }
+  /* Pop button: a hard offset edge, like a cash register key; it presses down when clicked. */
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+  .btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-ink);
   }
   .btn[href^="tel:"] {
     white-space: normal;
@@ -185,6 +198,9 @@
   .tone-red .btn-ghost {
     border-color: var(--color-on-red);
   }
+  .tone-red .btn {
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
   .tone-red .btn-ghost:hover {
     background: var(--color-on-red);
     color: var(--color-red);
@@ -195,17 +211,22 @@
     font-size: 1.0625rem;
   }
 
+  /* Links: a thin underline at rest; on hover and focus a hand-drawn scribble draws in under it. */
   .link {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.18em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23b3202a' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 100% / 0% 0.5em no-repeat;
+    padding-bottom: 0.15em;
+    transition: background-size 0.35s ease-out, text-decoration-color 0.2s;
   }
-  .link:hover {
-    color: var(--color-red);
-    text-decoration-thickness: 2.5px;
+  .link:hover,
+  .link:focus-visible {
+    text-decoration-color: transparent;
+    background-size: 100% 0.5em;
   }
-  .tone-red .link:hover {
-    color: var(--color-on-red);
+  .tone-red .link {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23f4e9d8' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   }
   /* "See the full menu →": sign lettering with a moving arrow. */
   .more {
@@ -220,6 +241,16 @@
     text-transform: uppercase;
     border-bottom: 2px solid currentColor;
     line-height: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23b3202a' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 100% / 0% 0.45em no-repeat;
+    transition: background-size 0.35s ease-out, border-color 0.2s;
+  }
+  .more:hover,
+  .more:focus-visible {
+    border-color: transparent;
+    background-size: 100% 0.45em;
+  }
+  .tone-red .more {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23f4e9d8' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   }
   .more .arrow {
     transition: transform 0.25s ease-out;
@@ -272,31 +303,209 @@
   }
 }
 
-/* Motion, kept minimal: each page's main heading rises into place once. Off under reduced motion. */
-@keyframes rise {
-  from { transform: translateY(105%); }
-  to { transform: none; }
+/* ---- Hand-drawn details (Dawid's picks, rebuilt here; no library code) ---- */
+
+/* Highlighter: a red marker stroke drawn under a key word or two ([[...]] in the copy files).
+   It draws once: on load if it's on the first screen (CSS), otherwise when it scrolls into view
+   (public/site.js). Without the script it's simply drawn. */
+.mark {
+  position: relative;
+  white-space: nowrap;
 }
-.rise .w {
-  display: inline-block;
+.mark svg {
+  position: absolute;
+  left: -3%;
+  bottom: -0.2em;
+  width: 106%;
+  height: 0.42em;
+  overflow: visible;
+  pointer-events: none;
+}
+.mark path {
+  fill: none;
+  stroke: var(--color-red);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* A heading with a mark gets room for it between lines. */
+h1:has(.mark),
+h2:has(.mark) {
+  line-height: 1.12;
+}
+.tone-red .mark path {
+  stroke: var(--color-on-red);
+}
+.mark-wait path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+
+/* Spinning seal, like a sticker on the bakery box. Decorative: hidden from screen readers. */
+.seal {
+  width: clamp(6.5rem, 5rem + 5vw, 9rem);
+  aspect-ratio: 1;
+  flex: none;
+}
+.seal-ring {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Marquee: one strip of receipt tape. Pauses on hover. */
+.marquee {
   overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  border-block: 2px dashed var(--color-ink);
+  background: var(--color-paper);
 }
-.rise .w > span {
-  display: inline-block;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .rise .w > span {
-    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i) * 45ms + 60ms);
+.marquee-track > span {
+  padding: 0.7rem 0;
+  white-space: nowrap;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}
+
+/* Image reveal list (the menu): rows with dotted leaders; tap a row to see its photo under it
+   (native <details>, no script needed). With a mouse, public/site.js floats the photo near the pointer. */
+.reveal-row summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.reveal-row summary::-webkit-details-marker {
+  display: none;
+}
+.reveal-row summary:hover .reveal-name {
+  color: var(--color-red);
+}
+.reveal-toggle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  width: 1.2em;
+  text-align: center;
+}
+.reveal-row[open] .reveal-toggle {
+  transform: rotate(45deg);
+}
+.reveal-float {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 17rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-999px, -999px);
+  transition: opacity 0.2s;
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.reveal-float.on {
+  opacity: 1;
+}
+
+/* Staggered gallery: prints pinned to the wall, each on a paper mat, slightly off square. */
+.prints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 0.9rem;
+  align-items: start;
+}
+.print {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  padding: 0.5rem 0.5rem 1.25rem;
+  transform: rotate(var(--tilt, 0deg));
+}
+.print .photo {
+  border-width: 1px;
+}
+.prints > li:nth-child(even) {
+  margin-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .prints {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+  .prints > li {
+    grid-column: span var(--span, 4);
+    margin-top: var(--shift, 0) !important;
   }
 }
+
+/* FAQ: native <details>, square, a + that turns to × when open. */
+.faq details {
+  border-bottom: 2px solid var(--color-ink);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-red);
+  transition: transform 0.2s;
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq summary:hover {
+  color: var(--color-red);
+}
+
+/* Motion budget: the seal, the marquee, the highlighter drawing once and the image reveal.
+   Everything else is still. Under reduced motion all of it stops. */
+@media (prefers-reduced-motion: no-preference) {
+  .seal-ring {
+    animation: spin 40s linear infinite;
+  }
+  .marquee-track {
+    animation: slide 45s linear infinite;
+  }
+  .mark path {
+    animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.4s backwards;
+  }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    transition-duration: 0.01ms !important;
+  .seal-ring,
+  .marquee-track,
+  .mark path {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-float {
+    transition: none;
   }
 }

@@ -1,0 +1,17 @@
+---
+// Text where [[a word]] gets the hand-drawn red highlighter stroke under it (see .mark in global.css).
+// Used on one or two key words only ("4 AM", "Pre-order"). The stroke is decorative: aria-hidden.
+// Last changed: 2026-12-05
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(\[\[[^\]]+\]\])/g).filter(Boolean);
+---
+
+{parts.map((p) =>
+  p.startsWith("[[") ? (
+    <span class="mark">{p.slice(2, -2)}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 6.2C14 4.1 27 7.4 41 5.6S66 3.2 79 5.4 94 6.6 98 4.6" /></svg></span>
+  ) : (
+    p
+  ),
+)}

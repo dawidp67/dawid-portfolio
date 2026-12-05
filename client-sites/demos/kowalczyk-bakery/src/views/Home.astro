@@ -3,13 +3,16 @@
 // things and their prices set huge, the plain line of what the bakery is, Order online first and Call
 // second, address and hours like a receipt. Then each section is built differently: Fat Tuesday with
 // the date set huge, the price list as a receipt beside two photos, KRAKÓW set huge over the story,
-// one photo edge to edge, and the hours as the sign on the shop door.
+// one photo edge to edge, and the hours as the sign on the shop door. Also: the spinning seal by the
+// board, the highlighter under "4 AM" and "Pre-order", and the one receipt-tape marquee.
 // Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
 import More from "../components/More.astro";
 import PriceText from "../components/PriceText.astro";
+import Marked from "../components/Marked.astro";
+import Seal from "../components/Seal.astro";
 import {
   site, copy, routes, fill, time, money, hoursText, hoursSummary, pickupText, shortDate, dayDate,
   menuItem, telHref, street, cityLine, type Lang,
@@ -24,6 +27,8 @@ const h = t.home;
 const ft = site.fatTuesday;
 const paczki = menuItem("paczki");
 const board = ["paczki", "babka", "rye"] as const;
+// Enough repeats that one copy is wider than the widest screen; two copies loop seamlessly.
+const marquee = Array.from({ length: 3 }, () => (["paczki", "babka", "chrusciki", "rye", "kolaczki"] as const).map((id) => t.items[id])).flat();
 ---
 
 <Base lang={lang} page="home" title={fill(h.title, { name: site.name })} description={h.description}>
@@ -41,7 +46,10 @@ const board = ["paczki", "babka", "rye"] as const;
             </li>
           ))}
         </ul>
-        <More href={routes.menu[lang]} label={h.boardLink} class="mt-6" />
+        <div class="mt-6 flex items-end justify-between gap-4">
+          <More href={routes.menu[lang]} label={h.boardLink} />
+          <Seal lang={lang} class="-mb-2" />
+        </div>
       </div>
 
       <div class="order-1 flex flex-col gap-6 px-[clamp(1rem,4vw,2.5rem)] py-7 lg:order-2 lg:py-12">
@@ -60,7 +68,7 @@ const board = ["paczki", "babka", "rye"] as const;
             <dd>{hoursSummary(lang)}</dd>
           </div>
         </dl>
-        <p class="max-w-xl text-lead text-muted">{h.intro}</p>
+        <p class="max-w-xl text-lead text-muted"><Marked text={h.intro} /></p>
         <Photo id="paczkiTrays" lang={lang} ratio="3/2" eager class="hidden lg:block" sizes="50vw" />
       </div>
     </div>
@@ -72,7 +80,7 @@ const board = ["paczki", "babka", "rye"] as const;
       <div class="shell section-pad grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <p class="sign text-giant font-black text-red" aria-hidden="true">{shortDate(ft.date, lang)}</p>
-          <h2 id="fat-title" class="mt-5 border-t-[3px] border-ink pt-4 text-section">{h.fat.heading}</h2>
+          <h2 id="fat-title" class="mt-5 border-t-[3px] border-ink pt-4 text-section"><Marked text={h.fat.heading} /></h2>
           <p class="mt-5 max-w-xl text-lead">{fill(h.fat.body, { time: time(ft.open, lang) })}</p>
           <p class="mt-5 max-w-xl border-y-2 border-ink py-3">
             <span class="label text-red">{t.flavorsLabel}:</span>
@@ -116,6 +124,17 @@ const board = ["paczki", "babka", "rye"] as const;
       </div>
     </div>
   </section>
+
+  <!-- Receipt tape: the one marquee on the site. Decorative (the same items are in the menu). -->
+  <div class="marquee border-b-[3px] border-b-ink" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <span class="sign text-[1.6rem] font-bold tracking-[0.06em]">
+          {marquee.map((name) => <>{name}<span class="mx-5 text-red">·</span></>)}
+        </span>
+      ))}
+    </div>
+  </div>
 
   <!-- Story: one huge word -->
   <section class="tone-paper overflow-hidden border-b-[3px] border-ink" aria-labelledby="story-title">

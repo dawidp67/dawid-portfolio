@@ -1,10 +1,9 @@
 ---
-// Menu page with prices, used by /menu and /pl/menu, set like a paper menu board: PACZKI huge with its
-// prices and flavors, then the rest of the counter as ruled rows with dotted price leaders beside
-// staggered photos, then custom cakes (call for price) on a red block. Every price comes from site.json,
+// Menu page with prices, used by /menu and /pl/menu: an image reveal list, set like a printed menu with
+// dotted leaders ("Babka ........ $14"); each row shows its photo (inline on tap, or floating near the
+// mouse pointer), then custom cakes (call for price) on a red block. Every price comes from site.json,
 // exactly as in the brief. Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
-import Rise from "../components/Rise.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
 import PriceText from "../components/PriceText.astro";
@@ -15,12 +14,14 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const m = t.menu;
-const paczki = menuItem("paczki");
-const rest: [string, PhotoId][] = [
-  ["babka", "babka"],
-  ["chrusciki", "chrusciki"],
-  ["rye", "rye"],
-  ["kolaczki", "kolaczki"],
+// Every item on the counter, with the photo that shows when its row opens and that photo's crop.
+const list: [string, PhotoId, string][] = [
+  ["paczki", "paczkiTrays", "4/3"],
+  ["babka", "babka", "4/3"],
+  ["chrusciki", "chrusciki", "4/3"],
+  ["rye", "rye", "4/3"],
+  ["kolaczki", "kolaczki", "4/3"],
+  ["cakes", "cake", "4/3"],
 ];
 const cakes = menuItem("cakes");
 ---
@@ -29,7 +30,7 @@ const cakes = menuItem("cakes");
   <section class="tone-cream border-b-[3px] border-ink">
     <div class="shell grid gap-8 pb-12 pt-10 md:pt-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
       <div>
-        <Rise text={m.heading} class="text-hero" />
+        <h1 class="text-hero">{m.heading}</h1>
         <p class="mt-5 max-w-xl text-lead text-muted">{m.intro}</p>
       </div>
       <div class="border-2 border-ink p-5">
@@ -43,42 +44,41 @@ const cakes = menuItem("cakes");
     </div>
   </section>
 
-  <!-- Paczki -->
-  <section class="tone-paper border-b-[3px] border-ink" aria-labelledby="paczki">
-    <div class="shell section-pad grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-14">
-      <div>
-        <h2 id="paczki" class="text-giant font-black text-red">{t.items.paczki}</h2>
-        <p class="sign mt-4 border-y-[3px] border-ink py-3 text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] font-bold"><PriceText id="paczki" lang={lang} /></p>
-        <p class="mt-4 text-lead"><span class="label text-red">{t.flavorsLabel}:</span> {paczki.flavors?.map((f) => t.flavors[f as keyof typeof t.flavors]).join(" / ")}</p>
-        {site.fatTuesday.show && (
-          <p class="mt-6 border-l-[6px] border-red pl-4">
-            <span class="label text-red">{fill(t.home.fat.eyebrow, { date: dayDate(site.fatTuesday.date, lang) })}</span><br />
-            {fill(t.home.fat.body, { time: time(site.fatTuesday.open, lang) })} <a href={site.orderUrl} class="link font-bold">{t.home.fat.cta}</a>
-          </p>
-        )}
-      </div>
-      <Photo id="paczkiTrays" lang={lang} ratio="4/3" sizes="(min-width: 1024px) 48vw, 100vw" />
-    </div>
-  </section>
-
-  <!-- The rest of the counter: ruled rows beside staggered photos -->
-  <section class="tone-cream border-b-[3px] border-ink" aria-label={t.nav.menu}>
-    <div class="shell section-pad grid gap-12 lg:grid-cols-12 lg:gap-10">
-      <ul class="border-t-[3px] border-ink lg:sticky lg:top-6 lg:col-span-5 lg:self-start">
-        {rest.map(([id]) => (
-          <li class="flex flex-wrap items-baseline gap-x-3 border-b-2 border-ink py-4">
-            <h2 class="text-[clamp(2.2rem,1.6rem+2vw,3.2rem)] leading-none">{t.items[id as keyof typeof t.items]}</h2>
-            <span class="leader" aria-hidden="true"></span>
-            <p class="sign text-[1.75rem] font-bold text-red">{priceText(menuItem(id), lang)}</p>
-          </li>
-        ))}
-        <li class="pt-3 text-muted">{m.note}</li>
+  <!-- The menu: a printed list with dotted leaders. Tap a row for its photo (native <details>, works
+       without JavaScript); with a mouse, public/site.js floats the photo near the pointer. -->
+  <section class="tone-paper border-b-[3px] border-ink" aria-labelledby="list-title">
+    <div class="shell section-pad">
+      <h2 id="list-title" class="sr-only">{m.title}</h2>
+      <ul data-reveal class="border-t-[3px] border-ink">
+        {list.map(([id, photo, ratio]) => {
+          const item = menuItem(id);
+          return (
+            <li data-reveal-item class="border-b-2 border-ink">
+              <details class="reveal-row">
+                <summary>
+                  <span class="reveal-name sign text-[clamp(2.4rem,1.4rem+4vw,5rem)] font-black leading-[0.9] transition-colors">{t.items[id as keyof typeof t.items]}</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="sign text-[clamp(1.4rem,1.1rem+1.2vw,2.1rem)] font-bold text-red"><PriceText id={id} lang={lang} /></span>
+                  <span class="reveal-toggle text-[1.75rem] text-red" aria-hidden="true">+</span>
+                  {item.flavors && (
+                    <span class="basis-full text-lg text-muted"><span class="label text-red">{t.flavorsLabel}:</span> {item.flavors.map((f) => t.flavors[f as keyof typeof t.flavors]).join(" / ")}</span>
+                  )}
+                </summary>
+                <div class="max-w-md pb-6">
+                  <Photo id={photo} lang={lang} ratio={ratio} sizes="(min-width: 640px) 28rem, 100vw" />
+                </div>
+              </details>
+            </li>
+          );
+        })}
       </ul>
-      <div class="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:col-span-7">
-        {rest.map(([, photo], i) => (
-          <Photo id={photo} lang={lang} ratio={i % 3 === 0 ? "4/5" : "1/1"} class={i % 2 === 1 ? "mt-12" : ""} sizes="(min-width: 1024px) 28vw, 48vw" />
-        ))}
-      </div>
+      <p class="mt-4 text-muted">{m.note} {m.tapHint}</p>
+      {site.fatTuesday.show && (
+        <p class="mt-10 max-w-2xl border-l-[6px] border-red pl-4">
+          <span class="label text-red">{fill(t.home.fat.eyebrow, { date: dayDate(site.fatTuesday.date, lang) })}</span><br />
+          {fill(t.home.fat.body, { time: time(site.fatTuesday.open, lang) })} <a href={site.orderUrl} class="link font-bold">{t.home.fat.cta}</a>
+        </p>
+      )}
     </div>
   </section>
 

@@ -69,5 +69,6 @@ const alternates = page ? (Object.entries(routes[page]) as [Lang, string][]) : [
       <slot />
     </main>
     <Footer lang={lang} />
+    <script is:inline src="/site.js" defer></script>
   </body>
 </html>
