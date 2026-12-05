@@ -1,6 +1,6 @@
 ---
-// A button-styled link. The label rolls up on hover (the copy shown again via data-label, hidden from
-// screen readers) and the optional arrow nudges right. Last changed: 2026-12-04
+// A button-styled link: a plain rectangle with sign lettering; the optional arrow moves on hover.
+// Last changed: 2026-12-05
 interface Props {
   href: string;
   label: string;
@@ -8,12 +8,12 @@ interface Props {
   arrow?: boolean;
   small?: boolean;
   class?: string;
-  hreflang?: string;
 }
-const { href, label, variant = "primary", arrow = false, small = false, class: className = "", hreflang } = Astro.props;
+const { href, label: raw, variant = "primary", arrow = false, small = false, class: className = "" } = Astro.props;
+// Keep a phone number on one line ("(847) 555-0148"), while the words before it may wrap.
+const label = raw.replace(/\) (\d)/g, ")\u00a0$1");
 ---
 
-<a href={href} hreflang={hreflang} class={`btn btn-${variant} ${small ? "btn-sm" : ""} ${className}`}>
-  <span class="lbl" data-label={label}><span>{label}</span></span>
-  {arrow && <span class="arrow" aria-hidden="true">→</span>}
+<a href={href} class={`btn btn-${variant} ${small ? "btn-sm" : ""} ${className}`}>
+  {label}{arrow && <span class="arrow" aria-hidden="true">→</span>}
 </a>

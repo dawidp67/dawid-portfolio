@@ -1,44 +1,30 @@
 ---
-// Bottom of every page, in the brand red: name, address, phone, email, hours, links, copyright, and the
-// demo notice that every demo page must show (standard section 15).
-// Last changed: 2026-12-04
-import { site, copy, routes, hoursText, telHref, street, cityLine, type Lang } from "../lib/site";
+// Bottom of every page: a solid red block with the name in sign lettering, address, phone, email, the hours in
+// one line (the full week is already on the page), links, copyright, and the demo notice every demo page
+// must show (standard section 15). Last changed: 2026-12-05
+import { site, copy, routes, hoursSummary, telHref, street, cityLine, type Lang } from "../lib/site";
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = copy[lang];
 const year = new Date().getFullYear();
-const week = [...site.hours.slice(0)];
 ---
 
-<footer class="tone-red overlap">
-  <div class="shell grid gap-12 pb-10 pt-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr_0.8fr] lg:gap-10 md:pt-24">
-    <div>
-      <p class="display text-[2.4rem] font-semibold leading-none tracking-[-0.02em] md:text-5xl">Kowalczyk's</p>
-      <p class="eyebrow mt-3 text-on-red-muted">{t.wordmarkSub} · {lang === "pl" ? "od" : "since"} {site.since}</p>
-      <a href={site.orderUrl} class="btn btn-primary mt-8"><span class="lbl" data-label={t.nav.order}><span>{t.nav.order}</span></span><span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <div class="space-y-2">
-      <p class="eyebrow mb-4 text-on-red-muted">{t.footer.findUs}</p>
-      <p><a href={site.mapsUrl} class="link">{street}<br />{cityLine}</a></p>
-      <p><a href={telHref(site.phone)} class="link">{site.phone}</a></p>
-      <p><a href={`mailto:${site.email}`} class="link">{site.email}</a></p>
-    </div>
-    <div>
-      <p class="eyebrow mb-4 text-on-red-muted">{t.footer.hours}</p>
-      <dl class="space-y-1 text-[0.9375rem]">
-        {week.map((d) => (
-          <div class="flex justify-between gap-4">
-            <dt>{t.days[d.day]}</dt>
-            <dd class={d.open ? "" : "text-on-red-muted"}>{hoursText(d, lang)}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-    <div>
-      <p class="eyebrow mb-4 text-on-red-muted">{t.footer.more}</p>
-      <ul class="space-y-2">
+<footer class="tone-red border-t-[3px] border-ink">
+  <div class="shell pb-8 pt-12 md:pt-16">
+    <p class="sign text-[clamp(2.6rem,1.6rem+4vw,4.5rem)] leading-[0.85]" aria-hidden="true">Kowalczyk's</p>
+    <div class="mt-10 grid gap-8 border-t-2 border-on-red pt-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
+      <div>
+        <p class="label mb-2">{t.footer.findUs}</p>
+        <p><a href={site.mapsUrl} class="link">{street}, {cityLine}</a></p>
+        <p class="mt-1"><a href={telHref(site.phone)} class="link">{site.phone}</a> · <a href={`mailto:${site.email}`} class="link">{site.email}</a></p>
+      </div>
+      <div>
+        <p class="label mb-2">{t.footer.hours}</p>
+        <p>{hoursSummary(lang)}</p>
+      </div>
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 self-start lg:flex-col">
         <li><a href={routes.menu[lang]} class="link">{t.nav.menu}</a></li>
         <li><a href={routes.contact[lang]} class="link">{t.nav.contact}</a></li>
         {site.social.instagram && <li><a href={site.social.instagram} class="link">Instagram</a></li>}
@@ -46,15 +32,16 @@ const week = [...site.hours.slice(0)];
         {site.reviewUrl && <li><a href={site.reviewUrl} class="link">{t.footer.review}</a></li>}
         <li><a href={routes.privacy[lang]} class="link">{t.form.privacy}</a></li>
       </ul>
+      <a href={site.orderUrl} class="btn btn-primary self-start">{t.nav.order}<span class="arrow" aria-hidden="true">→</span></a>
     </div>
-  </div>
-  <div class="shell flex flex-col gap-3 border-t border-line py-6 text-sm text-on-red-muted md:flex-row md:items-center md:justify-between">
-    <p>© {year} {site.name}</p>
-    {site.demo && (
-      <p class="font-semibold text-on-red">
-        <span lang="en">{copy.en.footer.demo}</span>
-        {lang === "pl" && <span class="block font-normal text-on-red-muted">{t.footer.demo}</span>}
-      </p>
-    )}
+    <div class="mt-10 flex flex-col gap-2 border-t-2 border-on-red pt-5 text-[1rem] md:flex-row md:justify-between">
+      <p>© {year} {site.name}</p>
+      {site.demo && (
+        <p class="font-bold">
+          <span lang="en">{copy.en.footer.demo}</span>
+          {lang === "pl" && <span class="block font-normal">{t.footer.demo}</span>}
+        </p>
+      )}
+    </div>
   </div>
 </footer>

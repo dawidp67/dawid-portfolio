@@ -1,6 +1,6 @@
 ---
 // Not-found page, in the site's style and in both languages (one 404 serves every path). Cloudflare serves
-// 404.html for unknown paths. Last changed: 2026-12-04
+// 404.html for unknown paths. Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
 import Rise from "../components/Rise.astro";
 import Btn from "../components/Btn.astro";
@@ -10,20 +10,20 @@ const pl = copy.pl.notFound;
 ---
 
 <Base lang="en" title={en.title} noindex>
-  <section class="tone-cream pb-32">
-    <div class="shell pt-14 md:pt-24">
-      <p class="eyebrow text-red">404</p>
-      <Rise as="h1" text={en.heading} class="mt-5 max-w-4xl text-hero font-semibold" />
+  <section class="tone-cream">
+    <div class="shell pb-20 pt-10 md:pt-16">
+      <p class="sign text-giant font-black text-red" aria-hidden="true">404</p>
+      <Rise text={en.heading} class="mt-6 max-w-4xl border-t-[3px] border-ink pt-5 text-hero" />
       <p class="mt-6 max-w-xl text-lead text-muted">{en.body}</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <Btn href={routes.home.en} label={en.home} arrow />
         <Btn href={site.orderUrl} label={copy.en.nav.order} variant="ghost" />
         <Btn href={telHref(site.phone)} label={`${copy.en.nav.call} ${site.phone}`} variant="ghost" />
       </div>
-      <div lang="pl" class="mt-16 max-w-xl border-t border-line pt-8">
-        <p class="display text-3xl font-semibold tracking-tight">{pl.heading.replace(/\*/g, "")}</p>
+      <div lang="pl" class="mt-14 max-w-xl border-t-2 border-ink pt-6">
+        <p class="sign text-[2.4rem] leading-none">{pl.heading}</p>
         <p class="mt-3 text-muted">{pl.body}</p>
-        <a href={routes.home.pl} hreflang="pl" class="more mt-3"><span>{pl.home}</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href={routes.home.pl} hreflang="pl" class="more mt-4"><span>{pl.home}</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

@@ -1,18 +1,18 @@
 ---
-// Home page, used by / (English) and /pl (Polish). Photo-led and mostly light: the hero under the awning
-// with Order online as the main action and Call second, then Fat Tuesday pre-orders (in the brand red),
-// favourites from the counter, the Kraków story, a look inside, and hours and location.
-// Last changed: 2026-12-04
+// Home page, used by / (English) and /pl (Polish). Printed and made by hand: a red menu board with three
+// things and their prices set huge, the plain line of what the bakery is, Order online first and Call
+// second, address and hours like a receipt. Then each section is built differently: Fat Tuesday with
+// the date set huge, the price list as a receipt beside two photos, KRAKÓW set huge over the story,
+// one photo edge to edge, and the hours as the sign on the shop door.
+// Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
-import Rise from "../components/Rise.astro";
-import Accent from "../components/Accent.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
 import More from "../components/More.astro";
 import PriceText from "../components/PriceText.astro";
 import {
-  site, copy, routes, fill, time, hoursText, hoursSummary, pickupText, priceText, menuItem,
-  telHref, street, cityLine, dayDate, type Lang,
+  site, copy, routes, fill, time, money, hoursText, hoursSummary, pickupText, shortDate, dayDate,
+  menuItem, telHref, street, cityLine, type Lang,
 } from "../lib/site";
 
 interface Props {
@@ -22,148 +22,150 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const h = t.home;
 const ft = site.fatTuesday;
-const fatDate = dayDate(ft.date, lang);
 const paczki = menuItem("paczki");
+const board = ["paczki", "babka", "rye"] as const;
 ---
 
 <Base lang={lang} page="home" title={fill(h.title, { name: site.name })} description={h.description}>
-  <!-- Hero -->
-  <section class="tone-cream pb-28 md:pb-36" aria-labelledby="hero-title">
-    <div class="shell grid gap-12 pt-9 md:pt-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-14">
-      <div>
-        <p class="eyebrow text-red">{fill(h.eyebrow, { city: site.address.city, since: site.since })}</p>
-        <Rise as="h1" id="hero-title" text={h.heading} class="mt-5 text-hero font-semibold" />
-        <div class="mt-9 flex flex-wrap gap-3">
+  <!-- Hero: the menu board (left on wide screens) and what the bakery is, how to order, where and when -->
+  <section class="tone-cream border-b-[3px] border-ink">
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div class="tone-red order-2 px-[clamp(1rem,4vw,2.5rem)] py-8 lg:order-1 lg:py-12">
+        <p class="label">{h.boardTop}<br />{fill(h.boardSub, { since: site.since })}</p>
+        <ul class="board mt-5" aria-label={t.nav.menu}>
+          {board.map((id, i) => (
+            <li class={`flex items-baseline gap-3 pb-1 pt-2 ${i < board.length - 1 ? "border-b-[3px] border-on-red" : ""}`}>
+              <span class="sign board-word font-black">{h.board[id]}</span>
+              <span class="flex-1"></span>
+              <span class="sign text-[clamp(1.6rem,1rem+2vw,2.4rem)] font-bold">{money(menuItem(id).price as number, lang)}</span>
+            </li>
+          ))}
+        </ul>
+        <More href={routes.menu[lang]} label={h.boardLink} class="mt-6" />
+      </div>
+
+      <div class="order-1 flex flex-col gap-6 px-[clamp(1rem,4vw,2.5rem)] py-7 lg:order-2 lg:py-12">
+        <h1 class="hero-line">{h.heading}</h1>
+        <div class="flex flex-wrap gap-2.5">
           <Btn href={site.orderUrl} label={t.nav.order} arrow />
           <Btn href={telHref(site.phone)} label={fill(h.callCta, { phone: site.phone })} variant="ghost" />
         </div>
-        <dl class="mt-9 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 text-[0.9375rem]">
-          <div>
-            <dt class="eyebrow text-muted">{t.home.visit.eyebrow}</dt>
-            <dd class="mt-1.5"><a href={site.mapsUrl} class="link">{street}, {site.address.city}</a></dd>
+        <dl class="border-t-2 border-ink">
+          <div class="flex flex-wrap justify-between gap-x-4 border-b border-dashed border-ink py-2.5">
+            <dt class="label">{h.visit.eyebrow}</dt>
+            <dd><a href={site.mapsUrl} class="link">{street}, {site.address.city}</a></dd>
           </div>
-          <div>
-            <dt class="eyebrow text-muted">{h.openLabel}</dt>
-            <dd class="mt-1.5">{hoursSummary(lang)}</dd>
+          <div class="flex flex-wrap justify-between gap-x-4 border-b border-dashed border-ink py-2.5">
+            <dt class="label">{h.openLabel}</dt>
+            <dd>{hoursSummary(lang)}</dd>
           </div>
         </dl>
-        <p class="mt-8 max-w-xl text-lead text-muted">{h.intro}</p>
-      </div>
-
-      <div class="grid grid-cols-[1.45fr_1fr] grid-rows-2 gap-3 sm:gap-4">
-        <Photo id="paczkiTrays" lang={lang} ratio="5/7" eager class="row-span-2 h-full" sizes="(min-width: 1024px) 34vw, 58vw" />
-        <Photo id="awning" lang={lang} ratio="1/1" eager class="h-full" sizes="(min-width: 1024px) 22vw, 38vw" />
-        <Photo id="breadShelf" lang={lang} ratio="1/1" eager class="h-full" sizes="(min-width: 1024px) 22vw, 38vw" />
+        <p class="max-w-xl text-lead text-muted">{h.intro}</p>
+        <Photo id="paczkiTrays" lang={lang} ratio="3/2" eager class="hidden lg:block" sizes="50vw" />
       </div>
     </div>
   </section>
 
-  <!-- Fat Tuesday pre-orders -->
+  <!-- Fat Tuesday: the date set huge -->
   {ft.show && (
-    <section class="tone-red overlap" aria-labelledby="fat-title">
-      <div class="shell section-pad grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-20">
+    <section class="tone-cream border-b-[3px] border-ink" aria-labelledby="fat-title">
+      <div class="shell section-pad grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p class="eyebrow">{fill(h.fat.eyebrow, { date: fatDate })}</p>
-          <Rise id="fat-title" text={h.fat.heading} scroll class="mt-5 text-section font-semibold" />
-          <p class="mt-6 max-w-lg text-lead">{fill(h.fat.body, { time: time(ft.open, lang) })}</p>
-          <div class="mt-8 border-y border-line py-6">
-            <p class="eyebrow text-on-red-muted">{t.flavorsLabel}</p>
-            <ul class="mt-3 flex flex-wrap gap-2">
-              {paczki.flavors?.map((f) => (
-                <li class="rounded-full border border-line px-3.5 py-1.5 text-[0.9375rem]">{t.flavors[f as keyof typeof t.flavors]}</li>
-              ))}
-            </ul>
-            <p class="display mt-6 text-[1.75rem] font-medium leading-tight tracking-tight"><PriceText id="paczki" lang={lang} /></p>
-          </div>
-          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p class="sign text-giant font-black text-red" aria-hidden="true">{shortDate(ft.date, lang)}</p>
+          <h2 id="fat-title" class="mt-5 border-t-[3px] border-ink pt-4 text-section">{h.fat.heading}</h2>
+          <p class="mt-5 max-w-xl text-lead">{fill(h.fat.body, { time: time(ft.open, lang) })}</p>
+          <p class="mt-5 max-w-xl border-y-2 border-ink py-3">
+            <span class="label text-red">{t.flavorsLabel}:</span>
+            {" "}{paczki.flavors?.map((f) => t.flavors[f as keyof typeof t.flavors]).join(" / ")}
+            <br /><span class="sign text-[1.6rem] font-bold"><PriceText id="paczki" lang={lang} /></span>
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Btn href={site.orderUrl} label={h.fat.cta} arrow />
-            <a href={telHref(site.phone)} class="link inline-flex min-h-11 items-center font-semibold">{fill(h.fat.call, { phone: site.phone })}</a>
+            <a href={telHref(site.phone)} class="link inline-flex min-h-11 items-center">{fill(h.fat.call, { phone: site.phone })}</a>
           </div>
+          <p class="mt-4 text-muted">{fill(h.fat.eyebrow, { date: dayDate(ft.date, lang) })}</p>
         </div>
-        <div data-fade class="grid grid-cols-[1fr_0.62fr] items-end gap-3 sm:gap-4">
-          <Photo id="paczkiBox" lang={lang} ratio="4/5" sizes="(min-width: 1024px) 28vw, 58vw" />
-          <Photo id="paczkiCut" lang={lang} ratio="3/4" sizes="(min-width: 1024px) 17vw, 36vw" />
-        </div>
+        <Photo id="paczkiBox" lang={lang} ratio="4/5" class="lg:mt-24" sizes="(min-width: 1024px) 40vw, 100vw" />
       </div>
     </section>
   )}
 
-  <!-- The counter, set like the printed price card by the till -->
-  <section class="tone-cream overlap" aria-labelledby="fav-title">
-    <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
-      <div class="grid grid-cols-[1fr_0.7fr] items-start gap-3 sm:gap-4">
-        <Photo id="babka" lang={lang} ratio="4/5" sizes="(min-width: 1024px) 27vw, 56vw" />
-        <Photo id="chrusciki" lang={lang} ratio="3/4" class="mt-16 sm:mt-24" sizes="(min-width: 1024px) 19vw, 40vw" />
+  <!-- The price list, set like a receipt, beside two photos -->
+  <section class="tone-cream border-b-[3px] border-ink" aria-labelledby="fav-title">
+    <div class="shell section-pad grid gap-10 md:grid-cols-12 md:items-start md:gap-8">
+      <div class="grid grid-cols-[1fr_0.75fr] items-start gap-3 md:col-span-7 md:gap-4">
+        <Photo id="babka" lang={lang} ratio="4/5" sizes="(min-width: 768px) 32vw, 56vw" />
+        <Photo id="chrusciki" lang={lang} ratio="3/4" class="mt-20" sizes="(min-width: 768px) 24vw, 42vw" />
       </div>
-      <div class="price-card">
-        <h2 id="fav-title" class="text-[2.25rem] font-semibold leading-none tracking-[-0.02em] md:text-5xl">{h.favorites.heading}</h2>
-        <p class="mt-3 text-muted">{h.favorites.sub}</p>
-        <ul class="mt-7 space-y-3.5">
+      <div class="border-2 border-ink bg-paper px-5 py-6 sm:px-7 md:col-span-5">
+        <p class="label text-center">{site.name}</p>
+        <p class="text-center text-[1rem] text-muted">{street}, {site.address.city}</p>
+        <h2 id="fav-title" class="mt-4 border-y-2 border-dashed border-ink py-2 text-center text-[2.4rem] leading-none">{h.favorites.heading}</h2>
+        <ul class="mt-4 space-y-2">
           {site.menu.map((item) => (
-            <li class="flex flex-wrap items-baseline gap-x-3">
-              <span class="display text-[1.3rem] font-medium tracking-tight md:text-2xl">{t.items[item.id as keyof typeof t.items]}</span>
+            <li class="flex flex-wrap items-baseline gap-x-2">
+              <span class="font-bold">{t.items[item.id as keyof typeof t.items]}</span>
               <span class="leader" aria-hidden="true"></span>
-              <span class="font-semibold text-red"><PriceText id={item.id} lang={lang} /></span>
+              <span><PriceText id={item.id} lang={lang} /></span>
             </li>
           ))}
         </ul>
-        <div class="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-4 text-sm text-muted">
-          <span>{t.menu.note}</span>
-          <More href={routes.menu[lang]} label={h.favorites.link} />
-        </div>
+        <p class="mt-5 border-t-2 border-dashed border-ink pt-3 text-center text-[1.0625rem]">{h.favorites.sub}</p>
+        <p class="text-center text-[1rem] text-muted">{t.menu.note}</p>
+        <div class="mt-4 text-center"><More href={routes.menu[lang]} label={h.favorites.link} /></div>
       </div>
     </div>
   </section>
 
-  <!-- Story -->
-  <section class="tone-paper overlap" aria-labelledby="story-title">
-    <div class="shell section-pad grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
-      <Photo id="front" lang={lang} ratio="4/5" class="order-last lg:order-none" sizes="(min-width: 1024px) 44vw, 100vw" />
-      <div>
-        <h2 id="story-title" class="eyebrow text-red" style="font-family: var(--font-sans)">{h.story.eyebrow}</h2>
-        <p class="display mt-6 text-statement font-medium"><Accent text={h.story.statement} /></p>
-        <More href={routes.about[lang]} label={h.story.link} class="mt-8" />
+  <!-- Story: one huge word -->
+  <section class="tone-paper overflow-hidden border-b-[3px] border-ink" aria-labelledby="story-title">
+    <div class="shell section-pad">
+      <h2 id="story-title" class="sr-only">{h.story.eyebrow}</h2>
+      <p class="sign text-[clamp(5.5rem,1rem+20vw,19rem)] font-black leading-[0.8] text-red" aria-hidden="true">{h.story.big}</p>
+      <div class="mt-8 grid gap-8 border-t-[3px] border-ink pt-8 md:grid-cols-12">
+        <p class="text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-snug md:col-span-7">{h.story.statement}</p>
+        <div class="md:col-span-4 md:col-start-9">
+          <p class="label">{h.story.eyebrow}</p>
+          <More href={routes.about[lang]} label={h.story.link} class="mt-3" />
+        </div>
       </div>
     </div>
   </section>
 
   <!-- A look inside: one photo, edge to edge -->
-  <section class="tone-cream overlap overflow-hidden pt-10 md:pt-14" aria-label={h.gallery.label}>
+  <section class="tone-cream border-b-[3px] border-ink" aria-label={h.gallery.label}>
     <a href={routes.gallery[lang]} class="group block">
-      <Photo id="counter" lang={lang} ratio="21/9" class="full-bleed hidden md:block" sizes="100vw" />
-      <Photo id="counter" lang={lang} ratio="4/3" class="full-bleed md:hidden" sizes="100vw" />
-      <span class="shell mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-24 md:pb-28">
+      <Photo id="counter" lang={lang} ratio="21/9" bleed class="hidden border-t-0 md:block" sizes="100vw" />
+      <Photo id="counter" lang={lang} ratio="4/3" bleed class="border-t-0 md:hidden" sizes="100vw" />
+      <span class="shell flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5">
         <span class="text-muted">{site.photos.counter.alt[lang]}</span>
-        <span class="more"><span>{h.gallery.link}</span><span class="arrow" aria-hidden="true">→</span></span>
+        <span class="more group-hover:text-red"><span>{h.gallery.link}</span><span class="arrow" aria-hidden="true">→</span></span>
       </span>
     </a>
   </section>
 
-  <!-- Visit: a split block, the hours set like the sign on the shop door -->
-  <section class="tone-paper overlap pb-12" aria-labelledby="visit-title">
-    <div class="shell section-pad grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
+  <!-- Visit: the address set large, the hours like the sign on the shop door -->
+  <section class="tone-cream" aria-labelledby="visit-title">
+    <div class="shell section-pad grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-20">
       <div>
-        <h2 id="visit-title" class="text-section font-semibold"><Accent text={h.visit.heading} /></h2>
-        <p class="display mt-8 text-[1.625rem] font-medium leading-snug tracking-tight md:text-3xl">
-          {street}<br />{cityLine}
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <h2 id="visit-title" class="text-[clamp(2.4rem,1.5rem+3vw,4rem)] leading-[0.92]">{street}<br />{cityLine}</h2>
+        <div class="mt-8 flex flex-wrap gap-2.5">
           <Btn href={site.mapsUrl} label={h.visit.directions} arrow />
           <Btn href={telHref(site.phone)} label={site.phone} variant="ghost" />
         </div>
-        <p class="mt-8 max-w-md text-muted">{fill(h.pickup, { pickup: pickupText(lang) })}</p>
+        <p class="mt-6 max-w-md text-muted">{fill(h.pickup, { pickup: pickupText(lang) })}</p>
       </div>
-      <div class="door-sign">
-        <h3 class="text-center text-[1.75rem] font-semibold tracking-tight">{h.visit.hoursHeading}</h3>
-        <dl class="mt-5">
+      <div class="border-[3px] border-ink bg-paper p-5 sm:p-7">
+        <h3 class="border-b-[3px] border-ink pb-2 text-center text-[2.4rem] leading-none">{h.visit.hoursHeading}</h3>
+        <dl class="mt-2">
           {site.hours.map((d) => (
-            <div class="flex justify-between gap-6 border-b border-dashed border-line py-2.5 last:border-0">
-              <dt class="font-medium">{t.days[d.day]}</dt>
+            <div class="flex justify-between gap-6 border-b border-dashed border-ink py-2 last:border-0">
+              <dt class="font-bold">{t.days[d.day]}</dt>
               <dd class={d.open ? "" : "text-muted"}>{hoursText(d, lang)}</dd>
             </div>
           ))}
         </dl>
-        {ft.show && <p class="mt-4 rounded-lg bg-red px-3 py-2 text-center text-sm font-semibold text-on-red">{fill(h.visit.fatNote, { date: fatDate, time: time(ft.open, lang) })}</p>}
+        {ft.show && <p class="tone-red mt-3 px-3 py-2 text-center font-bold">{fill(h.visit.fatNote, { date: dayDate(ft.date, lang), time: time(ft.open, lang) })}</p>}
       </div>
     </div>
   </section>

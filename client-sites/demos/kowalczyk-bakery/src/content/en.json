@@ -1,5 +1,5 @@
 {
-  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. Words in *stars* are set in the red italic accent. {name} placeholders are filled from site.json. Last changed: 2026-12-04",
+  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
   "lang": "en",
   "locale": "en_US",
   "langName": "English",
@@ -75,15 +75,14 @@
   "home": {
     "title": "{name} · Polish bakery in Des Plaines, IL",
     "description": "Paczki, babka, chrusciki and rye bread, baked fresh every morning in Des Plaines since 2012. Order online for pickup, Tuesday to Saturday.",
-    "eyebrow": "Polish bakery · {city} · since {since}",
-    "heading": "Paczki, babka and rye, baked *fresh* every morning.",
-    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4 AM.",
+    "heading": "Paczki, babka and rye, baked fresh every morning.",
+    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4 AM.",
     "callCta": "Call {phone}",
     "openLabel": "Open",
     "pickup": "Online orders are for pickup, {pickup}.",
     "fat": {
       "eyebrow": "Fat Tuesday · {date}",
-      "heading": "Pre-order your *paczki*.",
+      "heading": "Pre-order your paczki.",
       "body": "On Fat Tuesday we open early, at {time}. Order online ahead of the day, then pick them up at the counter.",
       "cta": "Pre-order online",
       "call": "Or call {phone}"
@@ -95,8 +94,9 @@
     },
     "story": {
       "eyebrow": "Since 2012",
-      "statement": "Teresa's parents opened a bakery in Kraków. She learned there, and brought the *same recipes* to Des Plaines.",
-      "link": "Read our story"
+      "statement": "Teresa's parents opened a bakery in Kraków. She learned there, and brought the same recipes to Des Plaines.",
+      "link": "Read our story",
+      "big": "Kraków"
     },
     "gallery": {
       "label": "A look inside",
@@ -104,28 +104,37 @@
     },
     "visit": {
       "eyebrow": "Visit",
-      "heading": "Find us in *Des Plaines*.",
+      "heading": "Find us in Des Plaines.",
       "directions": "Get directions",
       "hoursHeading": "Hours",
       "fatNote": "Fat Tuesday, {date}: open from {time}."
-    }
+    },
+    "boardTop": "Polish bakery",
+    "boardSub": "Des Plaines · since {since}",
+    "board": {
+      "paczki": "Paczki",
+      "babka": "Babka",
+      "rye": "Rye"
+    },
+    "boardLink": "Full menu"
   },
   "about": {
     "title": "Our story",
     "description": "How Kowalczyk's Corner Bakery began: Teresa learned to bake in her parents' bakery in Kraków, and opened in Des Plaines in 2012 with the same recipes.",
     "eyebrow": "Our story · since {since}",
-    "heading": "From *Kraków* to Des Plaines.",
+    "heading": "From Kraków to Des Plaines.",
     "p1": "Teresa's parents opened a bakery in Kraków. That's where Teresa learned to bake.",
     "p2": "In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes.",
-    "statement": "Everything is made fresh every morning. Teresa starts baking at *4 AM*.",
+    "statement": "Everything is made fresh every morning. Teresa starts baking at 4 AM.",
     "ctaHeading": "Open {hours}.",
-    "ctaBody": "Order online for pickup, or come by the counter."
+    "ctaBody": "Order online for pickup, or come by the counter.",
+    "big": "4 AM"
   },
   "menu": {
     "title": "Menu & prices",
     "description": "The Kowalczyk's Corner Bakery menu with prices: paczki, babka, chrusciki, rye bread, kolaczki and custom party cakes. Des Plaines, IL.",
     "eyebrow": "Menu",
-    "heading": "Menu & *prices*.",
+    "heading": "Menu & prices.",
     "intro": "Everything is baked fresh every morning. Order online for pickup, or give us a call.",
     "pickupLabel": "Pickup times",
     "cakesCta": "Call {phone}",
@@ -135,7 +144,7 @@
     "title": "Gallery",
     "description": "Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more.",
     "eyebrow": "Gallery",
-    "heading": "A look around the *bakery*.",
+    "heading": "A look around the bakery.",
     "intro": "The counter, the bread shelf and the morning's trays.",
     "cta": "Order online for pickup, {pickup}."
   },
@@ -143,7 +152,7 @@
     "title": "Visit & contact",
     "description": "Hours, address and phone for Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Open Tuesday to Saturday, 6 AM to 2 PM.",
     "eyebrow": "Visit & contact",
-    "heading": "Come by, or send us a *message*.",
+    "heading": "Come by, or send us a message.",
     "hoursHeading": "Hours",
     "whereHeading": "Where",
     "callHeading": "Phone",
@@ -167,7 +176,7 @@
     "title": "Privacy",
     "description": "What the Kowalczyk's Corner Bakery website collects and how to have it deleted.",
     "eyebrow": "Privacy",
-    "heading": "What this site *collects*.",
+    "heading": "What this site collects.",
     "updated": "Last updated December 4, 2026.",
     "sections": [
       {
@@ -188,7 +197,7 @@
   },
   "notFound": {
     "title": "Page not found",
-    "heading": "That page isn't *here*.",
+    "heading": "That page isn't here.",
     "body": "It may have moved. The menu, hours and online ordering are one click away.",
     "home": "Back to the home page"
   },

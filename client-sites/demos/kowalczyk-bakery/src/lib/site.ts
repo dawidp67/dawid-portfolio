@@ -1,6 +1,6 @@
 // Typed access to src/content/site.json (facts) and en.json / pl.json (words), plus the helpers every page
 // shares: the route map for the EN | PL switch, hours, prices and dates formatted per language.
-// Last changed: 2026-12-04
+// Last changed: 2026-12-05
 
 import data from "../content/site.json";
 import en from "../content/en.json";
@@ -70,6 +70,20 @@ export function pickupText(lang: Lang): string {
     from: copy[lang].daysGen[p.fromDay],
     to: copy[lang].daysGen[p.toDay],
     time: range(p.open, p.close, lang),
+  });
+}
+
+/** Opening days and hours in words: "Tuesday to Saturday, 6 AM – 2 PM" / "od wtorku do soboty, 6:00–14:00".
+ *  Uses the first and last open day of the week (Monday first) and the first open day's hours. */
+export function openText(lang: Lang): string {
+  const week = [1, 2, 3, 4, 5, 6, 0].map((n) => site.hours.find((d) => d.day === n)!).filter((d) => d.open && d.close);
+  if (!week.length) return "";
+  const first = week[0];
+  const last = week[week.length - 1];
+  return fill(copy[lang].pickupDays, {
+    from: copy[lang].daysGen[first.day],
+    to: copy[lang].daysGen[last.day],
+    time: range(first.open!, first.close!, lang),
   });
 }
 

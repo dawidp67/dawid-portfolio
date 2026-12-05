@@ -1,8 +1,8 @@
 ---
-// Top of every page: the striped awning (signature detail), the wordmark, page links, the EN | PL switch,
-// Call (wider screens) and Order online. Below it, the Fat Tuesday banner while site.json says to show it.
+// Top of every page: the wycinanki strip (signature detail), the wordmark, page links, the EN | PL
+// switch, Call (wide screens) and Order online, then the Fat Tuesday line while site.json says to show it.
 // No JavaScript menu: four short links fit on one row even at 320px.
-// Last changed: 2026-12-04
+// Last changed: 2026-12-05
 import { site, copy, routes, fill, time, shortDate, telHref, type Lang, type PageId } from "../lib/site";
 import Btn from "./Btn.astro";
 interface Props {
@@ -18,31 +18,29 @@ const links: [PageId, string][] = [
   ["contact", t.nav.contact],
 ];
 const ft = site.fatTuesday;
-const announcement = ft.show
-  ? fill(t.announcement, { time: time(ft.open, lang) })
-  : "";
+const announcement = ft.show ? fill(t.announcement, { time: time(ft.open, lang) }) : "";
 const langs: [Lang, string, string][] = [
   ["en", "EN", "English"],
   ["pl", "PL", "Polski"],
 ];
 ---
 
-<div class="awning" aria-hidden="true"></div>
-<header class="tone-cream relative">
-  <div class="shell flex flex-wrap items-center justify-between gap-x-3 pt-4 lg:flex-nowrap lg:gap-x-8 lg:py-6">
-    <a href={routes.home[lang]} aria-label={t.nav.home} class="group -my-1 block py-1 leading-none">
-      <span class="display block text-[1.6rem] font-semibold tracking-[-0.02em] transition-colors group-hover:text-red md:text-[2rem]">Kowalczyk's</span>
-      <span class="eyebrow mt-1.5 block text-[0.625rem] tracking-[0.24em] text-red md:text-[0.6875rem]">{t.wordmarkSub}<span class="hidden sm:inline"> · {site.address.city}</span></span>
+<div class="wycinanki" aria-hidden="true"></div>
+<header class="tone-cream border-b-2 border-ink">
+  <div class="shell flex flex-wrap items-center justify-between gap-x-3 pt-3 lg:flex-nowrap lg:gap-x-10 lg:py-4">
+    <a href={routes.home[lang]} aria-label={t.nav.home} class="group block py-1 leading-none">
+      <span class="sign block text-[1.65rem] leading-[0.85] sm:text-[2rem] transition-colors group-hover:text-red md:text-[2.6rem]">Kowalczyk's</span>
+      <span class="label mt-1 block text-[0.75rem] tracking-[0.3em] text-red">{t.wordmarkSub}<span class="hidden sm:inline"> · {site.address.city}</span></span>
     </a>
 
-    <nav aria-label={t.nav.label} class="order-last -mx-3 mt-3 w-[calc(100%+1.5rem)] border-t border-line lg:order-none lg:mx-0 lg:mt-0 lg:w-auto lg:border-0">
-      <ul class="flex justify-between md:justify-start md:gap-4 lg:gap-2">
+    <nav aria-label={t.nav.label} class="order-last -mx-4 mt-3 w-[calc(100%+2rem)] border-t-2 border-ink sm:-mx-[4vw] sm:w-[calc(100%+8vw)] lg:order-none lg:mx-0 lg:mt-0 lg:w-auto lg:border-0">
+      <ul class="flex justify-between px-1 sm:justify-start sm:gap-4 sm:px-[3vw] lg:gap-2 lg:px-0">
         {links.map(([id, label]) => (
           <li>
             <a
               href={routes[id][lang]}
               aria-current={page === id ? "page" : undefined}
-              class="flex min-h-11 items-center px-3 text-[0.9375rem] font-medium text-muted transition-colors hover:text-red aria-[current=page]:text-red aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              class="sign flex min-h-11 items-center px-3 text-[1.1875rem] font-bold tracking-[0.06em] transition-colors hover:text-red aria-[current=page]:text-red"
               >{label}</a
             >
           </li>
@@ -51,32 +49,32 @@ const langs: [Lang, string, string][] = [
     </nav>
 
     <div class="flex items-center gap-2 lg:ml-auto lg:gap-3">
-      <ul class="flex items-center text-sm font-semibold" aria-label={t.nav.langLabel}>
+      <ul class="sign flex items-center whitespace-nowrap text-[1.0625rem] font-bold tracking-[0.06em]" aria-label={t.nav.langLabel}>
         {langs.map(([code, short, name], i) => (
           <li class="flex items-center">
-            {i > 0 && <span class="text-line" aria-hidden="true">|</span>}
+            {i > 0 && <span class="text-muted" aria-hidden="true">|</span>}
             <a
               href={page ? routes[page][code] : routes.home[code]}
               hreflang={code}
               lang={code}
               aria-current={code === lang ? "true" : undefined}
-              class="flex min-h-11 min-w-9 items-center justify-center rounded-md px-1 text-muted transition-colors hover:text-red aria-[current=true]:text-ink"
+              class="flex min-h-11 min-w-8 items-center justify-center px-1 text-muted transition-colors hover:text-red aria-[current=true]:text-ink aria-[current=true]:underline aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4"
               >{short}<span class="sr-only"> {name}</span></a
             >
           </li>
         ))}
       </ul>
-      <a href={telHref(site.phone)} class="btn btn-ghost btn-sm hidden lg:inline-flex">{t.nav.call} {site.phone}</a>
+      <a href={telHref(site.phone)} class="btn btn-ghost btn-sm hidden xl:inline-flex">{t.nav.call} {site.phone}</a>
       <Btn href={site.orderUrl} label={t.nav.orderShort} small class="hidden min-[360px]:inline-flex sm:hidden" />
       <Btn href={site.orderUrl} label={t.nav.order} small class="hidden sm:inline-flex" />
     </div>
   </div>
 </header>
 {announcement && (
-  <a href={site.orderUrl} class="group block border-y border-line bg-paper transition-colors hover:bg-[#fffaf3]">
-    <span class="shell flex items-center gap-3 py-2.5 text-[0.9375rem] leading-snug md:justify-center">
-      <span class="eyebrow shrink-0 rounded-md bg-red px-2 py-1 text-[0.625rem] text-on-red">{shortDate(ft.date, lang)}</span>
-      <span class="font-medium">{announcement}<span class="ml-1.5 inline-block text-red transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+  <a href={site.orderUrl} class="group block border-b-2 border-ink bg-cream transition-colors hover:bg-paper">
+    <span class="shell flex items-baseline gap-3 py-2.5 text-[1.0625rem] leading-snug">
+      <span class="sign shrink-0 text-[1.1875rem] tracking-[0.06em] text-red">{shortDate(ft.date, lang)}</span>
+      <span>{announcement}<span class="ml-1.5 inline-block text-red transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
     </span>
   </a>
 )}

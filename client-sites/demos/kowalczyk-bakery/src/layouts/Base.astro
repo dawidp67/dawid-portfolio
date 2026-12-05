@@ -2,15 +2,15 @@
 // Page shell: fonts, <head> (title, description, canonical, hreflang alternates, link preview), skip link,
 // header and footer, in the page's language. Every page passes its language and own title and description.
 // Demo sites (site.demo) get noindex and no structured data (standard section 15).
-// Last changed: 2026-12-04
-import "@fontsource-variable/fraunces/soft.css";
-import "@fontsource-variable/fraunces/wght-italic.css";
-import "@fontsource-variable/figtree/wght.css";
+// Last changed: 2026-12-05
+import "@fontsource-variable/big-shoulders/wght.css";
+import "@fontsource-variable/alegreya/wght.css";
 import "../styles/global.css";
 // The first screen's fonts, preloaded so headings don't rewrap when they arrive (layout shift).
-import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2?url";
-import frauncesLatinExt from "@fontsource-variable/fraunces/files/fraunces-latin-ext-soft-normal.woff2?url";
-import figtreeLatin from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import signLatin from "@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2?url";
+import signLatinExt from "@fontsource-variable/big-shoulders/files/big-shoulders-latin-ext-wght-normal.woff2?url";
+import textLatin from "@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2?url";
+import textLatinExt from "@fontsource-variable/alegreya/files/alegreya-latin-ext-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { site, copy, routes, jsonLd, type Lang, type PageId } from "../lib/site";
@@ -34,7 +34,7 @@ const alternates = page ? (Object.entries(routes[page]) as [Lang, string][]) : [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {[frauncesLatin, figtreeLatin, ...(lang === "pl" ? [frauncesLatinExt] : [])].map((href) => (
+    {[signLatin, textLatin, ...(lang === "pl" ? [signLatinExt, textLatinExt] : [])].map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
     <title>{fullTitle}</title>
@@ -61,7 +61,7 @@ const alternates = page ? (Object.entries(routes[page]) as [Lang, string][]) : [
   <body class="min-h-dvh antialiased">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-5 focus:py-3 focus:text-cream"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-5 focus:py-3 focus:text-cream"
       >{copy[lang].skip}</a
     >
     <Header lang={lang} page={page} />

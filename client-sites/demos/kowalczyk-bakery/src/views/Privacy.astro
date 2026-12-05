@@ -1,7 +1,7 @@
 ---
 // Privacy page (standard section 8), used by /privacy and /pl/prywatnosc. Plain language; the words are in
 // en.json / pl.json. Dawid confirms the wording with the owner. Update it if the site adds analytics.
-// Last changed: 2026-12-04
+// Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
 import Rise from "../components/Rise.astro";
 import { site, copy, fill, type Lang } from "../lib/site";
@@ -14,24 +14,23 @@ const [before, after] = p.questions.split("{email}");
 ---
 
 <Base lang={lang} page="privacy" title={p.title} description={p.description}>
-  <section class="tone-cream pb-24 md:pb-28">
-    <div class="shell pt-10 md:pt-16">
-      <p class="eyebrow text-red">{p.eyebrow}</p>
-      <Rise as="h1" text={p.heading} class="mt-5 text-section font-semibold" />
-      <p class="mt-6 text-muted">{p.updated}</p>
+  <section class="tone-cream border-b-[3px] border-ink">
+    <div class="shell pb-10 pt-10 md:pt-16">
+      <Rise text={p.heading} class="text-hero" />
+      <p class="mt-5 text-muted">{p.updated}</p>
     </div>
   </section>
-  <section class="tone-paper overlap pb-12">
+  <section class="tone-paper">
     <div class="shell section-pad">
       <div class="max-w-3xl">
         {p.sections.map((s) => (
-          <div class="grid gap-3 border-b border-line py-8 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-10">
-            <h2 class="eyebrow pt-1.5 text-muted" style="font-family: var(--font-sans)">{s.h}</h2>
+          <div class="grid gap-3 border-b-2 border-ink py-8 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-10">
+            <h2 class="pt-1 text-[1.75rem] leading-none">{s.h}</h2>
             <p class="text-lg leading-relaxed">{s.p}</p>
           </div>
         ))}
         <div class="grid gap-3 py-8 sm:grid-cols-[13rem_1fr] sm:gap-10">
-          <h2 class="eyebrow pt-1.5 text-muted" style="font-family: var(--font-sans)">{p.questionsHeading}</h2>
+          <h2 class="pt-1 text-[1.75rem] leading-none">{p.questionsHeading}</h2>
           <p class="text-lg leading-relaxed">
             {before}<a href={`mailto:${site.email}`} class="link">{site.email}</a>{after}
           </p>

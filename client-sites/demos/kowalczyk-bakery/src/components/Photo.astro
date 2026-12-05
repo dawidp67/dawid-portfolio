@@ -1,8 +1,9 @@
 ---
-// One photo from site.json, by id. While its src is still TODO, shows a ruled block naming the exact shot
-// needed and its crop, in the page's language. Real photos: resized WebP in public/images/, location data
-// stripped (standard section 6), width and height from site.json.
-// Last changed: 2026-12-04
+// One photo from site.json, by id, in a thin ink frame with square corners. While its src is still TODO,
+// shows a plain block naming the exact shot needed and its crop, in the page's language. Real photos:
+// resized WebP in public/images/, location data stripped (standard section 6), width and height from
+// site.json. `bleed` drops the side frame for photos that run edge to edge.
+// Last changed: 2026-12-05
 import { site, copy, type Lang, type PhotoId } from "../lib/site";
 interface Props {
   id: PhotoId;
@@ -11,20 +12,22 @@ interface Props {
   ratio: string;
   class?: string;
   eager?: boolean;
+  bleed?: boolean;
   sizes?: string;
 }
-const { id, lang, ratio, class: className = "", eager = false, sizes = "100vw" } = Astro.props;
+const { id, lang, ratio, class: className = "", eager = false, bleed = false, sizes = "100vw" } = Astro.props;
 const photo = site.photos[id];
 const alt = photo.alt[lang];
 const missing = photo.src.startsWith("TODO");
 const [rw, rh] = ratio.split("/").map(Number);
-const ratioLabel = `${rw}:${rh} ${rw > rh ? (lang === "pl" ? "poziome" : "landscape") : rw < rh ? (lang === "pl" ? "pionowe" : "portrait") : lang === "pl" ? "kwadrat" : "square"}`;
+const shape =
+  rw > rh ? (lang === "pl" ? "poziome" : "landscape") : rw < rh ? (lang === "pl" ? "pionowe" : "portrait") : lang === "pl" ? "kwadrat" : "square";
 ---
 
-<div class={`photo ${className}`} style={`aspect-ratio:${ratio}`}>
+<div class={`photo ${bleed ? "bleed" : ""} ${className}`} style={`aspect-ratio:${ratio}`}>
   {missing ? (
     <div class="photo-todo h-full w-full" role="img" aria-label={alt}>
-      <b>{copy[lang].photoNeeded} · {ratioLabel}</b>
+      <b>{copy[lang].photoNeeded} · {rw}:{rh} {shape}</b>
       <span>{alt}</span>
     </div>
   ) : (

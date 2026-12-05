@@ -1,8 +1,8 @@
 ---
-// Visit & contact page, used by /contact and /pl/kontakt: address with directions, phone, email, hours
-// (with Fat Tuesday's early opening), online ordering pickup times, and the contact form.
-// No embedded map: Google Maps tracks on load (standard section 8), so the address links to directions.
-// Last changed: 2026-12-04
+// Visit & contact page, used by /contact and /pl/kontakt: the address set large with directions, phone
+// and email in ruled rows, the hours like the sign on the shop door (with Fat Tuesday's early opening),
+// online ordering on a red block, and the contact form. No embedded map: Google Maps tracks on load
+// (standard section 8), so the address links to directions. Last changed: 2026-12-05
 import Base from "../layouts/Base.astro";
 import Rise from "../components/Rise.astro";
 import Btn from "../components/Btn.astro";
@@ -19,61 +19,60 @@ const [introBefore, introAfter] = c.formIntro.split("{phone}");
 ---
 
 <Base lang={lang} page="contact" title={c.title} description={c.description}>
-  <section class="tone-cream pb-28 md:pb-36">
-    <div class="shell pt-10 md:pt-16">
-      <p class="eyebrow text-red">{c.eyebrow}</p>
-      <Rise as="h1" text={c.heading} class="mt-5 max-w-4xl text-hero font-semibold" />
-      <dl class="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+  <section class="tone-cream border-b-[3px] border-ink">
+    <div class="shell pb-12 pt-10 md:pt-16">
+      <Rise text={c.heading} class="max-w-5xl text-hero" />
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
-          <dt class="eyebrow text-muted">{c.whereHeading}</dt>
-          <dd class="mt-2">
-            <p class="display text-2xl font-medium leading-snug tracking-tight">{street}<br />{cityLine}</p>
-            <Btn href={site.mapsUrl} label={c.directions} arrow small class="mt-4" />
-          </dd>
+          <p class="label text-red">{c.whereHeading}</p>
+          <p class="sign mt-2 text-[clamp(2.2rem,1.5rem+2.4vw,3.5rem)] leading-[0.92]">{street}<br />{cityLine}</p>
+          <Btn href={site.mapsUrl} label={c.directions} arrow class="mt-6" />
         </div>
-        <div>
-          <dt class="eyebrow text-muted">{c.callHeading}</dt>
-          <dd class="mt-2"><a href={telHref(site.phone)} class="display link text-2xl font-medium tracking-tight">{site.phone}</a></dd>
-        </div>
-        <div>
-          <dt class="eyebrow text-muted">{c.emailHeading}</dt>
-          <dd class="mt-2"><a href={`mailto:${site.email}`} class="display link text-2xl font-medium tracking-tight">{site.email}</a></dd>
-        </div>
-      </dl>
+        <dl class="self-end border-t-[3px] border-ink">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-ink py-3">
+            <dt class="label">{c.callHeading}</dt>
+            <dd><a href={telHref(site.phone)} class="link sign text-[1.75rem] font-bold">{site.phone}</a></dd>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-ink py-3">
+            <dt class="label">{c.emailHeading}</dt>
+            <dd><a href={`mailto:${site.email}`} class="link text-lg">{site.email}</a></dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <section class="tone-paper overlap" aria-labelledby="hours-title">
-    <div class="shell section-pad grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-      <div>
-        <h2 id="hours-title" class="text-section font-semibold">{c.hoursHeading}</h2>
-        <dl class="mt-8 border-t border-line text-lg">
+  <section class="tone-paper border-b-[3px] border-ink" aria-labelledby="hours-title">
+    <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div class="border-[3px] border-ink bg-cream p-5 sm:p-7">
+        <h2 id="hours-title" class="border-b-[3px] border-ink pb-2 text-center text-[2.4rem] leading-none">{c.hoursHeading}</h2>
+        <dl class="mt-2 text-lg">
           {site.hours.map((d) => (
-            <div class="flex justify-between gap-6 border-b border-line py-3.5">
-              <dt class="font-medium">{t.days[d.day]}</dt>
+            <div class="flex justify-between gap-6 border-b border-dashed border-ink py-2.5 last:border-0">
+              <dt class="font-bold">{t.days[d.day]}</dt>
               <dd class={d.open ? "" : "text-muted"}>{hoursText(d, lang)}</dd>
             </div>
           ))}
         </dl>
-        {ft.show && <p class="mt-5 font-semibold text-red">{fill(t.home.visit.fatNote, { date: dayDate(ft.date, lang), time: time(ft.open, lang) })}</p>}
+        {ft.show && <p class="tone-red mt-3 px-3 py-2 text-center font-bold">{fill(t.home.visit.fatNote, { date: dayDate(ft.date, lang), time: time(ft.open, lang) })}</p>}
       </div>
-      <div class="self-start rounded-[1.5rem] bg-red p-7 text-on-red tone-red sm:p-9">
-        <h2 class="text-[2rem] font-semibold leading-tight tracking-tight md:text-[2.5rem]">{c.orderHeading}</h2>
-        <p class="mt-3 text-lead">{fill(c.orderBody, { pickup: pickupText(lang) })}</p>
+      <div class="tone-red self-start p-6 sm:p-9">
+        <h2 class="text-section">{c.orderHeading}</h2>
+        <p class="mt-4 text-lead">{fill(c.orderBody, { pickup: pickupText(lang) })}</p>
         <Btn href={site.orderUrl} label={t.nav.order} arrow class="mt-7" />
       </div>
     </div>
   </section>
 
-  <section class="tone-cream overlap pb-12" aria-labelledby="form-title">
-    <div class="shell section-pad grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+  <section class="tone-cream" aria-labelledby="form-title">
+    <div class="shell section-pad grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
-        <h2 id="form-title" class="text-section font-semibold">{c.formHeading}</h2>
-        <p class="mt-6 text-lead text-muted">
+        <h2 id="form-title" class="text-section">{c.formHeading}</h2>
+        <p class="mt-5 text-lead text-muted">
           {introBefore}<a href={telHref(site.phone)} class="link text-ink">{site.phone}</a>{introAfter}
         </p>
       </div>
-      <div class="rounded-[1.5rem] border border-line bg-paper p-6 sm:p-10">
+      <div class="border-t-[3px] border-ink pt-6">
         <ContactForm lang={lang} />
       </div>
     </div>
