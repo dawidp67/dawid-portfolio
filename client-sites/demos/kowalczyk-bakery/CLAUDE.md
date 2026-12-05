@@ -43,9 +43,10 @@ contact detail is invented. Full source of truth: `BRIEF.md` in this folder.
     with `@fontsource-variable`, checked for every Polish letter. Banned for this site: Fraunces,
     Figtree, Playfair, Inter, DM Sans/Serif, Poppins, Montserrat, Lora, Cormorant, Outfit, Plus Jakarta,
     Manrope, Space Grotesk, Instrument Serif, Funnel.
-  - Structure: square corners, flat color, no shadows, no rounded or overlapping sections. Rules,
-    borders and type size do the work. One huge word or number against small text, used sparingly.
-    Rectangle "pop" buttons with a hard offset edge. Labels only where they help.
+  - Structure (round 3, Dawid's call): rounded everything: pill buttons with a pressed-key edge,
+    rounded photos (1.25rem) and cards (1.75rem); sections meet with a scalloped edge in each
+    section's own color; soft tan rules inside sections. One huge word or number against small text,
+    used sparingly. Labels only where they help.
   - Dawid's eight UI picks, rebuilt in the printed style (see REVIEW.md for where each is): image reveal
     menu list, hand-drawn highlighter, scribble link underlines, pop buttons, one spinning seal, one
     receipt-tape marquee, staggered gallery prints, a native `<details>` pre-order FAQ.
@@ -66,7 +67,8 @@ contact detail is invented. Full source of truth: `BRIEF.md` in this folder.
   writes and edits it, Ania checks it before launch. English pages say "Paczki", "Chrusciki",
   "Kolaczki" (the spelling customers know); Polish pages use pączki, chruściki, kołaczki.
 - **Busy dates:** Fat Tuesday, Feb 9, 2027: opens 5 AM, pre-orders online. Site must be live before
-  Feb 1, 2027. After Fat Tuesday, empty `announcement` and set `fatTuesday.show` to false in `site.json`.
+  Feb 1, 2027. Keep it low-key (Dawid's call): only the slim banner on the home page, plus two FAQ
+  answers on the contact page. After Fat Tuesday, set `fatTuesday.show` to false in `site.json`.
 
 ---
 

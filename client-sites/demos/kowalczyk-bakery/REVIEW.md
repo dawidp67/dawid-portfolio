@@ -7,6 +7,45 @@ Branch `demo-kowalczyk-bakery`. Not deployed, so there is no preview link yet: r
 `npm run build && npm run preview` in this folder. Screenshots of every page in both languages at 375, 768
 and 1440 px are in [`review/`](review/) (`home-375.webp`, `pl-menu-1440.webp`, …).
 
+## Round 3 (2026-12-05): rounder, softer, less Fat Tuesday
+
+Dawid's feedback, given directly: too much Fat Tuesday everywhere; doesn't like the square boxes;
+round everything out and make it nicer; look at other bakery sites.
+
+**Bakery sites looked at.** This environment's network blocks loading other sites, so the research came
+from web search summaries, not screenshots. What they agree on: rounded corners and pill shapes are the
+norm (one roundup counted pill shapes on about half of the bakery sites it reviewed); soft edges such as
+wavy section dividers and slightly tilted photos (a site in Colorlib's list); rounded photos and panels
+with hand-drawn touches (Revolution Bakery, Caldense Bakery); sparse layouts with big product photos
+(Cadeaux, Lennox's); illustrations and pattern (Sweet Mae's, MARI). Sources:
+[Colorlib](https://colorlib.com/wp/bakery-websites-design/),
+[ColorWhistle](https://colorwhistle.com/bakery-website-design/),
+[Repaint](https://repaint.com/website-examples/bakeries),
+[HubSpot](https://blog.hubspot.com/website/bakery-websites),
+[Webflow](https://webflow.com/blog/bakery-websites).
+
+**What changed**
+
+- **Fat Tuesday, cut right back.** It was in the banner on every page, a huge "FEB 9" section, both hours
+  boxes and the menu page. Now: the slim banner on the **home page only**, and two answers in the
+  contact page FAQ (people only see those if they look). After Feb 9, `fatTuesday.show: false` hides
+  the banner. The "Pre-order" highlighter went with the section; only "4 AM" is highlighted now.
+- **Rounded everything.** Pill buttons (still with the pressed-key edge, now straight down), rounded
+  photos (1.25rem), rounded cards (1.75rem): the hero menu board, the receipt, the hours sign, the order
+  box, the pickup box, the form fields, the floating menu photo, the gallery prints.
+- **Softer edges between sections.** The thick ink rules between sections are gone. Sections now meet
+  with a **scalloped edge**, like a doily or the edge of a cake box, cut from each section's own color,
+  and cream and paper alternate so the scallops show. Inner rules are a soft tan instead of ink.
+- **Small fixes.** The Polish hero label is set as three short lines (it was breaking "OD / 2012 ROKU"
+  next to the seal); the wide "look inside" photo now sits rounded inside the page width.
+
+Kept from before: the colors, Big Shoulders and Alegreya, the wycinanki border top and bottom, the
+menu board, the receipt, the image reveal menu, the seal, the marquee, the staggered gallery, the FAQ.
+
+**Checks after round 3:** all 13 pages: Performance 100, Accessibility 100, Best practices 100, SEO 66
+only because of the demo `noindex`; LCP 0.8 s; CLS 0. No overflow at 320 px. No CSP or console errors
+with JavaScript on or off. All 20 internal links and files return 200. Screenshots in `review/` updated.
+
 ## Round 2 (2026-12-05): a new look
 
 Dawid's feedback on round 1: **it still looked AI-made.** Fraunces with one red italic word per heading
