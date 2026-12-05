@@ -68,6 +68,27 @@ rebuilt from their descriptions; for Vengeance UI only the idea was used, no cod
 Not used, as asked: glowing or animated borders, meteors, particles, shiny or gradient text, shimmer,
 rainbow or glow buttons, grid or aurora backgrounds, bento grids, number counters, testimonial marquees.
 
+### Polish pass (after the eight picks)
+
+A fresh look at the screenshots found six weak spots, all fixed:
+
+1. **Hero board:** its three rows bunched at the top and left dead red space at the bottom. The rows now
+   spread to fill the board, and the seal sits up by the "Polish bakery / Des Plaines" label. The hero
+   photo is a wider 2:1 so more of it shows on the first screen.
+2. **Fat Tuesday:** "FEB 9" now has "Fat Tuesday · 2027" above it, so it reads at once; the repeated
+   small date line under the buttons is gone; the photo sits top-aligned on a paper mat.
+3. **Empty boxes:** the Fat Tuesday photo and the two photos beside the receipt now sit on paper mats
+   with a slight tilt, like the gallery prints, so they read as prints waiting for photos, not flat
+   beige blocks.
+4. **Times:** "6:30 AM" never splits across lines any more (a non-breaking space before AM/PM).
+5. **Footer:** the wycinanki strip, cut from cream, now hangs from the top of the red footer, so the
+   paper-cut border bookends every page.
+6. **Rhythm:** section padding is a little tighter, so the middle of the page no longer feels sparse.
+
+Checked again after the changes: no overflow at 320 px, no CSP or console errors with JavaScript on
+or off, Lighthouse on `/`, `/pl`, `/menu`, `/contact`, `/gallery`: Performance 99–100, Accessibility
+100, Best practices 100, LCP 0.8 s, CLS 0. Screenshots in `review/` are updated.
+
 ### Every section is built differently (home)
 
 Red menu board + receipt-style info → Fat Tuesday with the date set huge, flavors as a slash list, the
