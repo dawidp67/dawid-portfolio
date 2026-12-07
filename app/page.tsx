@@ -1,6 +1,6 @@
 // Home: hero with real screens, a scroll-lit statement, selected app work, and the Rang Productions
 // before/after. Each section slides over the last. Full lists live on /work and /websites.
-// Last changed: 2026-12-03
+// Last changed: 2026-12-07
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -56,7 +56,7 @@ export default function Home() {
               />
             )}
             <div className="absolute bottom-0 left-0 flex items-end gap-3 sm:left-4 sm:gap-5">
-              <Phone src="/shots/studio/today.webp" alt="Studio's Today screen" priority className="w-28 -rotate-6 sm:w-44 lg:w-52" />
+              <Phone src="/shots/studio/today.webp" alt="Studio's Home screen" priority className="w-28 -rotate-6 sm:w-44 lg:w-52" />
               <Phone src="/shots/studio/calendar.webp" alt="Studio's calendar" className="hidden w-44 translate-y-6 rotate-3 sm:block lg:w-52" />
             </div>
           </FadeIn>

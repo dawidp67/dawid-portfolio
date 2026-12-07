@@ -1,5 +1,5 @@
 // The six portfolio projects, migrated word for word from the old app.js.
-// Last changed: 2026-12-04
+// Last changed: 2026-12-07
 
 import type { Project } from "./types";
 
@@ -10,7 +10,7 @@ export const projects: Project[] = [
     "icon": "/icons/studio.png",
     "tagline": "A study planner that schedules your work before the deadline, not on it.",
     "category": "iOS app · Swift",
-    "status": "Coming to the App Store",
+    "status": "On the App Store",
     "highlights": [
       "D214 App Competition winner",
       "Presented at Apple"
@@ -18,7 +18,7 @@ export const projects: Project[] = [
     "stats": [
       [
         "Platform",
-        "iPhone · iOS 17+"
+        "iPhone · iOS 26.2+"
       ],
       [
         "Competition",
@@ -30,6 +30,10 @@ export const projects: Project[] = [
       ]
     ],
     "links": [
+      [
+        "App Store",
+        "https://apps.apple.com/app/apple-store/id6767649818?pt=128880968&ct=dawidapps&mt=8"
+      ],
       [
         "Website",
         "https://www.getstudio.app"
@@ -45,7 +49,7 @@ export const projects: Project[] = [
         "width": 600,
         "height": 1304,
         "frame": "phone",
-        "alt": "Studio's Today screen, showing only today's three tasks."
+        "alt": "Studio's Home screen, showing today's tasks and what's coming up."
       },
       {
         "src": "/shots/studio/calendar.webp",
@@ -76,7 +80,7 @@ export const projects: Project[] = [
       ],
       [
         "What I built",
-        "A SwiftUI app with a scheduler that puts each task on the lightest day before it's due, inside a 7-day window and a daily task limit, with strict, balanced or relaxed pacing. It also reads your timetable from a photo, blocks distracting apps during Focus Mode with Apple's Screen Time framework, and has Home and Lock Screen widgets plus a Live Activity."
+        "A SwiftUI app with a scheduler that puts each task on the lightest day before it's due, inside a 7-day window and a daily task limit, with strict, balanced or relaxed pacing. It also reads your timetable from a photo, even one shared straight from the Photos app, blocks distracting apps during Focus Mode with Apple's Screen Time framework, and has Home and Lock Screen widgets plus a Live Activity."
       ],
       [
         "Stack",
