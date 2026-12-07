@@ -1,11 +1,92 @@
 <!-- Design review, Lighthouse results, open items, pre-launch checklist and the Polish strings to check,
-     for the Kowalczyk's Corner Bakery demo. Last changed: 2026-12-05 -->
+     for the Kowalczyk's Corner Bakery demo. Last changed: 2026-12-07 -->
 
 # Review: Kowalczyk's Corner Bakery (demo)
 
-Branch `demo-kowalczyk-bakery`. Not deployed, so there is no preview link yet: run
-`npm run build && npm run preview` in this folder. Screenshots of every page in both languages at 375, 768
-and 1440 px are in [`review/`](review/) (`home-375.webp`, `pl-menu-1440.webp`, …).
+Branch `demo-kowalczyk-bakery`. Not deployed: run `npm install && npm run build && npm run preview` in
+this folder. Screenshots of every page in both languages at 375, 768 and 1440 px are in
+[`review/`](review/). The newest round is first; earlier rounds are kept below for the record.
+
+## Round 4 (2026-12-07): stripped down
+
+**Why.** Relayed from Dawid's main session: round 3 still looked AI-made, "a costume" of ten
+retro-bakery tricks at once. The standard gained section 5.4c (what real store sites do: Lune, Hart
+Bageri, Tartine, Levain, Blue Bottle, Graza, Fishwife; checked on `main`, commit 6c841bc). The round-4
+brief asked for square buttons and cards; **Dawid chose here to strip down but keep rounded corners**,
+and to switch to one plain font family. So corners are modest (10 px buttons and fields, 14 px photos),
+not pills, and nothing else is rounded.
+
+**Removed**
+
+- The wycinanki border (top of every page) and its cream copy in the footer
+- Scalloped section edges, the thick section rules, alternating section colors
+- The spinning seal, the receipt-tape marquee
+- The dotted price leaders, the receipt card, the door-sign hours card, the red menu board
+- Hard-shadow "pop" buttons and pill shapes
+- The text highlighter ("4 AM"), the scribble link underline
+- The image reveal menu (floating photo), the staggered and tilted gallery prints, paper mats
+- Every rise or scroll animation, and the script that drove them (`public/site.js`): **zero JavaScript
+  again**
+- Big Shoulders and Alegreya, condensed all-caps headings, letter-spaced labels over headings
+- Fat Tuesday reminders beyond the thin line on the home page and the two FAQ answers (from round 3)
+
+**What's left**
+
+- **One signature:** the paper-cut tulip (from the favicon), small, in the logo and once in the footer.
+  The awning red is the only accent color, on cream.
+- **One family:** Schibsted Grotesk for everything, IBM Plex Mono for prices, hours and the rare small
+  label. Both OFL, self-hosted, and checked for every Polish letter (ą ć ę ł ń ó ś ź ż and capitals).
+  Headlines big, in the same voice as the body. No italic accents.
+- **Home, 5 sections:** (1) one big photo, then "Paczki, babka and rye, baked fresh every morning.",
+  the opening days and hours, the address, **Order online** and **Call**; (2) three things from the
+  counter, photo + name + price, "Full menu"; (3) the Kraków story: photo + one sentence + "Our story";
+  (4) a wide photo of the counter + "More photos"; (5) address, hours, Directions. Lots of space.
+- **Nav:** tulip + name, four plain words (Menu, About, Gallery, Visit), EN / PL.
+- **Menu:** every item as photo + name + price, flavors under the paczki, Call for custom cakes.
+- **Gallery:** a plain grid, all one shape. **Contact:** address, hours, phone, email, the flat FAQ
+  (native `<details>`), the form.
+- **Buttons:** a solid red block or a 1px outline, short labels ("Order online", "Call",
+  "Directions"). Links: plain underline, red on hover.
+
+**Photos.** No licensed photo source is reachable from this environment (Unsplash and Wikimedia are
+blocked), so every photo slot is an **honest grey stand-in at the real shape**, naming the shot and the
+crop. The layout is built around photos, not decorations.
+
+**Side by side with a real store site.** The 1440 and 390 px first screens were compared with
+hartbageri.com (Hart Bageri). Those comparison images were sent to Dawid in the chat, not committed,
+because they show another business's site. Hart is one full-bleed photo with a tiny logo and five nav
+words; ours is one big photo (grey for now), one sentence, the hours and two buttons. Ours is not
+busier in decoration; it carries a little more text, which a bakery that people call and visit needs.
+With a real photo in the hero it should read the same way. (tartinebakery.com refuses automated
+browsers, so Hart was the reference.)
+
+**Design review scores (5.5), round 4, strict**
+
+| Check | Score | Notes |
+| --- | --- | --- |
+| First five seconds | 4 | On a 390 px phone: the name, what it sells, the opening days and hours, the address, Order online and Call, all on the first screen. Not 5 until the hero is a real photo. |
+| Photos | **2** | Grey stand-ins only. The layout now depends on them entirely, as it should. |
+| Type | 4 | One family, big tight headlines, calm body, mono for numbers; Polish sets cleanly. |
+| Space and alignment | 5 | One column width, generous space, edges line up, nothing cramped. |
+| Colour | 4 | Cream with the awning red as the only accent; contrast passes. Quieter than before; the brand red is mostly on buttons and the tulip. |
+| Personality | 3 | Honest: with grey boxes and no decoration, very little says "Polish corner bakery" yet except the words, the tulip and the red. Real photos are what will carry it. |
+| Not AI-looking | 4 | None of the 5.4b tells; one signature move; plain buttons; no motion. Not 5: a pale page with grey boxes can still read as a wireframe until photos go in. |
+| Details | 4 | Focus ring, hover on every link and button, tulip favicon, a new plain preview image, bilingual 404. |
+| The owner | 3 | Calm and clear, but Teresa won't be proud of grey boxes. With her photos, this is the version most likely to look like a real bakery's site. |
+
+**Lighthouse (mobile, every page, round 4):** Performance 100, Accessibility 100, Best practices 100,
+SEO 66 on all 13 pages (only the demo `noindex`; 100 without it), LCP 0.8 s, CLS 0. No overflow at
+320 px on any page. No CSP or console errors with JavaScript on or off (there is none now). All 17
+internal links and files return 200.
+
+**Fixed during this round:** the desktop hero didn't fit the first screen (photo now 12:5, headline
+two-thirds width); "6 AM – 2 PM" no longer splits; EN / PL now shares the nav row on phones; the menu
+grid overflowed at 320 px because "Cena do ustalenia telefonicznie" couldn't wrap.
+
+**What would help most:** real photos, starting with the hero (the paczki trays) and the three counter
+items. Nothing else will move Photos, Personality and The owner above 3.
+
+---
 
 ## Round 3 (2026-12-05): rounder, softer, less Fat Tuesday
 
@@ -269,11 +350,11 @@ is 0.
 
 ## Every Polish string, for Dawid (and Ania) to check
 
-From `src/content/pl.json` unless noted. "␣" marks a non-breaking space (keeps "na świeżo" and "o 4 rano"
-together); `[[...]]` marks the word that gets the red highlighter stroke. Placeholders like `{time}` are filled in from `site.json`. Also made by code (no file to
-edit): dates "9 lutego 2027" and "9 lut", hours "wt.–sob. 6:00–14:00" and "6:00–14:00", "od wtorku do
-soboty, 6:00–14:00" (About and the FAQ), prices "2,25 $ za sztukę · 24 $ za tuzin", "14 $", "6,50 $", "12 $ za funt".
-The footer demo line is shown in English (as the standard requires) with this file's Polish under it.
+From `src/content/pl.json` unless noted. "␣" marks a non-breaking space. Placeholders like `{time}` are
+filled in from `site.json`. Also made by code (no file to edit): dates "9 lutego 2027" and "9 lut",
+hours "wt.–sob. 6:00–14:00" and "6:00–14:00", "od wtorku do soboty, 6:00–14:00", prices "2,25 $ za
+sztukę · 24 $ za tuzin", "14 $", "6,50 $", "12 $ za funt". The footer demo line is shown in English (as
+the standard requires) with this file's Polish under it.
 
 | # | Key (pl.json) | Polish | English |
 | --- | --- | --- | --- |
@@ -317,129 +398,109 @@ The footer demo line is shown in English (as the standard requires) with this fi
 | 38 | `home.title` | {name} · polska piekarnia w Des Plaines | {name} · Polish bakery in Des Plaines, IL |
 | 39 | `home.description` | Pączki, babka, chruściki i chleb żytni, pieczone na świeżo każdego ranka w Des Plaines od 2012 roku. Zamów online z odbiorem, od wtorku do soboty. | Paczki, babka, chrusciki and rye bread, baked fresh every morning in Des Plaines since 2012. Order online for pickup, Tuesday to Saturday. |
 | 40 | `home.heading` | Pączki, babka i chleb żytni, pieczone na␣świeżo każdego ranka. | Paczki, babka and rye, baked fresh every morning. |
-| 41 | `home.intro` | Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o␣[[4␣rano]]. | Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at [[4␣AM]]. |
+| 41 | `home.intro` | Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o␣4␣rano. | Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4␣AM. |
 | 42 | `home.callCta` | Zadzwoń: {phone} | Call {phone} |
 | 43 | `home.openLabel` | Otwarte | Open |
 | 44 | `home.pickup` | Zamówienia online tylko z odbiorem w piekarni, {pickup}. | Online orders are for pickup, {pickup}. |
-| 45 | `home.fat.eyebrow` | Ostatki · {date} | Fat Tuesday · {date} |
-| 46 | `home.fat.heading` | [[Zamów]] pączki wcześniej. | [[Pre-order]] your paczki. |
-| 47 | `home.fat.body` | W ostatki otwieramy wcześniej, o {time}. Zamów online przed tym dniem i odbierz pączki przy ladzie. | On Fat Tuesday we open early, at {time}. Order online ahead of the day, then pick them up at the counter. |
-| 48 | `home.fat.cta` | Zamów online | Pre-order online |
-| 49 | `home.fat.call` | Albo zadzwoń: {phone} | Or call {phone} |
-| 50 | `home.favorites.heading` | Z naszej lady | From the counter |
-| 51 | `home.favorites.sub` | Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4:00. | Baked fresh every morning. Teresa starts at 4 AM. |
-| 52 | `home.favorites.link` | Zobacz całe menu | See the full menu |
-| 53 | `home.story.eyebrow` | Od 2012 roku | Since 2012 |
-| 54 | `home.story.statement` | Rodzice Teresy otworzyli piekarnię w Krakowie. Tam nauczyła się piec i te same przepisy przywiozła do Des Plaines. | Teresa's parents opened a bakery in Kraków. She learned there, and brought the same recipes to Des Plaines. |
-| 55 | `home.story.link` | Poznaj naszą historię | Read our story |
-| 56 | `home.story.big` | Kraków | Kraków |
-| 57 | `home.gallery.label` | Zajrzyj do środka | A look inside |
-| 58 | `home.gallery.link` | Więcej zdjęć | See more photos |
-| 59 | `home.visit.eyebrow` | Odwiedź nas | Visit |
-| 60 | `home.visit.heading` | Zapraszamy do Des Plaines. | Find us in Des Plaines. |
-| 61 | `home.visit.directions` | Jak dojechać | Get directions |
-| 62 | `home.visit.hoursHeading` | Godziny otwarcia | Hours |
-| 63 | `home.visit.fatNote` | Ostatki, {date}: otwarte od {time}. | Fat Tuesday, {date}: open from {time}. |
-| 64 | `home.boardTop` | Polska piekarnia | Polish bakery |
-| 65 | `home.boardSub` | Des Plaines · od {since} roku | Des Plaines · since {since} |
-| 66 | `home.board.paczki` | Pączki | Paczki |
-| 67 | `home.board.babka` | Babka | Babka |
-| 68 | `home.board.rye` | Chleb | Rye |
-| 69 | `home.boardLink` | Całe menu | Full menu |
-| 70 | `about.title` | O nas | Our story |
-| 71 | `about.description` | Jak powstała Kowalczyk's Corner Bakery: Teresa nauczyła się piec w piekarni rodziców w Krakowie, a w 2012 roku otworzyła piekarnię w Des Plaines z tymi samymi przepisami. | How Kowalczyk's Corner Bakery began: Teresa learned to bake in her parents' bakery in Kraków, and opened in Des Plaines in 2012 with the same recipes. |
-| 72 | `about.eyebrow` | Nasza historia · od {since} roku | Our story · since {since} |
-| 73 | `about.heading` | Z Krakowa do Des Plaines. | From Kraków to Des Plaines. |
-| 74 | `about.p1` | Rodzice Teresy otworzyli piekarnię w Krakowie. To tam Teresa nauczyła się piec. | Teresa's parents opened a bakery in Kraków. That's where Teresa learned to bake. |
-| 75 | `about.p2` | W 2012 roku otworzyła Kowalczyk's Corner Bakery w Des Plaines, z tymi samymi przepisami. | In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes. |
-| 76 | `about.statement` | Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4 rano. | Everything is made fresh every morning. Teresa starts baking at 4 AM. |
-| 77 | `about.ctaHeading` | Otwarte {hours}. | Open {hours}. |
-| 78 | `about.ctaBody` | Zamów online z odbiorem albo przyjdź do nas. | Order online for pickup, or come by the counter. |
-| 79 | `about.big` | 4:00 | 4 AM |
-| 80 | `menu.title` | Menu i ceny | Menu & prices |
-| 81 | `menu.description` | Menu Kowalczyk's Corner Bakery z cenami: pączki, babka, chruściki, chleb żytni, kołaczki i torty na przyjęcia. Des Plaines, IL. | The Kowalczyk's Corner Bakery menu with prices: paczki, babka, chrusciki, rye bread, kolaczki and custom party cakes. Des Plaines, IL. |
-| 82 | `menu.eyebrow` | Menu | Menu |
-| 83 | `menu.heading` | Menu i ceny. | Menu & prices. |
-| 84 | `menu.intro` | Wszystko pieczemy na świeżo każdego ranka. Zamów online z odbiorem w piekarni albo zadzwoń. | Everything is baked fresh every morning. Order online for pickup, or give us a call. |
-| 85 | `menu.pickupLabel` | Odbiór zamówień | Pickup times |
-| 86 | `menu.cakesCta` | Zadzwoń: {phone} | Call {phone} |
-| 87 | `menu.note` | Ceny w dolarach amerykańskich. | Prices in US dollars. |
-| 88 | `menu.tapHint` | Dotknij pozycji, aby zobaczyć zdjęcie. | Tap an item to see it. |
-| 89 | `gallery.title` | Galeria | Gallery |
-| 90 | `gallery.description` | Zdjęcia z Kowalczyk's Corner Bakery w Des Plaines: lada, świeże pączki, babka, chleb żytni i więcej. | Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more. |
-| 91 | `gallery.eyebrow` | Galeria | Gallery |
-| 92 | `gallery.heading` | Tak wygląda nasza piekarnia. | A look around the bakery. |
-| 93 | `gallery.intro` | Lada, półka z chlebem i poranne tace. | The counter, the bread shelf and the morning's trays. |
-| 94 | `gallery.cta` | Zamów online z odbiorem w piekarni, {pickup}. | Order online for pickup, {pickup}. |
-| 95 | `contact.title` | Kontakt i dojazd | Visit & contact |
-| 96 | `contact.description` | Godziny otwarcia, adres i telefon Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Otwarte od wtorku do soboty, 6:00–14:00. | Hours, address and phone for Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Open Tuesday to Saturday, 6 AM to 2 PM. |
-| 97 | `contact.eyebrow` | Kontakt i dojazd | Visit & contact |
-| 98 | `contact.heading` | Odwiedź nas albo napisz wiadomość. | Come by, or send us a message. |
-| 99 | `contact.hoursHeading` | Godziny otwarcia | Hours |
-| 100 | `contact.whereHeading` | Adres | Where |
-| 101 | `contact.callHeading` | Telefon | Phone |
-| 102 | `contact.emailHeading` | E-mail | Email |
-| 103 | `contact.orderHeading` | Zamówienia online | Order online |
-| 104 | `contact.orderBody` | Tylko z odbiorem w piekarni, {pickup}. | Pickup only, {pickup}. |
-| 105 | `contact.formHeading` | Napisz do nas | Send a message |
-| 106 | `contact.formIntro` | Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}. | We'll get back to you soon. In a hurry? Call {phone}. |
-| 107 | `contact.directions` | Jak dojechać | Get directions |
-| 108 | `contact.faq.heading` | Zamówienia i odbiór | Pre-orders and pickup |
-| 109 | `contact.faq.items[0].q` | Jak zamówić pączki na ostatki? | How do I pre-order paczki for Fat Tuesday? |
-| 110 | `contact.faq.items[0].a` | Zamów online przez Square z odbiorem w piekarni albo zadzwoń: {phone}. | Order online through Square for pickup, or call us at {phone}. |
-| 111 | `contact.faq.items[1].q` | O której otwieracie w ostatki? | What time do you open on Fat Tuesday? |
-| 112 | `contact.faq.items[1].a` | {date}: otwieramy o {fatTime}. | {date}: we open at {fatTime}. |
-| 113 | `contact.faq.items[2].q` | Kiedy mogę odebrać zamówienie online? | When can I pick up an online order? |
-| 114 | `contact.faq.items[2].a` | {pickup}. | {pickup}. |
-| 115 | `contact.faq.items[3].q` | Czy dowozicie zamówienia? | Do you deliver? |
-| 116 | `contact.faq.items[3].a` | Nie. Zamówienia online są tylko z odbiorem w piekarni. | No. Online orders are for pickup only. |
-| 117 | `contact.faq.items[4].q` | Czy mogę zamówić tort? | Can I order a custom cake? |
-| 118 | `contact.faq.items[4].a` | Tak, robimy torty na przyjęcia na zamówienie. Cenę ustalimy telefonicznie: {phone}. | Yes, custom cakes for parties. Call {phone} for a price. |
-| 119 | `form.subject` | Nowa wiadomość ze strony {name} (wersja polska) | New message from the {name} website |
-| 120 | `form.name` | Imię | Name |
-| 121 | `form.email` | E-mail | Email |
-| 122 | `form.message` | Wiadomość | Message |
-| 123 | `form.send` | Wyślij wiadomość | Send message |
-| 124 | `form.note` | Używamy tych danych tylko po to, żeby odpowiedzieć. | Only used to reply to you. |
-| 125 | `form.privacy` | Prywatność | Privacy |
-| 126 | `privacy.title` | Prywatność | Privacy |
-| 127 | `privacy.description` | Jakie dane zbiera strona Kowalczyk's Corner Bakery i jak poprosić o ich usunięcie. | What the Kowalczyk's Corner Bakery website collects and how to have it deleted. |
-| 128 | `privacy.eyebrow` | Prywatność | Privacy |
-| 129 | `privacy.heading` | Jakie dane zbiera ta strona. | What this site collects. |
-| 130 | `privacy.updated` | Ostatnia aktualizacja: 4 grudnia 2026 r. | Last updated December 4, 2026. |
-| 131 | `privacy.sections[0].h` | Formularz kontaktowy | The contact form |
-| 132 | `privacy.sections[0].p` | Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę. | When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask. |
-| 133 | `privacy.sections[1].h` | Zamówienia online | Online orders |
-| 134 | `privacy.sections[1].p` | Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square. | Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there. |
-| 135 | `privacy.sections[2].h` | Odwiedzanie strony | Visiting the site |
-| 136 | `privacy.sections[2].p` | Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona. | The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site. |
-| 137 | `privacy.questionsHeading` | Pytania | Questions |
-| 138 | `privacy.questions` | Napisz na adres {email}, aby zapytać, jakie dane mamy, albo poprosić o ich usunięcie. | Email {email} to ask what we have or to have it deleted. |
-| 139 | `notFound.title` | Nie ma takiej strony | Page not found |
-| 140 | `notFound.heading` | Nie ma takiej strony. | That page isn't here. |
-| 141 | `notFound.body` | Może została przeniesiona. Menu, godziny otwarcia i zamówienia online są o jedno kliknięcie stąd. | It may have moved. The menu, hours and online ordering are one click away. |
-| 142 | `notFound.home` | Wróć na stronę główną | Back to the home page |
-| 143 | `footer.findUs` | Gdzie jesteśmy | Find us |
-| 144 | `footer.hours` | Godziny otwarcia | Hours |
-| 145 | `footer.more` | Więcej | More |
-| 146 | `footer.review` | Wystaw opinię | Leave a review |
-| 147 | `footer.demo` | Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma. | Demo site by Dawid Pankiewicz. Not a real business. |
-| 148 | `seal` | OD 2012 · DES PLAINES · PĄCZKI ·  | SINCE 2012 · DES PLAINES · PĄCZKI ·  |
-| 149 | `site.json photos.paczkiTrays.alt.pl` | Tace ze świeżymi pączkami na ladzie, z bliska | Trays of fresh paczki on the bakery counter, close up |
-| 150 | `site.json photos.awning.alt.pl` | Czerwona markiza nad wejściem do piekarni | The red awning over the bakery's front door |
-| 151 | `site.json photos.breadShelf.alt.pl` | Bochenki żytniego chleba na półce | Rye loaves lined up on the bread shelf |
-| 152 | `site.json photos.paczkiBox.alt.pl` | Tuzin pączków w otwartym kremowym pudełku, z góry | A dozen paczki in an open cream bakery box, from above |
-| 153 | `site.json photos.paczkiCut.alt.pl` | Pączek z malinami przekrojony na pół | A raspberry paczek cut in half, filling showing |
-| 154 | `site.json photos.babka.alt.pl` | Cała babka na desce, z jednym odkrojonym kawałkiem | A whole babka on a board, one slice cut |
-| 155 | `site.json photos.chrusciki.alt.pl` | Chruściki posypane cukrem pudrem w kremowym pudełku | Chrusciki dusted with powdered sugar in a cream box |
-| 156 | `site.json photos.rye.alt.pl` | Bochenek chleba żytniego na ladzie, skórka z bliska | A rye loaf on the counter, crust close up |
-| 157 | `site.json photos.kolaczki.alt.pl` | Kołaczki na tacy, z góry | Kolaczki on a tray, from above |
-| 158 | `site.json photos.cake.alt.pl` | Gotowy tort na przyjęcie, na zamówienie, w całości | A finished party cake, a custom order, whole |
-| 159 | `site.json photos.counter.alt.pl` | Witryna przy ladzie rano, wszystkie tace pełne | The counter display case in the morning, every tray full |
-| 160 | `site.json photos.front.alt.pl` | Piekarnia z drugiej strony ulicy: czerwona markiza i witryna | The bakery from across the street, red awning and window, wide |
-| 161 | `site.json photos.boxes.alt.pl` | Kremowe pudełka ułożone przy kasie | Cream bakery boxes stacked by the till |
-| 162 | `site.json photos.breadWide.alt.pl` | Pełna półka z chlebem, wcześnie rano | The full bread shelf, wide, first thing in the morning |
-| 163 | `Photo.astro` crop label | poziome | landscape |
-| 164 | `Photo.astro` crop label | pionowe | portrait |
-| 165 | `Photo.astro` crop label | kwadrat | square |
-| 166 | `Header.astro` language link | Polski | English |
+| 45 | `home.favorites.heading` | Z naszej lady | From the counter |
+| 46 | `home.favorites.link` | Całe menu | Full menu |
+| 47 | `home.story.eyebrow` | Od 2012 roku | Since 2012 |
+| 48 | `home.story.statement` | Rodzice Teresy otworzyli piekarnię w Krakowie. Tam nauczyła się piec i te same przepisy przywiozła do Des Plaines. | Teresa's parents opened a bakery in Kraków. She learned there, and brought the same recipes to Des Plaines. |
+| 49 | `home.story.link` | Nasza historia | Our story |
+| 50 | `home.gallery.link` | Więcej zdjęć | More photos |
+| 51 | `home.visit.eyebrow` | Odwiedź nas | Visit |
+| 52 | `home.visit.heading` | Zapraszamy do Des Plaines. | Find us in Des Plaines. |
+| 53 | `home.visit.directions` | Dojazd | Directions |
+| 54 | `home.visit.hoursHeading` | Godziny otwarcia | Hours |
+| 55 | `home.callShort` | Zadzwoń | Call |
+| 56 | `about.title` | O nas | Our story |
+| 57 | `about.description` | Jak powstała Kowalczyk's Corner Bakery: Teresa nauczyła się piec w piekarni rodziców w Krakowie, a w 2012 roku otworzyła piekarnię w Des Plaines z tymi samymi przepisami. | How Kowalczyk's Corner Bakery began: Teresa learned to bake in her parents' bakery in Kraków, and opened in Des Plaines in 2012 with the same recipes. |
+| 58 | `about.eyebrow` | Nasza historia · od {since} roku | Our story · since {since} |
+| 59 | `about.heading` | Z Krakowa do Des Plaines. | From Kraków to Des Plaines. |
+| 60 | `about.p1` | Rodzice Teresy otworzyli piekarnię w Krakowie. To tam Teresa nauczyła się piec. | Teresa's parents opened a bakery in Kraków. That's where Teresa learned to bake. |
+| 61 | `about.p2` | W 2012 roku otworzyła Kowalczyk's Corner Bakery w Des Plaines, z tymi samymi przepisami. | In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes. |
+| 62 | `about.statement` | Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4 rano. | Everything is made fresh every morning. Teresa starts baking at 4 AM. |
+| 63 | `about.ctaHeading` | Otwarte {hours}. | Open {hours}. |
+| 64 | `about.ctaBody` | Zamów online z odbiorem albo przyjdź do nas. | Order online for pickup, or come by the counter. |
+| 65 | `menu.title` | Menu i ceny | Menu & prices |
+| 66 | `menu.description` | Menu Kowalczyk's Corner Bakery z cenami: pączki, babka, chruściki, chleb żytni, kołaczki i torty na przyjęcia. Des Plaines, IL. | The Kowalczyk's Corner Bakery menu with prices: paczki, babka, chrusciki, rye bread, kolaczki and custom party cakes. Des Plaines, IL. |
+| 67 | `menu.eyebrow` | Menu | Menu |
+| 68 | `menu.heading` | Menu i ceny. | Menu & prices. |
+| 69 | `menu.intro` | Wszystko pieczemy na świeżo każdego ranka. Zamów online z odbiorem w piekarni albo zadzwoń. | Everything is baked fresh every morning. Order online for pickup, or give us a call. |
+| 70 | `menu.pickupLabel` | Odbiór zamówień | Pickup times |
+| 71 | `menu.cakesCta` | Zadzwoń: {phone} | Call {phone} |
+| 72 | `menu.note` | Ceny w dolarach amerykańskich. | Prices in US dollars. |
+| 73 | `gallery.title` | Galeria | Gallery |
+| 74 | `gallery.description` | Zdjęcia z Kowalczyk's Corner Bakery w Des Plaines: lada, świeże pączki, babka, chleb żytni i więcej. | Photos from Kowalczyk's Corner Bakery in Des Plaines: the counter, fresh paczki, babka, rye bread and more. |
+| 75 | `gallery.eyebrow` | Galeria | Gallery |
+| 76 | `gallery.heading` | Tak wygląda nasza piekarnia. | A look around the bakery. |
+| 77 | `gallery.intro` | Lada, półka z chlebem i poranne tace. | The counter, the bread shelf and the morning's trays. |
+| 78 | `gallery.cta` | Zamów online z odbiorem w piekarni, {pickup}. | Order online for pickup, {pickup}. |
+| 79 | `contact.title` | Kontakt i dojazd | Visit & contact |
+| 80 | `contact.description` | Godziny otwarcia, adres i telefon Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Otwarte od wtorku do soboty, 6:00–14:00. | Hours, address and phone for Kowalczyk's Corner Bakery, 100 Example Street, Des Plaines, IL. Open Tuesday to Saturday, 6 AM to 2 PM. |
+| 81 | `contact.eyebrow` | Kontakt i dojazd | Visit & contact |
+| 82 | `contact.heading` | Odwiedź nas albo napisz wiadomość. | Come by, or send us a message. |
+| 83 | `contact.hoursHeading` | Godziny otwarcia | Hours |
+| 84 | `contact.whereHeading` | Adres | Where |
+| 85 | `contact.callHeading` | Telefon | Phone |
+| 86 | `contact.emailHeading` | E-mail | Email |
+| 87 | `contact.orderHeading` | Zamówienia online | Order online |
+| 88 | `contact.orderBody` | Tylko z odbiorem w piekarni, {pickup}. | Pickup only, {pickup}. |
+| 89 | `contact.formHeading` | Napisz do nas | Send a message |
+| 90 | `contact.formIntro` | Odpowiemy najszybciej, jak to możliwe. Sprawa pilna? Zadzwoń: {phone}. | We'll get back to you soon. In a hurry? Call {phone}. |
+| 91 | `contact.directions` | Jak dojechać | Get directions |
+| 92 | `contact.faq.heading` | Zamówienia i odbiór | Pre-orders and pickup |
+| 93 | `contact.faq.items[0].q` | Jak zamówić pączki na ostatki? | How do I pre-order paczki for Fat Tuesday? |
+| 94 | `contact.faq.items[0].a` | Zamów online przez Square z odbiorem w piekarni albo zadzwoń: {phone}. | Order online through Square for pickup, or call us at {phone}. |
+| 95 | `contact.faq.items[1].q` | O której otwieracie w ostatki? | What time do you open on Fat Tuesday? |
+| 96 | `contact.faq.items[1].a` | {date}: otwieramy o {fatTime}. | {date}: we open at {fatTime}. |
+| 97 | `contact.faq.items[2].q` | Kiedy mogę odebrać zamówienie online? | When can I pick up an online order? |
+| 98 | `contact.faq.items[2].a` | {pickup}. | {pickup}. |
+| 99 | `contact.faq.items[3].q` | Czy dowozicie zamówienia? | Do you deliver? |
+| 100 | `contact.faq.items[3].a` | Nie. Zamówienia online są tylko z odbiorem w piekarni. | No. Online orders are for pickup only. |
+| 101 | `contact.faq.items[4].q` | Czy mogę zamówić tort? | Can I order a custom cake? |
+| 102 | `contact.faq.items[4].a` | Tak, robimy torty na przyjęcia na zamówienie. Cenę ustalimy telefonicznie: {phone}. | Yes, custom cakes for parties. Call {phone} for a price. |
+| 103 | `form.subject` | Nowa wiadomość ze strony {name} (wersja polska) | New message from the {name} website |
+| 104 | `form.name` | Imię | Name |
+| 105 | `form.email` | E-mail | Email |
+| 106 | `form.message` | Wiadomość | Message |
+| 107 | `form.send` | Wyślij wiadomość | Send message |
+| 108 | `form.note` | Używamy tych danych tylko po to, żeby odpowiedzieć. | Only used to reply to you. |
+| 109 | `form.privacy` | Prywatność | Privacy |
+| 110 | `privacy.title` | Prywatność | Privacy |
+| 111 | `privacy.description` | Jakie dane zbiera strona Kowalczyk's Corner Bakery i jak poprosić o ich usunięcie. | What the Kowalczyk's Corner Bakery website collects and how to have it deleted. |
+| 112 | `privacy.eyebrow` | Prywatność | Privacy |
+| 113 | `privacy.heading` | Jakie dane zbiera ta strona. | What this site collects. |
+| 114 | `privacy.updated` | Ostatnia aktualizacja: 4 grudnia 2026 r. | Last updated December 4, 2026. |
+| 115 | `privacy.sections[0].h` | Formularz kontaktowy | The contact form |
+| 116 | `privacy.sections[0].p` | Gdy wysyłasz formularz, otrzymujemy Twoje imię, adres e-mail i wiadomość. Trafiają one przez Formspree, serwis do obsługi formularzy, na naszą skrzynkę e-mail. Używamy ich tylko do odpowiedzi i usuwamy je na Twoją prośbę. | When you send the form, we get your name, email and message. It goes through Formspree, a form service, to our email. We use it only to reply to you, and delete it when you ask. |
+| 117 | `privacy.sections[1].h` | Zamówienia online | Online orders |
+| 118 | `privacy.sections[1].p` | Zamówienia składa się w Square Online, na stronie firmy Square. To, co tam wpisujesz, podlega polityce prywatności Square. | Orders go through Square Online, on Square's own site. Square's privacy policy covers what you enter there. |
+| 119 | `privacy.sections[2].h` | Odwiedzanie strony | Visiting the site |
+| 120 | `privacy.sections[2].p` | Strona nie używa plików cookie ani narzędzi śledzących. Działa na serwerach Cloudflare, który przechowuje standardowe logi serwera (np. adresy IP), aby strona działała i była chroniona. | The site doesn't use cookies or tracking. It's hosted on Cloudflare, which keeps standard server logs (such as IP addresses) to run and protect the site. |
+| 121 | `privacy.questionsHeading` | Pytania | Questions |
+| 122 | `privacy.questions` | Napisz na adres {email}, aby zapytać, jakie dane mamy, albo poprosić o ich usunięcie. | Email {email} to ask what we have or to have it deleted. |
+| 123 | `notFound.title` | Nie ma takiej strony | Page not found |
+| 124 | `notFound.heading` | Nie ma takiej strony. | That page isn't here. |
+| 125 | `notFound.body` | Może została przeniesiona. Menu, godziny otwarcia i zamówienia online są o jedno kliknięcie stąd. | It may have moved. The menu, hours and online ordering are one click away. |
+| 126 | `notFound.home` | Wróć na stronę główną | Back to the home page |
+| 127 | `footer.findUs` | Gdzie jesteśmy | Find us |
+| 128 | `footer.hours` | Godziny otwarcia | Hours |
+| 129 | `footer.more` | Więcej | More |
+| 130 | `footer.review` | Wystaw opinię | Leave a review |
+| 131 | `footer.demo` | Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma. | Demo site by Dawid Pankiewicz. Not a real business. |
+| 132 | `site.json photos.paczkiTrays.alt.pl` | Tace ze świeżymi pączkami na ladzie, z bliska | Trays of fresh paczki on the bakery counter, close up |
+| 133 | `site.json photos.awning.alt.pl` | Czerwona markiza nad wejściem do piekarni | The red awning over the bakery's front door |
+| 134 | `site.json photos.breadShelf.alt.pl` | Bochenki żytniego chleba na półce | Rye loaves lined up on the bread shelf |
+| 135 | `site.json photos.paczkiBox.alt.pl` | Tuzin pączków w otwartym kremowym pudełku, z góry | A dozen paczki in an open cream bakery box, from above |
+| 136 | `site.json photos.paczkiCut.alt.pl` | Pączek z malinami przekrojony na pół | A raspberry paczek cut in half, filling showing |
+| 137 | `site.json photos.babka.alt.pl` | Cała babka na desce, z jednym odkrojonym kawałkiem | A whole babka on a board, one slice cut |
+| 138 | `site.json photos.chrusciki.alt.pl` | Chruściki posypane cukrem pudrem w kremowym pudełku | Chrusciki dusted with powdered sugar in a cream box |
+| 139 | `site.json photos.rye.alt.pl` | Bochenek chleba żytniego na ladzie, skórka z bliska | A rye loaf on the counter, crust close up |
+| 140 | `site.json photos.kolaczki.alt.pl` | Kołaczki na tacy, z góry | Kolaczki on a tray, from above |
+| 141 | `site.json photos.cake.alt.pl` | Gotowy tort na przyjęcie, na zamówienie, w całości | A finished party cake, a custom order, whole |
+| 142 | `site.json photos.counter.alt.pl` | Witryna przy ladzie rano, wszystkie tace pełne | The counter display case in the morning, every tray full |
+| 143 | `site.json photos.front.alt.pl` | Piekarnia z drugiej strony ulicy: czerwona markiza i witryna | The bakery from across the street, red awning and window, wide |
+| 144 | `site.json photos.boxes.alt.pl` | Kremowe pudełka ułożone przy kasie | Cream bakery boxes stacked by the till |
+| 145 | `site.json photos.breadWide.alt.pl` | Pełna półka z chlebem, wcześnie rano | The full bread shelf, wide, first thing in the morning |
+| 146 | `Header.astro` language link | Polski | English |

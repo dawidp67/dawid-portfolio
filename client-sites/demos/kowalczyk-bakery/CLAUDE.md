@@ -1,9 +1,9 @@
 <!-- Instructions for every Claude Code session that builds or maintains this site.
      Top: notes about this client, filled in from BRIEF.md (the inquiry, emails, project brief and site visit).
      Below: the client site standard, copied from dawid-portfolio/docs/client-site-standard.md
-     (version with 5.4b, commit a42ec37 on redesign-aj1nzs).
+     (version with 5.4c, commit 6c841bc on main).
      When the standard changes there, copy it here too.
-     Last changed: 2026-12-05 -->
+     Last changed: 2026-12-07 -->
 
 # Client notes
 
@@ -30,34 +30,17 @@ contact detail is invented. Full source of truth: `BRIEF.md` in this folder.
 - **Google Business Profile:** exists; no real link in the demo (`reviewUrl` stays empty).
 - **Brand:** no logo file. Colors from the brief: red **#b3202a** (the awning), cream **#f4e9d8** (the
   bakery boxes). **Not pink.** Mostly light. Liked: a Chicago bakery site with big food photos, not cluttered.
-- **Design idea (standard 5.2), round 2 (2026-12-05).** Round 1 (Fraunces + Figtree, rounded sliding
-  sections, an awning) read as AI-made to Dawid; see REVIEW.md. Now:
-  - Three words: **warm, trusted, handmade**, shown as *printed and made by hand*: a paper menu board,
-    a receipt, a shop-door sign. Not app-like.
-  - Palette: red **#b3202a** used as solid blocks and thick rules (hero menu board, Fat Tuesday note,
-    order box, custom cakes, footer), cream **#f4e9d8** (main), paper **#fbf6ee** (receipt, door
-    sign, form), ink **#2a1c16** (text and rules), muted **#6a5244**. Contrast: red/cream 5.54:1,
-    ink/cream 13.7:1, muted/cream 6.0:1.
-  - Type pair: **Big Shoulders** (condensed sign lettering, designed for Chicago) for headings, prices
-    and buttons; **Alegreya** (a sturdy, calligraphic book serif) for reading. Both OFL, self-hosted
-    with `@fontsource-variable`, checked for every Polish letter. Banned for this site: Fraunces,
-    Figtree, Playfair, Inter, DM Sans/Serif, Poppins, Montserrat, Lora, Cormorant, Outfit, Plus Jakarta,
-    Manrope, Space Grotesk, Instrument Serif, Funnel.
-  - Structure (round 3, Dawid's call): rounded everything: pill buttons with a pressed-key edge,
-    rounded photos (1.25rem) and cards (1.75rem); sections meet with a scalloped edge in each
-    section's own color; soft tan rules inside sections. One huge word or number against small text,
-    used sparingly. Labels only where they help.
-  - Dawid's eight UI picks, rebuilt in the printed style (see REVIEW.md for where each is): image reveal
-    menu list, hand-drawn highlighter, scribble link underlines, pop buttons, one spinning seal, one
-    receipt-tape marquee, staggered gallery prints, a native `<details>` pre-order FAQ.
-  - Motion budget: the seal, the marquee, the highlighter drawing once and the menu's image reveal.
-    Nothing else moves; all of it stops under reduced motion. One small script, `public/site.js`;
-    everything works without it.
-  - Hero idea: a red menu board with PACZKI / BABKA / RYE and their prices set huge, beside the plain
-    line "Paczki, babka and rye, baked fresh every morning.", Order online and Call, and the address
-    and hours set like a receipt; the paczki trays photo under it on wide screens.
-  - Signature detail: a strip of **wycinanki** (Polish folk paper-cutting, the Kraków link) drawn in
-    SVG across the top of every page (`public/wycinanki.svg`). The favicon is its tulip.
+- **Design idea (standard 5.2, 5.4c), round 4 (2026-12-07).** Rounds 1 to 3 read as AI-made (soft
+  serif + accent words, then a "costume" of retro-bakery effects); see REVIEW.md. Now stripped down:
+  - Photos carry the design. Each home section is mostly photo + one sentence + one link; lots of space.
+  - One signature move: the paper-cut **tulip** (favicon, logo, once in the footer). The awning red
+    #b3202a is the only accent, on cream #f4e9d8; ink #2a1c16 text, muted #6a5244. Contrast passes.
+  - One family: **Schibsted Grotesk**, with **IBM Plex Mono** for prices, hours and rare small labels.
+    Both OFL, self-hosted, every Polish letter checked. No condensed caps, no italic accent words.
+  - Corners: modest, by Dawid's choice (10px buttons and fields, 14px photos). No shadows, no pills.
+  - Buttons: solid red or a 1px outline, short labels. Links: plain underline.
+  - No decorations (no borders, scallops, seal, marquee, leaders, highlighter, tilts) and no motion;
+    zero JavaScript. If a second decorative effect creeps in, take one out.
 - **Photos:** none yet in the demo. Real ones will be Dawid's 14 visit shots (counter, paczki trays, the
   red awning, bread shelf) and ~30 of Ania's, mostly food; their Google listing photos are OK'd. Every
   placeholder names the exact shot it needs.
@@ -78,7 +61,7 @@ The rules every session follows when building or changing a website for one of D
 It is copied into each client repo as `CLAUDE.md` (the `client-site-starter` template already has it). When this file and a
 client's own notes disagree, the client's notes win for that client; everything else here still applies.
 
-Last changed: 2026-12-04
+Last changed: 2026-12-07
 
 ---
 
@@ -267,6 +250,15 @@ didn't care". None of these, unless the client's brand really calls for one:
 - **Visual tells:** purple, indigo or blue gradients; gradient text; glowing blurred blobs, dot grids
   or "glass" panels; everything in a card with the same soft shadow and the same big radius; hover lift
   on every card; generic icon sets standing in for photos; emoji in headings; one font at one weight.
+- **Type tells:** the fonts AI tools reach for by default: Inter, DM Sans, Poppins, Montserrat,
+  Manrope, Plus Jakarta, Outfit, Space Grotesk, Figtree, and for "warm" sites Fraunces, Playfair
+  Display, Lora or Cormorant, often with one italic accent word in a second color in every heading.
+  A cream background + soft serif + italic accent word is the most common AI look of all. Pick fonts
+  with real character for the business (old sign, wood type, print shop, hand lettering) and check
+  they cover every character the site needs (e.g. Polish ą ć ę ł ń ó ś ź ż).
+- **Softness everywhere:** every block rounded, pill buttons, pill tags, soft shadows, small letter-
+  spaced labels over every heading. Real design has contrast: square edges next to round ones, a huge
+  word next to small text, solid color blocks, thick rules.
 - **Motion tells:** every block fading up in exactly the same way. Use the rise and fade effects on a
   few things that deserve them (the hero, a section heading or two), not on everything.
 - **Copy tells:** "Elevate", "Unlock", "Seamless", "Discover", "Experience the difference",
@@ -283,6 +275,39 @@ from section to section (a full-bleed photo, then a menu set like a printed menu
 block); some asymmetry; type with a point of view; details only this business has (the awning's red,
 the box, the handwriting on the price cards); and copy that sounds like the owner talking.
 
+### 5.4c What real store sites do (copy this, not the AI look)
+
+Studied in December 2026: Lune Croissanterie, Hart Bageri, Tartine, Levain, Blue Bottle, Graza
+and Fishwife. None of them look AI-made. What they have in common:
+
+- **The photo is the design.** The first screen is one big photo or video of the actual product or
+  the actual shop front, edge to edge or nearly. Hart Bageri's home page is basically one video of its
+  sign. Lune is black space and a few lit pastries. Text sits on the photo or next to it, small.
+- **One type family, maybe two, used plainly.** Tartine uses one monospaced font for everything.
+  Hart: a mono + one sans. Lune: one grotesk. Headlines are set big in the same family as the body, or
+  in one display face, not a new font per section. Licensed or distinctive faces, never the defaults.
+  No italic accent words, no gradient words.
+- **Square and plain.** Buttons are a solid block or a 1px outline, 0 to 2px radius, short label
+  ("Order", "Shop now", "Gift cards"). Cards are usually just a photo with a name and price under it,
+  no box, no shadow.
+- **Few, quiet sections.** Five to seven sections on the home page. Most are: photo + one sentence +
+  one link. Lots of empty space; long paragraphs are rare.
+- **Small, flat navigation.** Logo plus three to five plain words (Locations, About, Pre-order, Gift
+  cards). A thin announcement bar at most.
+- **Labels are rare.** Small caps labels appear once or twice on a page, not over every heading.
+- **One brand move, repeated, not ten.** Graza: drawn olive characters. Levain: a blue they put
+  everywhere. Fishwife: their tin illustrations. Lune: the giant outlined letters of its name. Each site
+  has one idea and lets photos and space do the rest. A bakery site with a scalloped edge AND a folk
+  border AND a spinning seal AND a ticker AND dotted menu leaders is a costume, and reads as AI.
+- **Copy is short and specific.** "Lune is an institution solely dedicated to the creation of
+  croissants." "Big cookies baked in the Big Apple." Real facts, owner voice, no slogans.
+- **Motion is almost absent.** Hover underlines, a slow photo crossfade, maybe one marquee. Nothing
+  rises, spins or bounces on scroll.
+
+The rule that follows: **pick one signature move and spend the rest on photos, type and space.**
+If you are adding a second decorative effect, take one out. Before the design review, put a
+screenshot of the first screen next to one of these sites. If yours looks busier, it is wrong.
+
 ### 5.5 Design review (before Dawid sees anything)
 
 Do this for the first screen, again for the whole site before the preview link goes to Dawid, and
@@ -290,7 +315,7 @@ after any big change.
 
 1. Take full-page screenshots of every page at **375px, 768px and 1440px** wide (Playwright), and look
    at them, don't just generate them. Also check 320px for overflow.
-2. Look at them next to dawidapps.dev and the Rang Productions site. Would this sit comfortably in
+2. Look at them next to dawidapps.dev, the Rang Productions site and one of the 5.4c store sites. Would this sit comfortably in
    Dawid's portfolio next to those? If not, say what's weaker and fix it.
 3. Score each line 1 to 5. **Anything under 4 gets fixed before Dawid sees it.**
 
@@ -302,7 +327,7 @@ after any big change.
    | Space and alignment | Consistent rhythm; nothing cramped; edges line up |
    | Colour | Matches the brand; contrast passes; sections alternate with purpose |
    | Personality | Couldn't be mistaken for another business's site; the signature detail lands |
-| Not AI-looking | None of the 5.4b tells; a stranger would guess a person designed it for this business |
+   | Not AI-looking | None of the 5.4b tells; a stranger would guess a person designed it for this business |
    | Details | Hover and focus states, motion, favicon, preview image, 404 all finished |
    | The owner | They'd proudly send the link to a customer |
 

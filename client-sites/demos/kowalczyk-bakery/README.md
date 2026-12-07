@@ -1,5 +1,5 @@
 <!-- Kowalczyk's Corner Bakery demo site: what it is, how to run it, how to change common things.
-     Last changed: 2026-12-05 -->
+     Last changed: 2026-12-07 -->
 
 # Kowalczyk's Corner Bakery (demo)
 
@@ -8,8 +8,8 @@ phone number and email on it is invented (`BRIEF.md`, standard section 15). Ever
 footer, and every page has `noindex`.
 
 A small Polish bakery website in English and Polish: home, about, menu with prices, gallery, visit &
-contact (with a Formspree form), privacy and 404. Astro (static), Tailwind CSS, and one 2 KB script
-(`public/site.js`) for the menu's floating photos and the highlighter; every page works without it. Built from `client-sites/starter`.
+contact (with a Formspree form), privacy and 404. Astro (static), Tailwind CSS, no JavaScript sent to
+visitors. Built from `client-sites/starter`.
 
 - English at `/`, Polish at `/pl` (`/pl/o-nas`, `/pl/menu`, `/pl/galeria`, `/pl/kontakt`, `/pl/prywatnosc`)
 - Design notes and client notes: `CLAUDE.md`. Design review, Lighthouse and the open checklist: `REVIEW.md`.
@@ -29,12 +29,11 @@ contact (with a Formspree form), privacy and 404. Astro (static), Tailwind CSS, 
 | Page layouts | `src/views/*.astro` (one per page, shared by both languages) |
 | A new page | `src/views/`, a route file in `src/pages/` and `src/pages/pl/`, and the route map in `src/lib/site.ts` (the sitemap and EN \| PL switch read it) |
 | Security headers | `public/_headers` |
-| Highlighted words | put `[[...]]` around a word or two in `en.json` / `pl.json` |
 | Pre-order FAQ | `contact.faq` in `en.json` / `pl.json` (only facts Teresa gave) |
 
 ## Photos
 
-Every photo slot shows a plain framed placeholder naming the exact shot and crop it needs (for example
+Every photo slot shows a grey placeholder at the real shape, naming the exact shot and crop it needs (for example
 "Photo needed · 4:5 portrait · Trays of fresh paczki on the bakery counter, close up"). To fill one:
 
 1. Pick the shot from Dawid's visit photos or Ania's (never photos of Teresa).
@@ -57,5 +56,5 @@ This demo is not deployed.
 
 ## Fonts
 
-Big Shoulders (headings, prices, buttons) and Alegreya (text), both SIL Open Font License,
-self-hosted through `@fontsource-variable` (no requests to Google). Both have every Polish letter.
+Schibsted Grotesk (everything) and IBM Plex Mono (prices, hours, small labels), both SIL Open Font
+License, self-hosted through `@fontsource` (no requests to Google). Both have every Polish letter.
