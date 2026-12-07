@@ -1,7 +1,7 @@
 // Project case study, generated statically for projects that have real content: hero with facts and links,
 // real screenshots (phone screens in Apple's bezel), an optional quote, then the write-up section by section.
 // Link previews use public/og/<id>.png when scripts/og-images.mts has made one.
-// Last changed: 2026-12-03
+// Last changed: 2026-12-07
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -116,7 +116,13 @@ export default async function ProjectPage({ params }: Props) {
         <div className="shell section-pad">
           {p.quote && (SHOW_TODOS || (!isTodo(p.quote.text) && !isTodo(p.quote.by))) && (
             <figure className="mb-16 max-w-4xl sm:mb-20">
-              <blockquote className="font-display text-[clamp(1.8rem,1rem+2.8vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.025em]">
+              <blockquote
+                className={`font-display font-medium tracking-[-0.025em] text-balance ${
+                  p.quote.text.length > 120
+                    ? "text-[clamp(1.45rem,1rem+1.6vw,2.3rem)] leading-[1.18]"
+                    : "text-[clamp(1.8rem,1rem+2.8vw,3.2rem)] leading-[1.12]"
+                }`}
+              >
                 {isTodo(p.quote.text) ? <Todo>{p.quote.text}</Todo> : <>&ldquo;{p.quote.text}&rdquo;</>}
               </blockquote>
               <figcaption className="mt-6 text-muted-foreground">

@@ -127,8 +127,8 @@ export const projects: Project[] = [
     "title": "Python Grader",
     "tagline": "An autograder my AP CSP teacher uses with two classes.",
     "quote": {
-      "text": "TODO: one line from Dawid's AP CSP teacher about the grader",
-      "by": "TODO: teacher's name, AP Computer Science Principles teacher"
+      "text": "Dawid built a fully functional autograder for my AP Computer Science Principles class that has saved countless hours of grading and allowed my students to have a much shorter feedback loop on their programs!",
+      "by": "Kyle Pfister, AP Computer Science Principles teacher"
     },
     "category": "Web app · TypeScript",
     "status": "In use",
