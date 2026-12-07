@@ -16,6 +16,15 @@ brief asked for square buttons and cards; **Dawid chose here to strip down but k
 and to switch to one plain font family. So corners are modest (10 px buttons and fields, 14 px photos),
 not pills, and nothing else is rounded.
 
+**Direction in five lines** (the `client-site-design` skill, step 2):
+
+1. Feel: warm, plain, trusted.
+2. Palette: cream #f4e9d8 background, ink #2a1c16 text, awning red #b3202a as the one accent.
+3. Type: Schibsted Grotesk, plus IBM Plex Mono for prices and hours.
+4. First screen: the paczki trays photo, "Paczki, babka and rye, baked fresh every morning.", the
+   hours, one button: Order online (Call as a quiet outline next to it).
+5. Signature move: the paper-cut tulip, small, in the logo and once in the footer.
+
 **Removed**
 
 - The wycinanki border (top of every page) and its cream copy in the footer
@@ -59,6 +68,16 @@ words; ours is one big photo (grey for now), one sentence, the hours and two but
 busier in decoration; it carries a little more text, which a bakery that people call and visit needs.
 With a real photo in the hero it should read the same way. (tartinebakery.com refuses automated
 browsers, so Hart was the reference.)
+
+**Effect count** (home page, the skill's review step 3): **one** signature move (the tulip mark in the
+logo; it appears again once in the footer). Plus plain hovers (underline or color) and the thin Fat
+Tuesday line, which is content, not decoration. No borders, patterns, seals, tickers, leaders,
+shadows, tilts or motion. Corners are modestly rounded by Dawid's choice; the skill lists "rounded
+everything" as a softness tell, so radius is kept to buttons, fields and photos only (no pills, no
+cards, no rounded sections).
+
+**Polish letters, rendered:** a test line with ą ć ę ł ń ó ś ź ż and capitals was rendered in the
+browser in Schibsted Grotesk and IBM Plex Mono (not only checked in the font files): all correct.
 
 **Design review scores (5.5), round 4, strict**
 

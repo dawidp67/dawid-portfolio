@@ -12,7 +12,8 @@ contact (with a Formspree form), privacy and 404. Astro (static), Tailwind CSS, 
 visitors. Built from `client-sites/starter`.
 
 - English at `/`, Polish at `/pl` (`/pl/o-nas`, `/pl/menu`, `/pl/galeria`, `/pl/kontakt`, `/pl/prywatnosc`)
-- Design notes and client notes: `CLAUDE.md`. Design review, Lighthouse and the open checklist: `REVIEW.md`.
+- Design notes and client notes: `CLAUDE.md`. Design rules for any future session:
+  `.claude/skills/client-site-design/SKILL.md` (copied from the portfolio repo, commit 6c3f3e8). Design review, Lighthouse and the open checklist: `REVIEW.md`.
 - Screenshots of every page: `review/`.
 
 ## Where things are
