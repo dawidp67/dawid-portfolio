@@ -1,59 +1,36 @@
 ---
-// Gallery page, used by /gallery and /pl/galeria: the photos listed under "gallery" in site.json as a
-// staggered grid of prints on paper mats, varied sizes, drops and tilts (CSS only, no lightbox, no slider). Mostly
-// food, plus the shop: never Teresa. Last changed: 2026-12-05
+// Gallery page, used by /gallery and /pl/galeria: the photos listed under "gallery" in site.json in a
+// plain grid, all the same shape. Mostly food, plus the shop: never Teresa. No lightbox, no slider.
+// Last changed: 2026-12-07
 import Base from "../layouts/Base.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
-import { site, copy, routes, fill, pickupText, type Lang, type PhotoId } from "../lib/site";
+import { site, copy, routes, type Lang, type PhotoId } from "../lib/site";
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = copy[lang];
 const g = t.gallery;
-// Staggered prints: width (of 12 columns on wide screens), drop from the row top, tilt and crop, per photo.
-// Varied on purpose, like prints pinned to a wall; on phones, two columns with every other one dropped.
-const layout: [number, string, string, string][] = [
-  [5, "0", "-1deg", "4/5"], [4, "3rem", "0.8deg", "4/3"], [3, "1rem", "-0.6deg", "3/4"],
-  [3, "0", "0.7deg", "1/1"], [5, "2rem", "-0.8deg", "4/3"], [4, "0", "1deg", "4/5"],
-  [4, "2rem", "-0.5deg", "3/4"], [3, "0", "1deg", "1/1"], [5, "3rem", "-1deg", "4/3"],
-  [5, "0", "0.6deg", "4/3"], [3, "2.5rem", "-0.9deg", "4/5"], [4, "0.5rem", "0.8deg", "1/1"],
-];
 ---
 
 <Base lang={lang} page="gallery" title={g.title} description={g.description}>
-  <section class="tone-cream">
-    <div class="shell flex flex-col gap-4 pb-10 pt-10 md:flex-row md:items-end md:justify-between md:pt-16">
-      <h1 class="max-w-4xl text-hero">{g.heading}</h1>
-      <p class="max-w-xs text-lead text-muted">{g.intro}</p>
-    </div>
+  <section class="shell pt-6 md:pt-12">
+    <h1 class="max-w-4xl text-hero">{g.heading}</h1>
+    <p class="mt-5 max-w-xl text-lead text-muted">{g.intro}</p>
   </section>
 
-  <section class="scallop tone-paper" aria-label={g.title}>
-    <div class="shell py-12 md:py-16">
-      <ul class="prints">
-        {(site.gallery as PhotoId[]).map((id, i) => {
-          const [span, shift, tilt, ratio] = layout[i % layout.length];
-          return (
-            <li style={`--span:${span};--shift:${shift};--tilt:${tilt}`}>
-              <div class="print">
-                <Photo id={id} lang={lang} ratio={ratio} eager={i < 2} sizes={`(min-width: 1024px) ${Math.round((span / 12) * 100)}vw, 48vw`} />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </section>
-
-  <section class="scallop tone-cream">
-    <div class="shell flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
-      <p class="max-w-xl text-lead">{fill(g.cta, { pickup: pickupText(lang) })}</p>
-      <div class="flex flex-wrap gap-2.5">
-        <Btn href={site.orderUrl} label={t.nav.order} arrow />
-        <Btn href={routes.menu[lang]} label={t.home.favorites.link} variant="ghost" />
-      </div>
+  <section class="shell section" aria-label={g.title}>
+    <ul class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      {(site.gallery as PhotoId[]).map((id, i) => (
+        <li>
+          <Photo id={id} lang={lang} ratio="4/5" eager={i < 2} sizes="(min-width: 1024px) 32vw, 48vw" />
+        </li>
+      ))}
+    </ul>
+    <div class="mt-12 flex flex-wrap items-center gap-4">
+      <Btn href={site.orderUrl} label={t.nav.order} />
+      <a href={routes.menu[lang]} class="link">{t.home.favorites.link}</a>
     </div>
   </section>
 </Base>

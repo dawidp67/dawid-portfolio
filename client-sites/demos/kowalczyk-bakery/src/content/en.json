@@ -1,5 +1,5 @@
 {
-  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. [[Words in double brackets]] get the hand-drawn red highlighter stroke. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
+  "_about": "Every English word on the site. The Polish file (pl.json) has the same keys. {name} placeholders are filled from site.json. Last changed: 2026-12-07",
   "lang": "en",
   "locale": "en_US",
   "langName": "English",
@@ -76,39 +76,29 @@
     "title": "{name} · Polish bakery in Des Plaines, IL",
     "description": "Paczki, babka, chrusciki and rye bread, baked fresh every morning in Des Plaines since 2012. Order online for pickup, Tuesday to Saturday.",
     "heading": "Paczki, babka and rye, baked fresh every morning.",
-    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at [[4 AM]].",
+    "intro": "Teresa learned to bake in her parents' bakery in Kraków. Same recipes here since 2012, and the baking starts at 4 AM.",
     "callCta": "Call {phone}",
     "openLabel": "Open",
     "pickup": "Online orders are for pickup, {pickup}.",
     "favorites": {
       "heading": "From the counter",
-      "sub": "Baked fresh every morning. Teresa starts at 4 AM.",
-      "link": "See the full menu"
+      "link": "Full menu"
     },
     "story": {
       "eyebrow": "Since 2012",
       "statement": "Teresa's parents opened a bakery in Kraków. She learned there, and brought the same recipes to Des Plaines.",
-      "link": "Read our story",
-      "big": "Kraków"
+      "link": "Our story"
     },
     "gallery": {
-      "label": "A look inside",
-      "link": "See more photos"
+      "link": "More photos"
     },
     "visit": {
       "eyebrow": "Visit",
       "heading": "Find us in Des Plaines.",
-      "directions": "Get directions",
+      "directions": "Directions",
       "hoursHeading": "Hours"
     },
-    "boardTop": "Polish bakery",
-    "boardSub": "Des Plaines · since {since}",
-    "board": {
-      "paczki": "Paczki",
-      "babka": "Babka",
-      "rye": "Rye"
-    },
-    "boardLink": "Full menu"
+    "callShort": "Call"
   },
   "about": {
     "title": "Our story",
@@ -119,8 +109,7 @@
     "p2": "In 2012 she opened Kowalczyk's Corner Bakery here in Des Plaines, with the same recipes.",
     "statement": "Everything is made fresh every morning. Teresa starts baking at 4 AM.",
     "ctaHeading": "Open {hours}.",
-    "ctaBody": "Order online for pickup, or come by the counter.",
-    "big": "4 AM"
+    "ctaBody": "Order online for pickup, or come by the counter."
   },
   "menu": {
     "title": "Menu & prices",
@@ -130,8 +119,7 @@
     "intro": "Everything is baked fresh every morning. Order online for pickup, or give us a call.",
     "pickupLabel": "Pickup times",
     "cakesCta": "Call {phone}",
-    "note": "Prices in US dollars.",
-    "tapHint": "Tap an item to see it."
+    "note": "Prices in US dollars."
   },
   "gallery": {
     "title": "Gallery",
@@ -225,6 +213,5 @@
     "more": "More",
     "review": "Leave a review",
     "demo": "Demo site by Dawid Pankiewicz. Not a real business."
-  },
-  "seal": "SINCE 2012 · DES PLAINES · PĄCZKI · "
+  }
 }

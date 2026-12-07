@@ -1,19 +1,13 @@
 ---
-// A button-styled link: a plain rectangle with sign lettering; the optional arrow moves on hover.
-// Last changed: 2026-12-05
+// A button-styled link: a solid red block, or a 1px outline. Short labels ("Order online", "Call").
+// Last changed: 2026-12-07
 interface Props {
   href: string;
   label: string;
-  variant?: "primary" | "ghost";
-  arrow?: boolean;
-  small?: boolean;
+  variant?: "solid" | "outline";
   class?: string;
 }
-const { href, label: raw, variant = "primary", arrow = false, small = false, class: className = "" } = Astro.props;
-// Keep a phone number on one line ("(847) 555-0148"), while the words before it may wrap.
-const label = raw.replace(/\) (\d)/g, ")\u00a0$1");
+const { href, label, variant = "solid", class: className = "" } = Astro.props;
 ---
 
-<a href={href} class={`btn btn-${variant} ${small ? "btn-sm" : ""} ${className}`}>
-  {label}{arrow && <span class="arrow" aria-hidden="true">→</span>}
-</a>
+<a href={href} class={`btn ${variant === "outline" ? "btn-outline" : ""} ${className}`}>{label}</a>

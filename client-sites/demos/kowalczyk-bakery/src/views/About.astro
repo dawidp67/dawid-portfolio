@@ -1,12 +1,11 @@
 ---
 // About page, used by /about and /pl/o-nas: the Kraków story in Teresa and Ania's words, "since 2012",
-// 4 AM set huge beside a tall photo of the bread shelf, one photo edge to edge (never of Teresa), then
-// the hours and Order online on a red block.
-// Last changed: 2026-12-05
+// photos of the shop (never of Teresa), and the hours with Order online. Plain: photo, a few sentences.
+// Last changed: 2026-12-07
 import Base from "../layouts/Base.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
-import { site, copy, routes, fill, openText, type Lang } from "../lib/site";
+import { site, copy, fill, openText, type Lang } from "../lib/site";
 interface Props {
   lang: Lang;
 }
@@ -16,43 +15,29 @@ const a = t.about;
 ---
 
 <Base lang={lang} page="about" title={a.title} description={a.description}>
-  <section class="tone-cream">
-    <div class="shell pb-12 pt-10 md:pb-16 md:pt-16">
-      <p class="label text-red">{fill(a.eyebrow, { since: site.since })}</p>
-      <h1 class="mt-4 max-w-5xl text-hero">{a.heading}</h1>
-      <div class="mt-10 grid gap-6 border-t-2 border-line pt-6 text-lead md:grid-cols-2 md:gap-10">
-        <p>{a.p1}</p>
-        <p>{a.p2}</p>
-      </div>
+  <section class="shell pt-6 md:pt-12">
+    <h1 class="max-w-4xl text-hero">{a.heading}</h1>
+    <div class="mt-8 grid max-w-4xl gap-5 text-lead md:grid-cols-2 md:gap-10">
+      <p>{a.p1}</p>
+      <p>{a.p2}</p>
     </div>
-    <Photo id="front" lang={lang} ratio="16/9" bleed eager class="border-b-0" sizes="100vw" />
+    <Photo id="front" lang={lang} ratio="16/9" eager class="mt-12 md:mt-16" sizes="(min-width: 1248px) 1200px, 100vw" />
   </section>
 
-  <section class="scallop tone-paper" aria-labelledby="morning-title">
-    <div class="shell section-pad grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
-      <Photo id="breadWide" lang={lang} ratio="4/5" class="md:col-span-5" sizes="(min-width: 768px) 40vw, 100vw" />
-      <div class="md:col-span-6 md:col-start-7">
-        <p class="sign text-giant font-black text-red" aria-hidden="true">{a.big}</p>
-        <h2 id="morning-title" class="mt-6 border-t-2 border-line pt-5 font-body text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] font-normal normal-case leading-snug tracking-normal" style="font-family: var(--font-body)">{a.statement}</h2>
-      </div>
+  <section class="shell section" aria-labelledby="morning-title">
+    <div class="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-16">
+      <h2 id="morning-title" class="text-section">{a.statement}</h2>
+      <Photo id="breadWide" lang={lang} ratio="4/5" sizes="(min-width: 768px) 50vw, 100vw" />
     </div>
   </section>
 
-  <section class="scallop tone-cream" aria-label={t.nav.gallery}>
-    <Photo id="counter" lang={lang} ratio="21/9" bleed class="hidden border-y-0 md:block" sizes="100vw" />
-    <Photo id="counter" lang={lang} ratio="4/3" bleed class="border-y-0 md:hidden" sizes="100vw" />
-  </section>
-
-  <section class="scallop tone-red" aria-labelledby="cta-title">
-    <div class="shell section-pad flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+  <section class="shell section pt-0" aria-labelledby="cta-title">
+    <div class="flex flex-col gap-6 border-t border-line pt-12 md:flex-row md:items-end md:justify-between">
       <div>
         <h2 id="cta-title" class="text-section">{fill(a.ctaHeading, { hours: openText(lang) })}</h2>
-        <p class="mt-4 text-lead">{a.ctaBody}</p>
+        <p class="mt-3 text-lead text-muted">{a.ctaBody}</p>
       </div>
-      <div class="flex flex-wrap gap-2.5">
-        <Btn href={site.orderUrl} label={t.nav.order} arrow />
-        <Btn href={routes.contact[lang]} label={t.home.visit.eyebrow} variant="ghost" />
-      </div>
+      <Btn href={site.orderUrl} label={t.nav.order} class="self-start md:self-auto" />
     </div>
   </section>
 </Base>

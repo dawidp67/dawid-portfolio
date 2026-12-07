@@ -1,44 +1,37 @@
-/* Global styles for Kowalczyk's Corner Bakery: Tailwind, brand tokens, type, section tones, the
-   wycinanki border (the site's signature detail), buttons and the little motion there is.
-   Direction: printed and made by hand, and soft: rounded corners and pill buttons, scalloped edges
-   where sections meet, soft tan rules; like a paper menu board, a bakery box or a receipt.
-   Colors are the client's own: red #b3202a from the awning, cream #f4e9d8 from the bakery boxes.
-   Fonts: Big Shoulders (condensed, made for Chicago) for headings and signs; Alegreya for reading.
-   Motion budget: the seal, the marquee, the highlighter drawing once and the image reveal; the rest
-   is still. Ideas for the highlighter, seal and marquee adapted from Magic UI (MIT); the image reveal
-   list, scribble links, pop buttons and staggered grid rebuilt from Vengeance UI ideas, no code copied.
-   Last changed: 2026-12-05 */
+/* Global styles for Kowalczyk's Corner Bakery, round 4: stripped down.
+   Photos carry the design. One type family (Schibsted Grotesk) used plainly, with IBM Plex Mono for
+   prices, hours and the rare small label. One accent color, the awning red #b3202a, on cream #f4e9d8
+   from the bakery boxes. One signature mark: the paper-cut tulip, small, in the logo and the footer.
+   Soft but modest corners (Dawid's call), no shadows, no decorative effects, no motion beyond
+   hover colors and underlines.
+   Last changed: 2026-12-07 */
 
 @import "tailwindcss";
 
 @theme {
-  --color-red: #b3202a; /* the awning. 5.5:1 on cream */
+  --color-red: #b3202a; /* the awning: the one accent. 5.5:1 on cream */
   --color-red-deep: #8f1820;
-  --color-cream: #f4e9d8; /* the bakery boxes: main background */
-  --color-paper: #fbf6ee; /* receipts, the form */
-  --color-crust: #efe2cc; /* photo placeholders */
-  --color-ink: #2a1c16; /* text and rules. 13.7:1 on cream */
+  --color-cream: #f4e9d8; /* the bakery boxes: the page */
+  --color-paper: #fbf6ee;
+  --color-ink: #2a1c16; /* text. 13.7:1 on cream */
   --color-muted: #6a5244; /* 6.0:1 on cream */
-  --color-line: #d6bf9b; /* soft tan rules (decorative) */
-  --color-on-red: #f4e9d8;
+  --color-line: #d9c6a8; /* thin rules (decorative) */
+  --color-placeholder: #d9d3ca; /* grey photo stand-ins */
 
-  /* Round everything: one radius family, used everywhere. */
-  --radius-sm: 0.75rem;
-  --radius-photo: 1.25rem;
-  --radius-card: 1.75rem;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --font-display: "Big Shoulders Variable", "Arial Narrow", sans-serif-condensed, sans-serif;
-  --font-body: "Alegreya Variable", Georgia, serif;
-
-  /* One huge word against small text: these are the big ones. */
-  --text-giant: clamp(5rem, 1.5rem + 15vw, 13.5rem);
-  --text-giant--line-height: 0.82;
-  --text-hero: clamp(3.4rem, 1.6rem + 7vw, 7.5rem);
-  --text-hero--line-height: 0.86;
-  --text-section: clamp(2.8rem, 1.6rem + 4.4vw, 5.25rem);
-  --text-section--line-height: 0.9;
-  --text-lead: 1.3125rem;
+  --text-hero: clamp(2.2rem, 1.4rem + 3.6vw, 4.75rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
+  --text-section: clamp(1.9rem, 1.4rem + 1.8vw, 3rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.025em;
+  --text-lead: 1.25rem;
   --text-lead--line-height: 1.5;
+
+  --radius-ui: 10px; /* buttons, fields */
+  --radius-photo: 14px; /* photos and their stand-ins */
 }
 
 @layer base {
@@ -48,31 +41,25 @@
   body {
     background: var(--color-cream);
     color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: 1.1875rem;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
     line-height: 1.55;
   }
-  h1, h2, h3, .sign {
-    font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.005em;
+  h1, h2, h3 {
+    font-weight: 650;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--color-red);
+    outline: 2px solid var(--color-red);
     outline-offset: 3px;
-    border-radius: 0.5rem;
-  }
-  .tone-red :focus-visible {
-    outline-color: var(--color-on-red);
+    border-radius: 4px;
   }
   ::selection {
     background: var(--color-red);
-    color: var(--color-on-red);
+    color: var(--color-cream);
   }
   a[href^="tel:"] {
     white-space: nowrap;
@@ -82,462 +69,125 @@
 @layer components {
   .shell {
     width: 100%;
-    max-width: 80rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
-  .section-pad {
-    padding-block: clamp(3.5rem, 7.5vw, 6.25rem);
+  .section {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
   }
-  /* The home page's h1: the plain line of what the bakery is, in the reading face, beside the board. */
-  .hero-line {
-    font-family: var(--font-body);
-    font-weight: 700;
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem);
-    line-height: 1.1;
+  /* Prices, hours, the rare small label. */
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+    letter-spacing: -0.01em;
   }
-  /* The hero menu board: its words are sized to the board's own width, so a price always fits. */
-  .board {
-    container-type: inline-size;
-  }
-  .board-word {
-    font-size: clamp(3.6rem, 23cqi, 12rem);
-    line-height: 0.82;
-  }
-  /* Small sign-painted label: used only where it helps (receipt rows, the hero board). */
   .label {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.9375rem;
-    letter-spacing: 0.16em;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-  }
-
-  /* Section tones: flat color, divided by a thick ink rule. No rounded corners, no shadows. */
-  .tone-cream {
-    background: var(--color-cream);
-    --bg: var(--color-cream);
-    color: var(--color-ink);
-  }
-  .tone-paper {
-    background: var(--color-paper);
-    --bg: var(--color-paper);
-    color: var(--color-ink);
-  }
-  .tone-red {
-    background: var(--color-red);
-    --bg: var(--color-red);
-    color: var(--color-on-red);
-  }
-  /* Sections meet with a scalloped edge, like a doily or the edge of a cake box. Each section's
-     scallops are cut from its own color and sit over the bottom of the section above. */
-  .scallop {
-    position: relative;
-  }
-  .scallop::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -13px;
-    height: 14px;
-    background: radial-gradient(circle at 14px 14px, var(--bg) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x;
-    pointer-events: none;
+    color: var(--color-muted);
   }
   .text-muted {
     color: var(--color-muted);
   }
 
-  /* ---- Signature detail: a strip of wycinanki, Polish paper-cutting, across the top of every page. ---- */
-  .wycinanki {
-    height: 46px;
-    background: url("/wycinanki.svg") repeat-x 0 0 / 72px 46px;
-  }
-  .wycinanki-cream {
-    height: 46px;
-    background: url("/wycinanki-cream.svg") repeat-x 0 0 / 72px 46px;
-  }
-
-  /* Buttons: rectangles, sign lettering. Hover swaps to ink; the arrow moves. */
+  /* Buttons: a solid red block or a 1px outline, short labels. */
   .btn {
     display: inline-flex;
-    min-height: 3.25rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    padding: 0.6rem 1.5rem;
-    border: 2px solid var(--color-ink);
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.1875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1;
-    box-shadow: 0 4px 0 var(--color-ink);
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.12s, box-shadow 0.12s;
-  }
-  /* Pop button: a hard offset edge, like a cash register key; it presses down when clicked. */
-  .btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 5px 0 var(--color-ink);
-  }
-  .btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 0 0 var(--color-ink);
-  }
-  .btn[href^="tel:"] {
-    white-space: normal;
-    text-wrap: balance;
-  }
-  .btn .arrow {
-    transition: transform 0.25s ease-out;
-  }
-  .btn:hover .arrow {
-    transform: translateX(4px);
-  }
-  .btn-primary {
+    padding: 0.7rem 1.3rem;
+    border: 1px solid var(--color-red);
+    border-radius: var(--radius-ui);
     background: var(--color-red);
-    border-color: var(--color-red);
-    color: var(--color-on-red);
+    color: var(--color-cream);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
   }
-  .btn-primary:hover {
+  .btn:hover {
+    background: var(--color-red-deep);
+    border-color: var(--color-red-deep);
+  }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
     background: var(--color-ink);
     border-color: var(--color-ink);
-  }
-  .btn-ghost:hover {
-    background: var(--color-ink);
     color: var(--color-cream);
-  }
-  .tone-red .btn-primary {
-    background: var(--color-cream);
-    border-color: var(--color-cream);
-    color: var(--color-red);
-  }
-  .tone-red .btn-primary:hover {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-cream);
-  }
-  .tone-red .btn-ghost {
-    border-color: var(--color-on-red);
-  }
-  .tone-red .btn {
-    box-shadow: 0 4px 0 var(--color-red-deep);
-  }
-  .tone-red .btn-ghost:hover {
-    background: var(--color-on-red);
-    color: var(--color-red);
-  }
-  .btn-sm {
-    min-height: 2.75rem;
-    padding: 0.45rem 1rem;
-    font-size: 1.0625rem;
   }
 
-  /* Links: a thin underline at rest; on hover and focus a hand-drawn scribble draws in under it. */
+  /* Links: a plain underline; on hover it turns red and a little thicker. */
   .link {
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.18em;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23b3202a' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 100% / 0% 0.5em no-repeat;
-    padding-bottom: 0.15em;
-    transition: background-size 0.35s ease-out, text-decoration-color 0.2s;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 0.15s;
   }
-  .link:hover,
-  .link:focus-visible {
-    text-decoration-color: transparent;
-    background-size: 100% 0.5em;
-  }
-  .tone-red .link {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23f4e9d8' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  }
-  /* "See the full menu →": sign lettering with a moving arrow. */
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.1875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-bottom: 2px solid currentColor;
-    line-height: 1;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23b3202a' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 100% / 0% 0.45em no-repeat;
-    transition: background-size 0.35s ease-out, border-color 0.2s;
-  }
-  .more:hover,
-  .more:focus-visible {
-    border-color: transparent;
-    background-size: 100% 0.45em;
-  }
-  .tone-red .more {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C10 3 19 8.5 29 5.5S47 2.5 57 6s20 3 29-.5S95 3 99 4.5' fill='none' stroke='%23f4e9d8' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  }
-  .more .arrow {
-    transition: transform 0.25s ease-out;
-  }
-  .more:hover .arrow {
-    transform: translateX(4px);
+  .link:hover {
+    color: var(--color-red);
+    text-decoration-thickness: 2px;
   }
 
-  /* Photos: square corners, a thin ink frame. */
+  /* Photos, and the grey stand-ins until real photos arrive. */
   .photo {
     overflow: hidden;
     border-radius: var(--radius-photo);
+    background: var(--color-placeholder);
   }
   .photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .photo.bleed {
-    border-radius: 0;
-  }
-
-  /* Missing photo: plain and flat, a frame plus the shot needed. Never ships (TODO check). */
   .photo-todo {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.25rem;
-    padding: clamp(0.8rem, 2.5vw, 1.25rem);
-    background: var(--color-crust);
-    color: var(--color-muted);
-    font-size: 0.9375rem;
-    border-radius: inherit;
-    line-height: 1.35;
+    align-items: flex-end;
+    padding: 0.9rem 1rem;
+    color: #5d564c;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
   }
-  .photo-todo b {
-    font-family: var(--font-display);
-    font-size: 0.875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+
+  /* FAQ: native <details>, flat. */
+  .faq details {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    font-family: var(--font-mono);
     color: var(--color-red);
   }
-
-  /* Price rows: name, a dotted leader, price. */
-  .leader {
-    flex: 1;
-    min-width: 1.5rem;
-    border-bottom: 2px dotted currentColor;
-    opacity: 0.45;
-    transform: translateY(-0.3em);
+  .faq details[open] summary::after {
+    content: "–";
+  }
+  .faq summary:hover {
+    color: var(--color-red);
   }
 }
 
-/* ---- Hand-drawn details (Dawid's picks, rebuilt here; no library code) ---- */
-
-/* Highlighter: a red marker stroke drawn under a key word or two ([[...]] in the copy files).
-   It draws once: on load if it's on the first screen (CSS), otherwise when it scrolls into view
-   (public/site.js). Without the script it's simply drawn. */
-.mark {
-  position: relative;
-  white-space: nowrap;
-}
-.mark svg {
-  position: absolute;
-  left: -3%;
-  bottom: -0.2em;
-  width: 106%;
-  height: 0.42em;
-  overflow: visible;
-  pointer-events: none;
-}
-.mark path {
-  fill: none;
-  stroke: var(--color-red);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-}
-/* A heading with a mark gets room for it between lines. */
-h1:has(.mark),
-h2:has(.mark) {
-  line-height: 1.12;
-}
-.tone-red .mark path {
-  stroke: var(--color-on-red);
-}
-.mark-wait path {
-  stroke-dashoffset: 1;
-  transition: none;
-}
-@keyframes draw {
-  from { stroke-dashoffset: 1; }
-}
-
-/* Spinning seal, like a sticker on the bakery box. Decorative: hidden from screen readers. */
-.seal {
-  width: clamp(6.5rem, 5rem + 5vw, 9rem);
-  aspect-ratio: 1;
-  flex: none;
-}
-.seal-ring {
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-/* Marquee: one strip of receipt tape. Pauses on hover. */
-.marquee {
-  overflow: hidden;
-  border-block: 2px dashed var(--color-line);
-  background: var(--color-paper);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.marquee-track > span {
-  padding: 0.7rem 0;
-  white-space: nowrap;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes slide {
-  to { transform: translateX(-50%); }
-}
-
-/* Image reveal list (the menu): rows with dotted leaders; tap a row to see its photo under it
-   (native <details>, no script needed). With a mouse, public/site.js floats the photo near the pointer. */
-.reveal-row summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.9rem;
-  padding: 1rem 0;
-  cursor: pointer;
-  list-style: none;
-}
-.reveal-row summary::-webkit-details-marker {
-  display: none;
-}
-.reveal-row summary:hover .reveal-name {
-  color: var(--color-red);
-}
-.reveal-toggle {
-  font-family: var(--font-display);
-  font-weight: 800;
-  width: 1.2em;
-  text-align: center;
-}
-.reveal-row[open] .reveal-toggle {
-  transform: rotate(45deg);
-}
-.reveal-float {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 40;
-  width: 17rem;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-999px, -999px);
-  transition: opacity 0.2s;
-  border-radius: var(--radius-photo);
-  box-shadow: 0 6px 0 var(--color-ink);
-}
-.reveal-float.on {
-  opacity: 1;
-}
-
-/* Staggered gallery: prints pinned to the wall, each on a paper mat, slightly off square. */
-.prints {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 0.9rem;
-  align-items: start;
-}
-.print {
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-photo);
-  padding: 0.55rem 0.55rem 1.3rem;
-  transform: rotate(var(--tilt, 0deg));
-}
-.print .photo {
-  border-radius: 0.8rem;
-}
-.print-sm {
-  padding: 0.45rem 0.45rem 1rem;
-}
-.prints > li:nth-child(even) {
-  margin-top: 2.5rem;
-}
-@media (min-width: 1024px) {
-  .prints {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 2.5rem 1.75rem;
-  }
-  .prints > li {
-    grid-column: span var(--span, 4);
-    margin-top: var(--shift, 0) !important;
-  }
-}
-
-/* FAQ: native <details>, square, a + that turns to × when open. */
-.faq details {
-  border-bottom: 1.5px solid var(--color-line);
-}
-.faq summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
-  cursor: pointer;
-  list-style: none;
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq summary::after {
-  content: "+";
-  font-family: var(--font-display);
-  font-weight: 800;
-  color: var(--color-red);
-  transition: transform 0.2s;
-}
-.faq details[open] summary::after {
-  transform: rotate(45deg);
-}
-.faq summary:hover {
-  color: var(--color-red);
-}
-
-/* Motion budget: the seal, the marquee, the highlighter drawing once and the image reveal.
-   Everything else is still. Under reduced motion all of it stops. */
-@media (prefers-reduced-motion: no-preference) {
-  .seal-ring {
-    animation: spin 40s linear infinite;
-  }
-  .marquee-track {
-    animation: slide 45s linear infinite;
-  }
-  .mark path {
-    animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.4s backwards;
-  }
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .seal-ring,
-  .marquee-track,
-  .mark path {
-    animation: none !important;
-    transition: none !important;
-  }
-  .reveal-float {
-    transition: none;
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
   }
 }

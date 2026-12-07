@@ -1,5 +1,5 @@
 {
-  "_about": "Every Polish word on the site (DRAFT: Dawid edits it, Ania checks it before launch). Same keys as en.json. [[Words in double brackets]] get the hand-drawn red highlighter stroke. {name} placeholders are filled from site.json. Last changed: 2026-12-05",
+  "_about": "Every Polish word on the site (DRAFT: Dawid edits it, Ania checks it before launch). Same keys as en.json. {name} placeholders are filled from site.json. Last changed: 2026-12-07",
   "lang": "pl",
   "locale": "pl_PL",
   "langName": "Polski",
@@ -76,39 +76,29 @@
     "title": "{name} · polska piekarnia w Des Plaines",
     "description": "Pączki, babka, chruściki i chleb żytni, pieczone na świeżo każdego ranka w Des Plaines od 2012 roku. Zamów online z odbiorem, od wtorku do soboty.",
     "heading": "Pączki, babka i chleb żytni, pieczone na świeżo każdego ranka.",
-    "intro": "Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o [[4 rano]].",
+    "intro": "Teresa nauczyła się piec w piekarni swoich rodziców w Krakowie. Od 2012 roku piecze tu według tych samych przepisów, a pracę zaczyna o 4 rano.",
     "callCta": "Zadzwoń: {phone}",
     "openLabel": "Otwarte",
     "pickup": "Zamówienia online tylko z odbiorem w piekarni, {pickup}.",
     "favorites": {
       "heading": "Z naszej lady",
-      "sub": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4:00.",
-      "link": "Zobacz całe menu"
+      "link": "Całe menu"
     },
     "story": {
       "eyebrow": "Od 2012 roku",
       "statement": "Rodzice Teresy otworzyli piekarnię w Krakowie. Tam nauczyła się piec i te same przepisy przywiozła do Des Plaines.",
-      "link": "Poznaj naszą historię",
-      "big": "Kraków"
+      "link": "Nasza historia"
     },
     "gallery": {
-      "label": "Zajrzyj do środka",
       "link": "Więcej zdjęć"
     },
     "visit": {
       "eyebrow": "Odwiedź nas",
       "heading": "Zapraszamy do Des Plaines.",
-      "directions": "Jak dojechać",
+      "directions": "Dojazd",
       "hoursHeading": "Godziny otwarcia"
     },
-    "boardTop": "Polska piekarnia",
-    "boardSub": "Des Plaines · od {since} roku",
-    "board": {
-      "paczki": "Pączki",
-      "babka": "Babka",
-      "rye": "Chleb"
-    },
-    "boardLink": "Całe menu"
+    "callShort": "Zadzwoń"
   },
   "about": {
     "title": "O nas",
@@ -119,8 +109,7 @@
     "p2": "W 2012 roku otworzyła Kowalczyk's Corner Bakery w Des Plaines, z tymi samymi przepisami.",
     "statement": "Wszystko pieczemy na świeżo każdego ranka. Teresa zaczyna o 4 rano.",
     "ctaHeading": "Otwarte {hours}.",
-    "ctaBody": "Zamów online z odbiorem albo przyjdź do nas.",
-    "big": "4:00"
+    "ctaBody": "Zamów online z odbiorem albo przyjdź do nas."
   },
   "menu": {
     "title": "Menu i ceny",
@@ -130,8 +119,7 @@
     "intro": "Wszystko pieczemy na świeżo każdego ranka. Zamów online z odbiorem w piekarni albo zadzwoń.",
     "pickupLabel": "Odbiór zamówień",
     "cakesCta": "Zadzwoń: {phone}",
-    "note": "Ceny w dolarach amerykańskich.",
-    "tapHint": "Dotknij pozycji, aby zobaczyć zdjęcie."
+    "note": "Ceny w dolarach amerykańskich."
   },
   "gallery": {
     "title": "Galeria",
@@ -225,6 +213,5 @@
     "more": "Więcej",
     "review": "Wystaw opinię",
     "demo": "Strona demonstracyjna Dawida Pankiewicza. To nie jest prawdziwa firma."
-  },
-  "seal": "OD 2012 · DES PLAINES · PĄCZKI · "
+  }
 }

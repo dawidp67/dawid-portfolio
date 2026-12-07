@@ -1,6 +1,6 @@
 // Typed access to src/content/site.json (facts) and en.json / pl.json (words), plus the helpers every page
 // shares: the route map for the EN | PL switch, hours, prices and dates formatted per language.
-// Last changed: 2026-12-05
+// Last changed: 2026-12-07
 
 import data from "../content/site.json";
 import en from "../content/en.json";
@@ -41,7 +41,8 @@ export function time(t: string, lang: Lang): string {
 }
 
 export function range(open: string, close: string, lang: Lang): string {
-  return lang === "pl" ? `${time(open, lang)}–${time(close, lang)}` : `${time(open, lang)} – ${time(close, lang)}`;
+  // Non-breaking spaces keep "6 AM – 2 PM" on one line.
+  return lang === "pl" ? `${time(open, lang)}–${time(close, lang)}` : `${time(open, lang)}\u00a0–\u00a0${time(close, lang)}`;
 }
 
 export function hoursText(d: Day, lang: Lang): string {

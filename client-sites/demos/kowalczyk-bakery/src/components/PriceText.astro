@@ -1,6 +1,6 @@
 ---
 // A price line ("$2.25 each · $24 a dozen") where each part stays on one line, so a wrap never starts
-// with the dot. Last changed: 2026-12-04
+// with the dot. A single long one ("Call for price") may wrap. Last changed: 2026-12-07
 import { priceText, menuItem, type Lang } from "../lib/site";
 interface Props {
   id: string;
@@ -11,6 +11,6 @@ const parts = priceText(menuItem(Astro.props.id), Astro.props.lang).split(" · "
 
 {parts.map((p, i) => (
   <>
-    <span class="whitespace-nowrap">{p}</span>{i < parts.length - 1 && <span aria-hidden="true"> · </span>}
+    <span class={parts.length > 1 ? "whitespace-nowrap" : undefined}>{p}</span>{i < parts.length - 1 && <span aria-hidden="true"> · </span>}
   </>
 ))}

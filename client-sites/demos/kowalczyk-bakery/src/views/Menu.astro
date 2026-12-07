@@ -1,90 +1,61 @@
 ---
-// Menu page with prices, used by /menu and /pl/menu: an image reveal list, set like a printed menu with
-// dotted leaders ("Babka ........ $14"); each row shows its photo (inline on tap, or floating near the
-// mouse pointer), then custom cakes (call for price) on a red block. Every price comes from site.json,
-// exactly as in the brief. Last changed: 2026-12-05
+// Menu page with prices, used by /menu and /pl/menu: every item as a photo with its name and price under
+// it (no boxes, no shadows), paczki flavors under the paczki, custom cakes with Call. Prices come from
+// site.json exactly as in the brief.
+// Last changed: 2026-12-07
 import Base from "../layouts/Base.astro";
 import Photo from "../components/Photo.astro";
 import Btn from "../components/Btn.astro";
 import PriceText from "../components/PriceText.astro";
-import { site, copy, fill, time, dayDate, priceText, menuItem, pickupText, telHref, type Lang, type PhotoId } from "../lib/site";
+import { site, copy, menuItem, pickupText, telHref, type Lang, type PhotoId } from "../lib/site";
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = copy[lang];
 const m = t.menu;
-// Every item on the counter, with the photo that shows when its row opens and that photo's crop.
-const list: [string, PhotoId, string][] = [
-  ["paczki", "paczkiTrays", "4/3"],
-  ["babka", "babka", "4/3"],
-  ["chrusciki", "chrusciki", "4/3"],
-  ["rye", "rye", "4/3"],
-  ["kolaczki", "kolaczki", "4/3"],
-  ["cakes", "cake", "4/3"],
+const list: [string, PhotoId][] = [
+  ["paczki", "paczkiTrays"],
+  ["babka", "babka"],
+  ["chrusciki", "chrusciki"],
+  ["rye", "rye"],
+  ["kolaczki", "kolaczki"],
+  ["cakes", "cake"],
 ];
-const cakes = menuItem("cakes");
 ---
 
 <Base lang={lang} page="menu" title={m.title} description={m.description}>
-  <section class="tone-cream">
-    <div class="shell grid gap-8 pb-12 pt-10 md:pt-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+  <section class="shell pt-6 md:pt-12">
+    <div class="grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
       <div>
         <h1 class="text-hero">{m.heading}</h1>
         <p class="mt-5 max-w-xl text-lead text-muted">{m.intro}</p>
       </div>
-      <div class="rounded-[var(--radius-card)] border-2 border-line bg-paper p-6">
+      <div class="md:pb-2">
         <p class="label">{m.pickupLabel}</p>
-        <p class="mt-1 text-lg first-letter:uppercase">{pickupText(lang)}</p>
-        <div class="mt-4 flex flex-wrap gap-2.5">
-          <Btn href={site.orderUrl} label={t.nav.order} arrow />
-          <Btn href={telHref(site.phone)} label={site.phone} variant="ghost" />
-        </div>
+        <p class="mono mt-1 first-letter:uppercase">{pickupText(lang)}</p>
+        <Btn href={site.orderUrl} label={t.nav.order} class="mt-4" />
       </div>
     </div>
   </section>
 
-  <!-- The menu: a printed list with dotted leaders. Tap a row for its photo (native <details>, works
-       without JavaScript); with a mouse, public/site.js floats the photo near the pointer. -->
-  <section class="scallop tone-paper" aria-labelledby="list-title">
-    <div class="shell section-pad">
-      <h2 id="list-title" class="sr-only">{m.title}</h2>
-      <ul data-reveal class="border-t-2 border-line">
-        {list.map(([id, photo, ratio]) => {
-          const item = menuItem(id);
-          return (
-            <li data-reveal-item class="border-b-2 border-line">
-              <details class="reveal-row">
-                <summary>
-                  <span class="reveal-name sign text-[clamp(2.4rem,1.4rem+4vw,5rem)] font-black leading-[0.9] transition-colors">{t.items[id as keyof typeof t.items]}</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="sign text-[clamp(1.4rem,1.1rem+1.2vw,2.1rem)] font-bold text-red"><PriceText id={id} lang={lang} /></span>
-                  <span class="reveal-toggle text-[1.75rem] text-red" aria-hidden="true">+</span>
-                  {item.flavors && (
-                    <span class="basis-full text-lg text-muted"><span class="label text-red">{t.flavorsLabel}:</span> {item.flavors.map((f) => t.flavors[f as keyof typeof t.flavors]).join(" / ")}</span>
-                  )}
-                </summary>
-                <div class="max-w-md pb-6">
-                  <Photo id={photo} lang={lang} ratio={ratio} sizes="(min-width: 640px) 28rem, 100vw" />
-                </div>
-              </details>
-            </li>
-          );
-        })}
-      </ul>
-      <p class="mt-4 text-muted">{m.note} {m.tapHint}</p>
-    </div>
-  </section>
-
-  <!-- Custom cakes -->
-  <section class="scallop tone-red" aria-labelledby="cakes-title">
-    <div class="shell section-pad grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-14">
-      <div>
-        <h2 id="cakes-title" class="text-section">{t.items.cakes}</h2>
-        <p class="sign mt-4 text-[1.75rem] font-bold">{priceText(cakes, lang)}</p>
-        <Btn href={telHref(site.phone)} label={fill(m.cakesCta, { phone: site.phone })} arrow class="mt-7" />
-      </div>
-      <Photo id="cake" lang={lang} ratio="4/3" class="border-on-red" sizes="(min-width: 768px) 50vw, 100vw" />
-    </div>
+  <section class="shell section" aria-label={t.nav.menu}>
+    <ul class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map(([id, photo]) => {
+        const item = menuItem(id);
+        return (
+          <li>
+            <Photo id={photo} lang={lang} ratio="4/5" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" />
+            <h2 class="mt-4 text-[1.375rem] tracking-[-0.015em]">{t.items[id as keyof typeof t.items]}</h2>
+            <p class="mono mt-1 text-red"><PriceText id={id} lang={lang} /></p>
+            {item.flavors && (
+              <p class="mt-1 text-muted">{item.flavors.map((f) => t.flavors[f as keyof typeof t.flavors]).join(", ")}</p>
+            )}
+            {id === "cakes" && <p class="mt-2"><a href={telHref(site.phone)} class="link">{t.nav.call} {site.phone}</a></p>}
+          </li>
+        );
+      })}
+    </ul>
+    <p class="mt-10 text-muted">{m.note}</p>
   </section>
 </Base>
