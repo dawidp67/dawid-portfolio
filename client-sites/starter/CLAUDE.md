@@ -34,7 +34,7 @@ The rules every session follows when building or changing a website for one of D
 It is copied into each client repo as `CLAUDE.md` (the `client-site-starter` template already has it). When this file and a
 client's own notes disagree, the client's notes win for that client; everything else here still applies.
 
-Last changed: 2026-12-04
+Last changed: 2026-12-07
 
 ---
 
@@ -248,6 +248,39 @@ from section to section (a full-bleed photo, then a menu set like a printed menu
 block); some asymmetry; type with a point of view; details only this business has (the awning's red,
 the box, the handwriting on the price cards); and copy that sounds like the owner talking.
 
+### 5.4c What real store sites do (copy this, not the AI look)
+
+Studied in December 2026: Lune Croissanterie, Hart Bageri, Tartine, Levain, Blue Bottle, Graza
+and Fishwife. None of them look AI-made. What they have in common:
+
+- **The photo is the design.** The first screen is one big photo or video of the actual product or
+  the actual shop front, edge to edge or nearly. Hart Bageri's home page is basically one video of its
+  sign. Lune is black space and a few lit pastries. Text sits on the photo or next to it, small.
+- **One type family, maybe two, used plainly.** Tartine uses one monospaced font for everything.
+  Hart: a mono + one sans. Lune: one grotesk. Headlines are set big in the same family as the body, or
+  in one display face, not a new font per section. Licensed or distinctive faces, never the defaults.
+  No italic accent words, no gradient words.
+- **Square and plain.** Buttons are a solid block or a 1px outline, 0 to 2px radius, short label
+  ("Order", "Shop now", "Gift cards"). Cards are usually just a photo with a name and price under it,
+  no box, no shadow.
+- **Few, quiet sections.** Five to seven sections on the home page. Most are: photo + one sentence +
+  one link. Lots of empty space; long paragraphs are rare.
+- **Small, flat navigation.** Logo plus three to five plain words (Locations, About, Pre-order, Gift
+  cards). A thin announcement bar at most.
+- **Labels are rare.** Small caps labels appear once or twice on a page, not over every heading.
+- **One brand move, repeated, not ten.** Graza: drawn olive characters. Levain: a blue they put
+  everywhere. Fishwife: their tin illustrations. Lune: the giant outlined letters of its name. Each site
+  has one idea and lets photos and space do the rest. A bakery site with a scalloped edge AND a folk
+  border AND a spinning seal AND a ticker AND dotted menu leaders is a costume, and reads as AI.
+- **Copy is short and specific.** "Lune is an institution solely dedicated to the creation of
+  croissants." "Big cookies baked in the Big Apple." Real facts, owner voice, no slogans.
+- **Motion is almost absent.** Hover underlines, a slow photo crossfade, maybe one marquee. Nothing
+  rises, spins or bounces on scroll.
+
+The rule that follows: **pick one signature move and spend the rest on photos, type and space.**
+If you are adding a second decorative effect, take one out. Before the design review, put a
+screenshot of the first screen next to one of these sites. If yours looks busier, it is wrong.
+
 ### 5.5 Design review (before Dawid sees anything)
 
 Do this for the first screen, again for the whole site before the preview link goes to Dawid, and
@@ -255,7 +288,7 @@ after any big change.
 
 1. Take full-page screenshots of every page at **375px, 768px and 1440px** wide (Playwright), and look
    at them, don't just generate them. Also check 320px for overflow.
-2. Look at them next to dawidapps.dev and the Rang Productions site. Would this sit comfortably in
+2. Look at them next to dawidapps.dev, the Rang Productions site and one of the 5.4c store sites. Would this sit comfortably in
    Dawid's portfolio next to those? If not, say what's weaker and fix it.
 3. Score each line 1 to 5. **Anything under 4 gets fixed before Dawid sees it.**
 
@@ -267,7 +300,7 @@ after any big change.
    | Space and alignment | Consistent rhythm; nothing cramped; edges line up |
    | Colour | Matches the brand; contrast passes; sections alternate with purpose |
    | Personality | Couldn't be mistaken for another business's site; the signature detail lands |
-| Not AI-looking | None of the 5.4b tells; a stranger would guess a person designed it for this business |
+   | Not AI-looking | None of the 5.4b tells; a stranger would guess a person designed it for this business |
    | Details | Hover and focus states, motion, favicon, preview image, 404 all finished |
    | The owner | They'd proudly send the link to a customer |
 
