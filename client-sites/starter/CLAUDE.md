@@ -119,6 +119,9 @@ what it does" within five seconds. "Clean and fine" is not enough: a site that l
 template is the fastest way to lose a client, and a care plan client who isn't proud of their site
 cancels. If you are unsure whether something is good enough, it isn't yet.
 
+Load the `client-site-design` skill (`.claude/skills/client-site-design/SKILL.md`) before any design
+work. It is the short, practical version of this section.
+
 ### 5.1 What makes Dawid's sites look good
 
 Study these before designing, and hold every client site to them.
