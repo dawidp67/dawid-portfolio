@@ -4,7 +4,7 @@ The rules every session follows when building or changing a website for one of D
 It is copied into each client repo as `CLAUDE.md` (the `client-site-starter` template already has it). When this file and a
 client's own notes disagree, the client's notes win for that client; everything else here still applies.
 
-Last changed: 2026-12-07
+Last changed: 2026-12-08
 
 ---
 
@@ -166,6 +166,9 @@ Then design the home page's first screen, take screenshots (see 5.4), and only t
   ("Fresh tamales on the counter at Rosa's", not "image1"). Give photos the same treatment across the
   site: same corner radius, same aspect ratios in a grid.
 - A clear footer on every page: name, address, phone, hours, social links, and a line of copyright.
+- A credit line at the bottom of the footer that links back to dawidapps.dev, next to the copyright:
+  "© 2026 Rosa's Tamales · Website by [Dawid Pankiewicz](https://dawidapps.dev)". Every website Dawid
+  makes has one, his own sites included. Keep it quiet: the footer's small muted text, never a badge or logo.
 - A favicon from the logo, a designed link-preview image (1200×630, the business name on one of their
   photos), and a friendly 404 page.
 

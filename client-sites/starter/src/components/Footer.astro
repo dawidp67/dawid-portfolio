@@ -1,6 +1,6 @@
 ---
-// Bottom of every page: name, address, phone, hours summary, social links, privacy link.
-// Last changed: 2026-12-04
+// Bottom of every page: name, address, phone, hours summary, social links, privacy link, credit to dawidapps.dev.
+// Last changed: 2026-12-08
 import { site, telHref, fullAddress } from "../lib/site";
 const year = new Date().getFullYear();
 ---
@@ -25,6 +25,8 @@ const year = new Date().getFullYear();
         <li><a href="/privacy" class="link">Privacy</a></li>
       </ul>
     </div>
-    <p class="text-sm text-on-dark-muted sm:col-span-3">© {year} {site.name}</p>
+    <p class="text-sm text-on-dark-muted sm:col-span-3">
+      © {year} {site.name} · Website by <a href="https://dawidapps.dev" class="link">Dawid Pankiewicz</a>
+    </p>
   </div>
 </footer>
