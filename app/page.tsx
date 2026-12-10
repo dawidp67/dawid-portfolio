@@ -1,6 +1,6 @@
-// Home: hero with real screens, a scroll-lit statement, selected app work, and the Rang Productions
+// Home: hero with real screens, a scroll-lit statement, selected app work, and the Vespera Visuals (formerly Rang Productions)
 // before/after. Each section slides over the last. Full lists live on /work and /websites.
-// Last changed: 2026-12-07
+// Last changed: 2026-12-10
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";

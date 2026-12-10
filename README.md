@@ -1,4 +1,4 @@
-<!-- Last changed: 2026-12-03 -->
+<!-- Last changed: 2026-12-10 -->
 
 # Dawid Pankiewicz: portfolio
 
@@ -33,7 +33,7 @@ It needs Playwright's Chromium (`npx playwright install chromium` once). Project
 
 ## Pages
 
-- `/`: intro, selected apps and the Rang Productions before/after.
+- `/`: intro, selected apps and the Vespera Visuals (formerly Rang Productions) before/after.
 - `/work` and `/work/<id>`: every project, and a case study for each one with written sections.
 - `/websites`: client sites and concept redesigns, each with a before/after slider. Hidden when there are none to show.
 - `/about`: About text and the timeline.
@@ -75,6 +75,5 @@ The domain `dawidapps.dev` is registered at name.com (DNS on name.com's nameserv
 
 - [ ] Ivaska Builders: Ken's OK (then `approved: true`) and 2–3 sentences on what changed
 - [ ] StopBy: pitch and sections (screenshots once it has a UI)
-- [ ] Rang Productions: waiting on their rebrand. Then retake the after screenshots and set `liveUrl` in `content/concepts.ts` (that turns on the "Visit the site" button)
 - [ ] Python Grader: a line from the teacher (`quote` in `content/projects.ts`)
 - [ ] PickyUp: screenshots, if it gets a styled UI
