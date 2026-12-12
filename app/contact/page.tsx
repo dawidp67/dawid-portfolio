@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import { Check, Plus } from "lucide-react";
 import { CARE_PLAN_MONTHLY, CONTACT_EMAIL, GITHUB_URL, FAQ, INCLUDED, PRICE_FROM, PROCESS } from "@/content/site";
-import { formspreeAction, isTodo, visible } from "@/lib/content";
+import { formAction, isTodo, visible } from "@/lib/content";
 import { FadeIn, RevealText } from "@/components/fx";
 import { PageHero } from "@/components/page-hero";
 import { Section } from "@/components/ui-bits";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const link = "underline decoration-gold underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 export default function ContactPage() {
-  const action = formspreeAction(process.env.NEXT_PUBLIC_FORMSPREE_ID);
+  const action = formAction(process.env.NEXT_PUBLIC_FORMSPREE_ID);
   return (
     <>
       <HashScroll />

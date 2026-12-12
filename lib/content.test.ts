@@ -7,6 +7,7 @@ import { concepts } from "../content/concepts";
 import { CARE_PLAN_MONTHLY, PRICE_FROM, TIMELINE } from "../content/site";
 import {
   detailProjects,
+  formAction,
   formspreeAction,
   hasDetailPage,
   isTodo,
@@ -65,5 +66,13 @@ describe("shots", () => {
       expect(Number.isInteger(s.width) && s.width > 0, s.src).toBe(true);
       expect(Number.isInteger(s.height) && s.height > 0, s.src).toBe(true);
     }
+  });
+});
+
+describe("formAction", () => {
+  it("uses the Resend route when a key is set, else Formspree", () => {
+    expect(formAction("abc", "re_key")).toBe("/api/send");
+    expect(formAction("abc", undefined)).toBe("https://formspree.io/f/abc");
+    expect(formAction(undefined, undefined)).toBeNull();
   });
 });

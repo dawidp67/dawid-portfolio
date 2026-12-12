@@ -24,6 +24,11 @@ export const visibleConcepts = (showUnapproved = SHOW_TODOS): Concept[] =>
 
 export const resumeHref = (): string | null => (isTodo(RESUME_URL) ? null : RESUME_URL);
 
+/** Where the forms post: our own Resend route once RESEND_API_KEY is set, else Formspree. */
+export function formAction(id: string | undefined, resendKey: string | undefined = process.env.RESEND_API_KEY): string | null {
+  return resendKey ? "/api/send" : formspreeAction(id);
+}
+
 export function formspreeAction(id: string | undefined): string | null {
   if (!id || isTodo(id)) return null;
   return `https://formspree.io/f/${id}`;

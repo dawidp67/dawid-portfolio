@@ -4,7 +4,7 @@
 
 import type { Metadata } from "next";
 import { CONTACT_EMAIL } from "@/content/site";
-import { formspreeAction } from "@/lib/content";
+import { formAction } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
 import { Section } from "@/components/ui-bits";
 import { BriefForm } from "@/components/brief-form";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function BriefPage() {
-  const action = formspreeAction(process.env.NEXT_PUBLIC_FORMSPREE_ID);
+  const action = formAction(process.env.NEXT_PUBLIC_FORMSPREE_ID);
   return (
     <>
       <PageHero
